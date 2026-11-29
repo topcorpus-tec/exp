@@ -1215,7 +1215,7 @@ h1, h2, h3, h4, h5, h6,
    local" que ficava embaixo do preço. */
 .dw-moeda { margin: 14px 0 6px; text-align: center; }
 .dw-moeda__txt {
-  margin: 0 0 10px;
+  margin: 0;   /* sem as bandeiras embaixo (30/11/2026) */
   font-size: .9375rem;
   font-weight: 700;
   color: var(--dw-verde-600);

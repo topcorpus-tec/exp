@@ -921,7 +921,7 @@ strong { font-weight: 800; }
    (desde 10/11/2026, no lugar do aviso de entrega por e-mail). */
 .v4-oferta__moeda { margin: 20px 0 18px; text-align: center; }
 .v4-oferta__moeda-txt {
-  margin: 0 0 10px;
+  margin: 0;   /* sem as bandeiras embaixo (30/11/2026) */
   font-size: .9375rem;
   font-weight: 700;
   color: var(--tinta-suave);

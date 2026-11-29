@@ -603,7 +603,7 @@ html { font-size: 112.5%; }
    ========================================================================= */
 .mn-moeda { margin: 18px 0 16px; text-align: center; }
 .mn-moeda__txt {
-  margin: 0 0 10px;
+  margin: 0;   /* sem as bandeiras embaixo (30/11/2026) */
   font-size: .9375rem;
   font-weight: 700;
   color: var(--tp-body);
