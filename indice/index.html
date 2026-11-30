@@ -142,6 +142,10 @@ body {
 .grupo__cab { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem .8rem; margin-bottom: .85rem; }
 .grupo h2 { margin: 0; font-size: 1.02rem; font-weight: 800; letter-spacing: -.01em; color: var(--ink); }
 .grupo__n { font-size: .8rem; color: var(--faint); }
+/* Subtítulo dentro de um número de página (V4 Azul, V4 Verde). */
+.grupo__sub { margin: 1.1rem 0 .6rem; font-size: .72rem; font-weight: 800;
+              letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.grupo__cab + .grupo__sub { margin-top: 0; }
 .grupo__rot {
   padding: .22em .7em; border-radius: 999px;
   font-size: .62rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
@@ -394,18 +398,44 @@ body {
   </section>
 
   <!-- ==================== MANUAL ==================== -->
+  <!-- Desde 30/11/2026 o Manual fica organizado pelo número da página, de V1
+       a V5, e não mais pelo pacote (pedido do Emilio: "tu tem que separar
+       pelo número das páginas"). Dentro de cada número, o nome do cartão diz
+       a cor e se vende com pacote (Básico e Premium, com o popup do Premium
+       no botão do Básico) ou sem pacote (uma oferta só, o Manual com todos
+       os bônus). A V4 Verde com pacote e a V4 Verde sem pacote são o teste
+       50/50.
+
+       A v3 (lt-v3-27) saiu do funil em 11/11/2026, quando a VSL dela foi
+       para a V4 Verde VSL. A página continua publicada; aqui aparece só o
+       aviso, para a numeração não parecer furada.
+
+       Em 23/11/2026 saíram do ar todas as páginas dos tickets 67 e 97
+       (vendas lt-v1/v2/v3 -67 e -97, os funis upsell1/upsell2/up-down/
+       upsell-api -67 e -97 e as cópias em /esp/): não serão mais usadas.
+       Só o ticket 27 continua.
+
+       Em 25/11/2026 a lt-v6 passou a ser a V5 (pedido do time: "aquela V5
+       que tá no índice tu tem que trocar por essa"). A lt-v5 antiga saiu
+       do índice e do ar, e no mesmo dia a nova foi para o endereço /lt-v5/
+       ("deixa o endereço v5"); /lt-v6/ redireciona para lá.
+
+       A lista de planos de cada bloco é o checkout que o botão da página usa
+       hoje, tirado do manual.js dela, com o link do SF para abrir ou copiar
+       (desde 25/11/2026 em toda página que passa pelo SF). Ao trocar um
+       sfunnel na página, trocar aqui também. -->
   <section class="grupo">
     <div class="grupo__cab">
       <span class="grupo__rot grupo__rot--azul">Entrada</span>
-      <h2>Manual Ilustrado para Alívio da Dor</h2>
-      <span class="grupo__n">1 página &middot; ticket 27</span>
+      <h2>V1 &middot; Manual Ilustrado para Alívio da Dor</h2>
+      <span class="grupo__n">2 páginas &middot; sem pacote &middot; R$ 27</span>
     </div>
 
     <div class="grade">
 
       <article class="bloco bloco--t27">
         <div class="bloco__topo">
-          <h3 class="bloco__nome">Manual &mdash; ticket baixo</h3>
+          <h3 class="bloco__nome">V1 &middot; sem pacote</h3>
           <span class="bloco__preco">R$ 27</span>
         </div>
         <p class="bloco__papel">9&times; de R$ 3,39</p>
@@ -429,22 +459,47 @@ body {
         </div>
       </article>
 
+      <article class="bloco bloco--t27">
+        <div class="bloco__topo">
+          <h3 class="bloco__nome">V1 SF &middot; sem pacote</h3>
+          <span class="bloco__preco">R$ 27</span>
+        </div>
+        <p class="bloco__papel">cópia da V1, mesma ID &middot; 9&times; de R$ 3,39</p>
+        <ul class="planos" aria-label="Plano e checkout">
+          <li><span class="planos__nome">Oferta única</span><span class="planos__preco">R$ 27</span><button class="planos__cp" type="button" data-copiar="https://sf.topcorpus.com.br/sf/?sfunnel=30">Copiar SF</button><a class="planos__sf" href="https://sf.topcorpus.com.br/sf/?sfunnel=30" target="_blank" rel="noopener">sf.topcorpus.com.br/sf/?sfunnel=30</a></li>
+        </ul>
+        <span class="bloco__slug">/lt-v1-27-sf/</span>
+        <div class="bloco__urls">
+          <a class="bloco__url" href="https://exp-fb.topcorpus.com.br/lt-v1-27-sf/"><b>fb</b> exp-fb.topcorpus.com.br/lt-v1-27-sf/</a>
+          <a class="bloco__url" href="https://exp-gg.topcorpus.com.br/lt-v1-27-sf/"><b>gg</b> exp-gg.topcorpus.com.br/lt-v1-27-sf/</a>
+          <a class="bloco__url" href="https://exp-org.topcorpus.com.br/lt-v1-27-sf/"><b>org</b> exp-org.topcorpus.com.br/lt-v1-27-sf/</a>
+        </div>
+        <div class="bloco__pe">
+          <div class="falta"><span class="ok">nada pendente</span></div>
+          <div class="copias">
+            <button class="cp" type="button" data-copiar="https://exp-fb.topcorpus.com.br/lt-v1-27-sf/">Copiar fb</button>
+            <button class="cp" type="button" data-copiar="https://exp-gg.topcorpus.com.br/lt-v1-27-sf/">Copiar gg</button>
+            <button class="cp" type="button" data-copiar="https://exp-org.topcorpus.com.br/lt-v1-27-sf/">Copiar org</button>
+          </div>
+          <a class="abrir" href="/lt-v1-27-sf/"><span>Abrir página</span><span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+
     </div>
   </section>
 
-  <!-- ==================== MANUAL — v2 ==================== -->
   <section class="grupo">
     <div class="grupo__cab">
       <span class="grupo__rot grupo__rot--azul">Entrada</span>
-      <h2>Manual Ilustrado para Alívio da Dor &mdash; v2</h2>
-      <span class="grupo__n">1 página &middot; copy da Página de Vendas #2, mesma ID da v1</span>
+      <h2>V2 &middot; Manual Ilustrado para Alívio da Dor</h2>
+      <span class="grupo__n">1 página &middot; sem pacote &middot; R$ 27 &middot; copy da Página de Vendas #2, mesma ID da V1</span>
     </div>
 
     <div class="grade">
 
       <article class="bloco bloco--t27">
         <div class="bloco__topo">
-          <h3 class="bloco__nome">Manual &mdash; ticket baixo</h3>
+          <h3 class="bloco__nome">V2 &middot; sem pacote</h3>
           <span class="bloco__preco">R$ 27</span>
         </div>
         <p class="bloco__papel">9&times; de R$ 3,39</p>
@@ -471,43 +526,58 @@ body {
     </div>
   </section>
 
-  <!-- A v3 (lt-v3-27) saiu do funil em 11/11/2026, quando a VSL dela foi
-       para a V4 verde VSL. A página continua publicada, só não aparece
-       aqui.
+  <section class="grupo">
+    <div class="grupo__cab">
+      <span class="grupo__rot grupo__rot--neutro">Desativada</span>
+      <h2>V3</h2>
+      <span class="grupo__n">fora do funil desde 11/11/2026: a VSL dela foi para a V4 Verde VSL</span>
+    </div>
+  </section>
 
-       Em 23/11/2026 saíram do ar todas as páginas dos tickets 67 e 97
-       (vendas lt-v1/v2/v3 -67 e -97, os funis upsell1/upsell2/up-down/
-       upsell-api -67 e -97 e as cópias em /esp/): não serão mais usadas.
-       Só o ticket 27 continua. -->
-
-  <!-- ==================== MANUAL — com pacote ==================== -->
-  <!-- Desde 24/11/2026 as páginas do Manual da v4 em diante ficam separadas
-       pelo plano que vendem: com pacote (Básico e Premium, com o popup do
-       Premium no botão do Básico) e sem pacote (uma oferta só, o Manual com
-       todos os bônus). A V4 Verde com pacote e a V4 Verde sem pacote são o
-       teste 50/50; cada uma abre o seu grupo.
-
-       Em 25/11/2026 a lt-v6 passou a ser a V5 (pedido do time: "aquela V5
-       que tá no índice tu tem que trocar por essa"). A lt-v5 antiga saiu
-       do índice e do ar, e no mesmo dia a nova foi para o endereço /lt-v5/
-       ("deixa o endereço v5"); /lt-v6/ redireciona para lá.
-
-       A lista de planos de cada bloco é o checkout que o botão da página usa
-       hoje, tirado do manual.js dela, com o link do SF para abrir ou copiar
-       (desde 25/11/2026 em toda página que passa pelo SF). Ao trocar um sfunnel na página, trocar
-       aqui também. -->
   <section class="grupo">
     <div class="grupo__cab">
       <span class="grupo__rot grupo__rot--azul">Entrada</span>
-      <h2>Manual Ilustrado para Alívio da Dor &mdash; com pacote</h2>
-      <span class="grupo__n">2 páginas &middot; Básico R$ 27 e Premium R$ 47, com o popup do Premium por R$ 37 no botão do Básico</span>
+      <h2>V4 &middot; Manual Ilustrado para Alívio da Dor</h2>
+      <span class="grupo__n">4 páginas &middot; azul e verde, com e sem pacote &middot; da Página de Vendas #4 (público frio) em diante</span>
     </div>
 
+    <h3 class="grupo__sub">V4 Azul</h3>
     <div class="grade">
 
       <article class="bloco bloco--t27">
         <div class="bloco__topo">
-          <h3 class="bloco__nome">Manual &mdash; V4 Verde com pacote</h3>
+          <h3 class="bloco__nome">V4 Azul &middot; sem pacote</h3>
+          <span class="bloco__preco">R$ 27</span>
+        </div>
+        <p class="bloco__papel">a V4 original, azul &middot; R$ 27 à vista, com a ID da V1</p>
+        <ul class="planos" aria-label="Plano e checkout">
+          <li><span class="planos__nome">Oferta única</span><span class="planos__preco">R$ 27</span><button class="planos__cp" type="button" data-copiar="https://sf.topcorpus.com.br/sf/?sfunnel=207">Copiar SF</button><a class="planos__sf" href="https://sf.topcorpus.com.br/sf/?sfunnel=207" target="_blank" rel="noopener">sf.topcorpus.com.br/sf/?sfunnel=207</a></li>
+        </ul>
+        <span class="bloco__slug">/lt-v4-27/</span>
+        <div class="bloco__urls">
+          <a class="bloco__url" href="https://exp-fb.topcorpus.com.br/lt-v4-27/"><b>fb</b> exp-fb.topcorpus.com.br/lt-v4-27/</a>
+          <a class="bloco__url" href="https://exp-gg.topcorpus.com.br/lt-v4-27/"><b>gg</b> exp-gg.topcorpus.com.br/lt-v4-27/</a>
+          <a class="bloco__url" href="https://exp-org.topcorpus.com.br/lt-v4-27/"><b>org</b> exp-org.topcorpus.com.br/lt-v4-27/</a>
+        </div>
+        <div class="bloco__pe">
+          <div class="falta"><span class="ok">nada pendente</span></div>
+          <div class="copias">
+            <button class="cp" type="button" data-copiar="https://exp-fb.topcorpus.com.br/lt-v4-27/">Copiar fb</button>
+            <button class="cp" type="button" data-copiar="https://exp-gg.topcorpus.com.br/lt-v4-27/">Copiar gg</button>
+            <button class="cp" type="button" data-copiar="https://exp-org.topcorpus.com.br/lt-v4-27/">Copiar org</button>
+          </div>
+          <a class="abrir" href="/lt-v4-27/"><span>Abrir página</span><span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+
+    </div>
+
+    <h3 class="grupo__sub">V4 Verde</h3>
+    <div class="grade">
+
+      <article class="bloco bloco--t27">
+        <div class="bloco__topo">
+          <h3 class="bloco__nome">V4 Verde &middot; com pacote</h3>
           <span class="bloco__preco">R$ 27 / 47</span>
         </div>
         <p class="bloco__papel">a v4 com a identidade verde e a Fraunces, com a oferta em pacotes desde 23/11/2026; teste 50/50 com a V4 Verde sem pacote</p>
@@ -535,48 +605,7 @@ body {
 
       <article class="bloco bloco--t27">
         <div class="bloco__topo">
-          <h3 class="bloco__nome">Manual &mdash; V5</h3>
-          <span class="bloco__preco">R$ 27 / 47</span>
-        </div>
-        <p class="bloco__papel">a V5 refeita (Manrope, toda em verde) com a oferta em pacotes; desde 25/11/2026 é esta a V5; até então ficava em /lt-v6/, que agora redireciona para cá</p>
-        <ul class="planos" aria-label="Planos e checkouts">
-          <li><span class="planos__nome">Básico</span><span class="planos__preco">R$ 27</span><span class="planos__sf planos__sf--falta">sem link</span></li>
-          <li><span class="planos__nome">Premium</span><span class="planos__preco">R$ 47</span><span class="planos__sf planos__sf--falta">sem link</span></li>
-          <li><span class="planos__nome">Popup do Premium</span><span class="planos__preco">R$ 37</span><span class="planos__sf planos__sf--falta">sem link</span></li>
-        </ul>
-        <span class="bloco__slug">/lt-v5/</span>
-        <div class="bloco__urls">
-          <a class="bloco__url" href="https://exp-fb.topcorpus.com.br/lt-v5/"><b>fb</b> exp-fb.topcorpus.com.br/lt-v5/</a>
-          <a class="bloco__url" href="https://exp-gg.topcorpus.com.br/lt-v5/"><b>gg</b> exp-gg.topcorpus.com.br/lt-v5/</a>
-          <a class="bloco__url" href="https://exp-org.topcorpus.com.br/lt-v5/"><b>org</b> exp-org.topcorpus.com.br/lt-v5/</a>
-        </div>
-        <div class="bloco__pe">
-          <div class="falta"><span>3 checkouts (27, 47 e 37)</span></div>
-          <div class="copias">
-            <button class="cp" type="button" data-copiar="https://exp-fb.topcorpus.com.br/lt-v5/">Copiar fb</button>
-            <button class="cp" type="button" data-copiar="https://exp-gg.topcorpus.com.br/lt-v5/">Copiar gg</button>
-            <button class="cp" type="button" data-copiar="https://exp-org.topcorpus.com.br/lt-v5/">Copiar org</button>
-          </div>
-          <a class="abrir" href="/lt-v5/"><span>Abrir página</span><span aria-hidden="true">&rarr;</span></a>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- ==================== MANUAL — v4 sem pacote ==================== -->
-  <section class="grupo">
-    <div class="grupo__cab">
-      <span class="grupo__rot grupo__rot--azul">Entrada</span>
-      <h2>Manual Ilustrado para Alívio da Dor &mdash; v4 sem pacote</h2>
-      <span class="grupo__n">3 páginas &middot; uma oferta só, o Manual com todos os bônus por R$ 27; da Página de Vendas #4 (público frio) em diante</span>
-    </div>
-
-    <div class="grade">
-
-      <article class="bloco bloco--t27">
-        <div class="bloco__topo">
-          <h3 class="bloco__nome">Manual &mdash; V4 Verde sem pacote</h3>
+          <h3 class="bloco__nome">V4 Verde &middot; sem pacote</h3>
           <span class="bloco__preco">R$ 27</span>
         </div>
         <p class="bloco__papel">a V4 Verde como era antes dos pacotes, para o teste 50/50 com a V4 Verde com pacote (24/11/2026)</p>
@@ -602,33 +631,7 @@ body {
 
       <article class="bloco bloco--t27">
         <div class="bloco__topo">
-          <h3 class="bloco__nome">Manual &mdash; ticket baixo</h3>
-          <span class="bloco__preco">R$ 27</span>
-        </div>
-        <p class="bloco__papel">R$ 27 à vista, com a ID da v1</p>
-        <ul class="planos" aria-label="Plano e checkout">
-          <li><span class="planos__nome">Oferta única</span><span class="planos__preco">R$ 27</span><button class="planos__cp" type="button" data-copiar="https://sf.topcorpus.com.br/sf/?sfunnel=207">Copiar SF</button><a class="planos__sf" href="https://sf.topcorpus.com.br/sf/?sfunnel=207" target="_blank" rel="noopener">sf.topcorpus.com.br/sf/?sfunnel=207</a></li>
-        </ul>
-        <span class="bloco__slug">/lt-v4-27/</span>
-        <div class="bloco__urls">
-          <a class="bloco__url" href="https://exp-fb.topcorpus.com.br/lt-v4-27/"><b>fb</b> exp-fb.topcorpus.com.br/lt-v4-27/</a>
-          <a class="bloco__url" href="https://exp-gg.topcorpus.com.br/lt-v4-27/"><b>gg</b> exp-gg.topcorpus.com.br/lt-v4-27/</a>
-          <a class="bloco__url" href="https://exp-org.topcorpus.com.br/lt-v4-27/"><b>org</b> exp-org.topcorpus.com.br/lt-v4-27/</a>
-        </div>
-        <div class="bloco__pe">
-          <div class="falta"><span class="ok">nada pendente</span></div>
-          <div class="copias">
-            <button class="cp" type="button" data-copiar="https://exp-fb.topcorpus.com.br/lt-v4-27/">Copiar fb</button>
-            <button class="cp" type="button" data-copiar="https://exp-gg.topcorpus.com.br/lt-v4-27/">Copiar gg</button>
-            <button class="cp" type="button" data-copiar="https://exp-org.topcorpus.com.br/lt-v4-27/">Copiar org</button>
-          </div>
-          <a class="abrir" href="/lt-v4-27/"><span>Abrir página</span><span aria-hidden="true">&rarr;</span></a>
-        </div>
-      </article>
-
-      <article class="bloco bloco--t27">
-        <div class="bloco__topo">
-          <h3 class="bloco__nome">Manual &mdash; V4 verde VSL</h3>
+          <h3 class="bloco__nome">V4 Verde VSL &middot; sem pacote</h3>
           <span class="bloco__preco">R$ 27</span>
         </div>
         <p class="bloco__papel">a v4 verde com a VSL da v3 no lugar do mockup do topo</p>
@@ -655,39 +658,40 @@ body {
     </div>
   </section>
 
-  <!-- ==================== MANUAL — v1 sf ==================== -->
   <section class="grupo">
     <div class="grupo__cab">
       <span class="grupo__rot grupo__rot--azul">Entrada</span>
-      <h2>Manual Ilustrado para Alívio da Dor &mdash; v1 sf</h2>
-      <span class="grupo__n">1 página &middot; cópia da v1 de 27, mesma ID</span>
+      <h2>V5 &middot; Manual Ilustrado para Alívio da Dor</h2>
+      <span class="grupo__n">1 página &middot; com pacote: Básico R$ 27 e Premium R$ 47, com o popup do Premium por R$ 37 no botão do Básico</span>
     </div>
 
     <div class="grade">
 
       <article class="bloco bloco--t27">
         <div class="bloco__topo">
-          <h3 class="bloco__nome">Manual &mdash; ticket baixo</h3>
-          <span class="bloco__preco">R$ 27</span>
+          <h3 class="bloco__nome">V5 &middot; com pacote</h3>
+          <span class="bloco__preco">R$ 27 / 47</span>
         </div>
-        <p class="bloco__papel">9&times; de R$ 3,39</p>
-        <ul class="planos" aria-label="Plano e checkout">
-          <li><span class="planos__nome">Oferta única</span><span class="planos__preco">R$ 27</span><button class="planos__cp" type="button" data-copiar="https://sf.topcorpus.com.br/sf/?sfunnel=30">Copiar SF</button><a class="planos__sf" href="https://sf.topcorpus.com.br/sf/?sfunnel=30" target="_blank" rel="noopener">sf.topcorpus.com.br/sf/?sfunnel=30</a></li>
+        <p class="bloco__papel">a V5 refeita (Manrope, toda em verde) com a oferta em pacotes; desde 25/11/2026 é esta a V5; até então ficava em /lt-v6/, que agora redireciona para cá</p>
+        <ul class="planos" aria-label="Planos e checkouts">
+          <li><span class="planos__nome">Básico</span><span class="planos__preco">R$ 27</span><span class="planos__sf planos__sf--falta">sem link</span></li>
+          <li><span class="planos__nome">Premium</span><span class="planos__preco">R$ 47</span><span class="planos__sf planos__sf--falta">sem link</span></li>
+          <li><span class="planos__nome">Popup do Premium</span><span class="planos__preco">R$ 37</span><span class="planos__sf planos__sf--falta">sem link</span></li>
         </ul>
-        <span class="bloco__slug">/lt-v1-27-sf/</span>
+        <span class="bloco__slug">/lt-v5/</span>
         <div class="bloco__urls">
-          <a class="bloco__url" href="https://exp-fb.topcorpus.com.br/lt-v1-27-sf/"><b>fb</b> exp-fb.topcorpus.com.br/lt-v1-27-sf/</a>
-          <a class="bloco__url" href="https://exp-gg.topcorpus.com.br/lt-v1-27-sf/"><b>gg</b> exp-gg.topcorpus.com.br/lt-v1-27-sf/</a>
-          <a class="bloco__url" href="https://exp-org.topcorpus.com.br/lt-v1-27-sf/"><b>org</b> exp-org.topcorpus.com.br/lt-v1-27-sf/</a>
+          <a class="bloco__url" href="https://exp-fb.topcorpus.com.br/lt-v5/"><b>fb</b> exp-fb.topcorpus.com.br/lt-v5/</a>
+          <a class="bloco__url" href="https://exp-gg.topcorpus.com.br/lt-v5/"><b>gg</b> exp-gg.topcorpus.com.br/lt-v5/</a>
+          <a class="bloco__url" href="https://exp-org.topcorpus.com.br/lt-v5/"><b>org</b> exp-org.topcorpus.com.br/lt-v5/</a>
         </div>
         <div class="bloco__pe">
-          <div class="falta"><span class="ok">nada pendente</span></div>
+          <div class="falta"><span>3 checkouts (27, 47 e 37)</span></div>
           <div class="copias">
-            <button class="cp" type="button" data-copiar="https://exp-fb.topcorpus.com.br/lt-v1-27-sf/">Copiar fb</button>
-            <button class="cp" type="button" data-copiar="https://exp-gg.topcorpus.com.br/lt-v1-27-sf/">Copiar gg</button>
-            <button class="cp" type="button" data-copiar="https://exp-org.topcorpus.com.br/lt-v1-27-sf/">Copiar org</button>
+            <button class="cp" type="button" data-copiar="https://exp-fb.topcorpus.com.br/lt-v5/">Copiar fb</button>
+            <button class="cp" type="button" data-copiar="https://exp-gg.topcorpus.com.br/lt-v5/">Copiar gg</button>
+            <button class="cp" type="button" data-copiar="https://exp-org.topcorpus.com.br/lt-v5/">Copiar org</button>
           </div>
-          <a class="abrir" href="/lt-v1-27-sf/"><span>Abrir página</span><span aria-hidden="true">&rarr;</span></a>
+          <a class="abrir" href="/lt-v5/"><span>Abrir página</span><span aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
 
