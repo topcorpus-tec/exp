@@ -3,7 +3,8 @@
 
    Veio da lt-v4-v2 (a mesma da lt-v4-27) pela lt-v5. O que a v6 mudou:
    um destino de compra por pacote (CHECKOUTS), o popup do Premium por
-   R$ 37 (initPopup) e a parada das âncoras nos pacotes.
+   R$ 32 (initPopup; R$ 37 até 30/11/2026) e a parada das âncoras nos
+   pacotes.
 
    A mesma base da lt-v2 (destino da compra, parada das âncoras da oferta e
    FAQ), com uma peça nova da v4: as linhas que ligam cada dor ao seu ponto
@@ -40,14 +41,20 @@
      diz o seu pacote em data-checkout="<chave>". As três chaves:
 
        basico         Pacote Básico, R$ 27 (botão do Básico e o "Não" do popup)
-       premium        Pacote Premium, R$ 47
-       premium-popup  o Premium com R$ 10 de desconto, R$ 37 (o "Sim" do popup)
+       premium        Pacote Premium, R$ 37 (R$ 47 até 30/11/2026)
+       premium-popup  o Premium com R$ 5 de desconto, R$ 32 (o "Sim" do popup;
+                      R$ 37 até 30/11/2026)
 
      PENDENTE: as três ofertas ainda não existem. Vazio, o botão fica inerte
      (não sai da página) e o console avisa. Não usar o sfunnel 119 aqui: ele
      vende o Manual com todos os bônus por R$ 27, que não é nenhum dos três. */
+  /* 30/11/2026: "V5 vamos usar os mesmos links do SF", os da V4 Verde com
+     pacote (lt-v4-v2). O Básico entrou no 215, que cobra R$ 27, como aqui.
+     O Premium e o popup ficam vazios: o 218 cobra R$ 47 e o 217 R$ 37
+     (conferido em 30/11/2026), e a V5 agora anuncia R$ 37 e R$ 32. Ligar
+     os dois só quando o checkout cobrar o mesmo que a página. */
   var CHECKOUTS = {
-    "basico":        "",
+    "basico":        "https://sf.topcorpus.com.br/sf/?sfunnel=215",
     "premium":       "",
     "premium-popup": ""
   };

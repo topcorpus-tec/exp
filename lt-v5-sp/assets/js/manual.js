@@ -56,12 +56,12 @@
   /* lt-v5-sp (30/11/2026): um botão de compra só, data-checkout="unico",
      o Manual com os 5 bônus por R$ 27.
 
-     PENDENTE: o sfunnel desta página. Vazio, o botão fica inerte (não sai
-     da página) e o console avisa. As outras páginas sem pacote têm cada
-     uma o seu (lt-v4-v2-sp 220, lt-v4-27 207, lt-v4-verde-vsl 205), para
-     as vendas não se misturarem. */
+     30/11/2026: "V5 vamos usar os mesmos links do SF". O destino é o 220,
+     o mesmo da V4 Verde sem pacote (lt-v4-v2-sp), que cobra R$ 27 pelo
+     Manual com todos os bônus (conferido em 30/11/2026). As vendas das
+     duas páginas caem juntas nesse funil. */
   var CHECKOUTS = {
-    "unico": ""
+    "unico": "https://sf.topcorpus.com.br/sf/?sfunnel=220"
   };
 
   /* =======================================================================

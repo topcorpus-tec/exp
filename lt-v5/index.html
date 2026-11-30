@@ -39,6 +39,8 @@
   <!-- ==================== CSS ====================
        Esta é a lt-v6: a lt-v5 com a oferta em pacotes (Básico R$ 27,
        Premium R$ 47 e o popup do Premium por R$ 37), criada em 23/11/2026.
+       Desde 30/11/2026 o Premium é R$ 37 e o popup, R$ 32; o Básico segue
+       R$ 27.
        Os pacotes e o popup estão no v5-pacotes.css.
 
        A lt-v5 (Página de Vendas #5, público frio, foco na
@@ -58,7 +60,7 @@
   <link rel="stylesheet" href="assets/css/v5-pacotes.css?v=20261125-v5" />
   <link rel="stylesheet" href="assets/css/v6.css?v=20261127-botao-roxo" /><!-- trocar o ?v= a cada mudança no v6.css: o servidor deixa o CSS em cache por 4 h -->
 
-  <script src="assets/js/manual.js?v=20261127-basico" defer></script>
+  <script src="assets/js/manual.js?v=20261130-sf" defer></script>
   <script src="assets/js/v5.js?v=20261125-v5" defer></script>
 </head>
 <body>
@@ -598,7 +600,8 @@
          No lugar do cartão único da v5, dois pacotes lado a lado, seguindo a
          seção "Escolha o pacote ideal para você" da referência
          (paiseprofessores.com.br/musicograma-FV3-lp2): o Básico (R$ 27, só o
-         Manual) e o Premium (R$ 47, o Manual e os 5 bônus), com o Premium
+         Manual) e o Premium (R$ 37, o Manual e os 5 bônus; era R$ 47 até
+         30/11/2026), com o Premium
          em destaque. Fundo claro, como lá, no verde-sálvia da paleta. No
          celular eles empilham, o Básico primeiro.
 
@@ -606,7 +609,7 @@
          Manual sozinho vale R$ 107; o Manual com os 5 bônus, R$ 297.
 
          O botão do Básico não sai direto para a compra: abre o popup
-         (#popup-premium, no fim da página), que oferece o Premium por R$ 37.
+         (#popup-premium, no fim da página), que oferece o Premium por R$ 32.
          Como na referência, quem compra o Básico passa sempre pelo popup.
          Sem JS, ou num navegador sem <dialog>, ele vai direto para o
          checkout do Básico. Os três destinos (basico, premium e
@@ -677,8 +680,8 @@
             <div class="v5p-card__pe">
               <hr class="v5p-fio" />
               <p class="v5p-de">De: <s>R$ 297,00</s> por</p>
-              <p class="v5p-preco"><span class="v5p-preco__rs">R$</span>47</p>
-              <p class="v5p-economia">Você economiza R$ 250,00</p>
+              <p class="v5p-preco"><span class="v5p-preco__rs">R$</span>37</p>
+              <p class="v5p-economia">Você economiza R$ 260,00</p>
               <a class="v4-btn v4-btn--compra" href="#" data-checkout="premium">
                 <span>Quero o Pacote Premium</span>
                 <svg width="20" height="20" aria-hidden="true"><use href="#i-seta" /></svg>
@@ -861,18 +864,19 @@
     <!-- ==================== /DOBRA 12 ==================== -->
 
 
-    <!-- ==================== POPUP — O PREMIUM POR R$ 37 ====================
+    <!-- ==================== POPUP — O PREMIUM POR R$ 32 ====================
          Abre a cada clique no botão do Básico (dobra 9), como na referência:
          a compra do Básico é sempre pelo "Não" daqui. Fechado no X, no Esc
          ou fora da caixa, a pessoa volta aos pacotes. "Sim" vai para o
-         premium-popup (R$ 37), "Não" para o Básico (R$ 27). Texto do pedido
+         premium-popup (R$ 32), "Não" para o Básico (R$ 27). Até 30/11/2026 eram
+         R$ 47 e R$ 37, com R$ 10 de desconto. Texto do pedido
          de 23/11/2026; os dois botões seguem os da referência. -->
     <dialog class="v5p-popup" id="popup-premium" aria-labelledby="popup-titulo">
       <button class="v5p-popup__fechar" type="button" data-fechar aria-label="Fechar">
         <svg width="20" height="20" aria-hidden="true"><use href="#i-plus" /></svg>
       </button>
       <h2 class="v5p-popup__titulo" id="popup-titulo">Antes de finalizar&hellip; Temos um presente exclusivo para você!</h2>
-      <p class="v5p-popup__pergunta">Com <strong>R$ 10,00 de desconto</strong>, você quer levar a versão <strong>Premium</strong>?</p>
+      <p class="v5p-popup__pergunta">Com <strong>R$ 5,00 de desconto</strong>, você quer levar a versão <strong>Premium</strong>?</p>
       <ul class="v5p-lista">
         <li>Manual Ilustrado para Alívio da Dor com Massagem</li>
         <li><strong>5 Bônus Inclusos</strong></li>
@@ -880,7 +884,7 @@
         <li>Suporte tira-dúvidas</li>
         <li>Acesso Imediato + Atualizações</li>
       </ul>
-      <p class="v5p-popup__preco">De <s>R$ 47</s> por apenas <strong>R$ 37</strong></p>
+      <p class="v5p-popup__preco">De <s>R$ 37</s> por apenas <strong>R$ 32</strong></p>
       <a class="v4-btn v4-btn--compra" href="#" data-checkout="premium-popup" data-evento="popup_premium_sim">
         <span>Sim! Quero o pacote Premium</span>
       </a>
