@@ -49,13 +49,20 @@
      (não sai da página) e o console avisa. Não usar o sfunnel 119 aqui: ele
      vende o Manual com todos os bônus por R$ 27, que não é nenhum dos três. */
   /* 30/11/2026: "V5 vamos usar os mesmos links do SF", os da V4 Verde com
-     pacote (lt-v4-v2). O Básico entrou no 215, que cobra R$ 27, como aqui.
-     O Premium e o popup ficam vazios: o 218 cobra R$ 47 e o 217 R$ 37
-     (conferido em 30/11/2026), e a V5 agora anuncia R$ 37 e R$ 32. Ligar
-     os dois só quando o checkout cobrar o mesmo que a página. */
+     pacote (lt-v4-v2), e "não tem nenhum link pra usar na V5?". Conferido
+     em 30/11/2026 o preço de todos os sfunnels já usados nas páginas:
+
+       basico         215, R$ 27 (o mesmo do Básico da V4 Verde)
+       premium        217, R$ 37: na V4 Verde é o popup do Premium; a oferta
+                      é a mesma (o Manual com os 5 bônus) e cobra o que a
+                      V5 anuncia. Não usar o 218: ele cobra R$ 47.
+       premium-popup  vazio: não existe oferta de R$ 32. Enquanto estiver
+                      vazio, o botão do Básico vai direto para o checkout
+                      do Básico, sem abrir o popup (ver initPopup). Com o
+                      link preenchido, o popup volta sozinho. */
   var CHECKOUTS = {
     "basico":        "https://sf.topcorpus.com.br/sf/?sfunnel=215",
-    "premium":       "",
+    "premium":       "https://sf.topcorpus.com.br/sf/?sfunnel=217",
     "premium-popup": ""
   };
 
@@ -114,6 +121,10 @@
   }
 
   function initPopup() {
+    /* Sem o checkout do popup (R$ 32), o popup não abre: o "Sim" não teria
+       para onde ir. O botão do Básico segue direto para o checkout dele. */
+    if (!CHECKOUTS["premium-popup"]) return;
+
     [].slice.call(document.querySelectorAll("[data-popup]")).forEach(function (botao) {
       var popup = document.getElementById(botao.getAttribute("data-popup"));
       if (!popup || typeof popup.showModal !== "function") return;
