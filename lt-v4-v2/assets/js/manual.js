@@ -4,7 +4,8 @@
    Em 23/11/2026 a oferta desta página virou pacotes (pedido do João, só
    nesta LP), com o mesmo JS da lt-v6, onde os pacotes foram desenhados:
    um destino de compra por pacote (CHECKOUTS), o popup do Premium por
-   R$ 37 (initPopup) e a parada das âncoras nos pacotes.
+   R$ 32 (initPopup; R$ 37 até 30/11/2026) e a parada das âncoras nos
+   pacotes.
 
    A mesma base da lt-v2 (destino da compra, parada das âncoras da oferta e
    FAQ), com uma peça nova da v4: as linhas que ligam cada dor ao seu ponto
@@ -48,9 +49,14 @@
        basico         Pacote Básico, R$ 27 (botão do Básico e o "Não" do
                       popup): sfunnel 215 -> off=9z1ywsjs, a mesma oferta
                       do sfunnel 119, que esta página usava antes
-       premium        Pacote Premium, R$ 47: sfunnel 218 -> off=btqvp33t
-       premium-popup  o Premium com R$ 10 de desconto, R$ 37 (o "Sim" do
-                      popup): sfunnel 217 -> off=zb9x95bv */
+       premium        Pacote Premium, R$ 37: sfunnel 218 -> off=btqvp33t
+       premium-popup  o Premium com R$ 5 de desconto, R$ 32 (o "Sim" do
+                      popup): sfunnel 217 -> off=zb9x95bv
+
+     30/11/2026: o João baixou o Premium de R$ 47 para R$ 37 e o popup de
+     R$ 37 para R$ 32 nas ofertas da Hotmart; os links seguem os mesmos.
+     Conferido no mesmo dia: 215 cobra R$ 27 (hoje em off=uaygl6f6), 218
+     R$ 37 e 217 R$ 32. */
   var CHECKOUTS = {
     "basico":        "https://sf.topcorpus.com.br/sf/?sfunnel=215",
     "premium":       "https://sf.topcorpus.com.br/sf/?sfunnel=218",

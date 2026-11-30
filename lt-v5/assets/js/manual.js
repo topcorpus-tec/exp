@@ -49,21 +49,15 @@
      (não sai da página) e o console avisa. Não usar o sfunnel 119 aqui: ele
      vende o Manual com todos os bônus por R$ 27, que não é nenhum dos três. */
   /* 30/11/2026: "V5 vamos usar os mesmos links do SF", os da V4 Verde com
-     pacote (lt-v4-v2), e "não tem nenhum link pra usar na V5?". Conferido
-     em 30/11/2026 o preço de todos os sfunnels já usados nas páginas:
-
-       basico         215, R$ 27 (o mesmo do Básico da V4 Verde)
-       premium        217, R$ 37: na V4 Verde é o popup do Premium; a oferta
-                      é a mesma (o Manual com os 5 bônus) e cobra o que a
-                      V5 anuncia. Não usar o 218: ele cobra R$ 47.
-       premium-popup  vazio: não existe oferta de R$ 32. Enquanto estiver
-                      vazio, o botão do Básico vai direto para o checkout
-                      do Básico, sem abrir o popup (ver initPopup). Com o
-                      link preenchido, o popup volta sozinho. */
+     pacote (lt-v4-v2). No mesmo dia o João baixou os preços das ofertas
+     para os da V5 (conferido: 215 cobra R$ 27, 218 R$ 37 e 217 R$ 32), e
+     a V5 passou a usar os três, como a V4 Verde. As vendas das duas
+     páginas caem juntas nesses funis. Com o premium-popup preenchido, o
+     popup abre (ver initPopup). */
   var CHECKOUTS = {
     "basico":        "https://sf.topcorpus.com.br/sf/?sfunnel=215",
-    "premium":       "https://sf.topcorpus.com.br/sf/?sfunnel=217",
-    "premium-popup": ""
+    "premium":       "https://sf.topcorpus.com.br/sf/?sfunnel=218",
+    "premium-popup": "https://sf.topcorpus.com.br/sf/?sfunnel=217"
   };
 
   /* =======================================================================
