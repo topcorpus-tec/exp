@@ -38,6 +38,14 @@
 /lt-v5/*
   X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
 
+# A V5 sem pacote (lt-v5-sp) nasceu em 30/11/2026 como cópia da lt-v5, com
+# um cartão só de R$ 27 no lugar dos pacotes. Fora dos buscadores pelo
+# mesmo motivo das outras versões.
+/lt-v5-sp
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+/lt-v5-sp/*
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+
 # A v6 (lt-v6) nasceu em 23/11/2026 como cópia da lt-v5, com a oferta em
 # pacotes (Básico, Premium e o popup do Premium). Nasceu como lt-v5-v2 e
 # foi renomeada no mesmo dia. Fora dos buscadores pelo mesmo motivo.
