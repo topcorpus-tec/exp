@@ -49,6 +49,47 @@
        marcado com "PagTrust" nos comentários.
        ========================================================= -->
 
+  <!-- ==================== DELAY DA VSL (7:23) ====================
+       Pedido de 02/12/2026: enquanto a VSL não chega a 7:23 (443 s), a
+       página mostra só a hero, que é só a VSL. A barra verde do
+       alto, o funil, as dobras 2 a 4 e o rodapé entram juntos quando o
+       vídeo passa desse ponto. O vídeo tem 9:51.
+
+       Como funciona:
+         - este script põe a classe vsl-espera no <html> antes de a página
+           ser desenhada, e o CSS logo abaixo esconde os blocos marcados
+           com data-depois-da-vsl;
+         - o script que fica logo depois do player acompanha o tempo do
+           vídeo pelo SDK da VTurb e tira a classe aos 7:23;
+         - quem já passou dos 7:23 uma vez vê a página inteira direto nas
+           próximas visitas (fica guardado no navegador; para testar de
+           novo, abrir em aba anônima);
+         - sem JavaScript a classe nunca entra e a página aparece inteira.
+
+       O #funil não some com display:none: ele fica dobrado (altura zero e
+       invisível). Assim o widget dos botões de aceitar/recusar monta com a
+       largura real da página e já calcula a altura certa; dentro de um
+       display:none o iframe dele nasceria sem largura.
+
+       Para mudar o tempo: SEGUNDOS, no script depois do player. -->
+  <style>
+    html.vsl-espera [data-depois-da-vsl] { display: none !important; }
+    html.vsl-espera #funil {
+      height: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      overflow: hidden;
+      visibility: hidden;
+    }
+  </style>
+  <script>
+    (function () {
+      try { if (localStorage.getItem("vsl-liberada-6b08553ec22fd0bdf615b845")) return; } catch (e) {}
+      document.documentElement.classList.add("vsl-espera");
+    })();
+  </script>
+
   <!-- ==================== Fontes compartilhadas (CDN topcorpus) ==================== -->
   <link rel="preconnect" href="https://pcm.topcorpus.com.br" crossorigin />
   <!-- VSL do VTurb: script e player (scripts), vídeo (cdn) e capa (images). -->
@@ -90,7 +131,7 @@
 
   <!-- ==================== BARRA DA CONDIÇÃO ====================
        Primeira coisa da página no doc: a condição e o botão. -->
-  <div class="mml-bar">
+  <div class="mml-bar" data-depois-da-vsl>
     <div class="tp-container mml-bar__inner">
       <p class="mml-bar__text">Garanta seu acesso ao Método Mãos Lucrativas por <strong>menos de R$1 por dia</strong></p>
       <a class="btn btn--tp mml-bar__btn" href="#funil">Garantir minha vaga</a>
@@ -103,14 +144,12 @@
     <section class="tp-hero mml-hero" aria-labelledby="hero-title">
       <div class="tp-container mml-hero__inner">
 
-        <p class="mml-congrats">
-          <svg width="18" height="18" aria-hidden="true"><use href="#i-check" /></svg>
-          <span><strong>Parabéns!</strong> O Manual Ilustrado para Alívio da Dor com Massagem foi enviado para o seu e-mail.</span>
-        </p>
-
-        <h1 class="tp-hero__headline" id="hero-title">
-          Ganhe <span class="tp-hl">R$100 por hora com massagem</span> usando apenas suas mãos!
-        </h1>
+        <!-- 02/12/2026: a hero ficou só com a VSL. A pílula de parabéns e a
+             manchete saíram da tela porque a manchete agora está no próprio
+             vídeo, configurada na VTurb. O <h1> continua, escondido em
+             .sr-only, para o leitor de tela e para o aria-labelledby da
+             seção. -->
+        <h1 class="sr-only" id="hero-title">Ganhe R$100 por hora com massagem usando apenas suas mãos!</h1>
 
         <!-- VSL desta etapa (VTurb / ConverteAI, player 6b08553ec22fd0bdf615b845).
              Desde 26/11/2026 é um player só: o microlead02 reeditado SEM o print
@@ -134,6 +173,44 @@
               <iframe frameborder="0" allowfullscreen src="about:blank" id="ifr_6b08553ec22fd0bdf615b845" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" referrerpolicy="origin" onload=" this.onload=null, this.src='https://scripts.converteai.net/02abf0a0-3315-4bbc-83ab-8116ca43936a/players/6b08553ec22fd0bdf615b845/v4/embed.html' +(location.search||'?') +'&vl=' +encodeURIComponent(location.href)"></iframe>
             </div>
           </div>
+          <!-- DELAY DA VSL: libera o resto da página aos 7:23 do vídeo
+               (ver o comentário "DELAY DA VSL" no <head>).
+               O SDK da VTurb, carregado logo acima, dispara no próprio
+               iframe:
+                 - iframe:connected, quando o player conecta;
+                 - video:timeupdate, com detail.time em segundos. Esse só
+                   corre depois que a pessoa dá o play de verdade: a prévia
+                   muda que toca sozinha não conta.
+               Se o player não conectar em 30 s (bloqueador, rede ruim), a
+               página libera tudo, para o comprador não ficar sem os
+               botões. Esse caso não fica guardado. -->
+          <script>
+            (function () {
+              var SEGUNDOS = 443;   // 7:23
+              var CHAVE = "vsl-liberada-6b08553ec22fd0bdf615b845";
+              var raiz = document.documentElement;
+              if (!raiz.classList.contains("vsl-espera")) return;
+
+              var guardado = false;
+              function liberar(lembrar) {
+                raiz.classList.remove("vsl-espera");
+                if (!lembrar || guardado) return;
+                guardado = true;
+                try { localStorage.setItem(CHAVE, "1"); } catch (e) {}
+              }
+
+              var player = document.getElementById("ifr_6b08553ec22fd0bdf615b845");
+              if (!player) { liberar(false); return; }
+
+              var conectou = false;
+              player.addEventListener("iframe:connected", function () { conectou = true; });
+              player.addEventListener("video:timeupdate", function (e) {
+                conectou = true;
+                if (!guardado && e.detail && e.detail.time >= SEGUNDOS) liberar(true);
+              });
+              setTimeout(function () { if (!conectou) liberar(false); }, 30000);
+            })();
+          </script>
         </div>
 
       </div>
@@ -148,6 +225,8 @@
          O widget da Hotmart já está colado aqui. Todos os botões da
          página apontam para #funil, então é só este bloco que
          precisa existir. -->
+    <!-- DELAY DA VSL: até os 7:23 do vídeo este bloco fica dobrado,
+         não escondido (ver o <head>). -->
     <section class="mml-funnel" id="funil" aria-label="Escolha sua condição">
       <div class="tp-container">
         <div class="mml-slot" data-reveal>
@@ -163,7 +242,7 @@
     <!-- ==================== /FUNIL ==================== -->
 
     <!-- ==================== DOBRA 2 — O PRÓXIMO PASSO ==================== -->
-    <section class="tp-section tp-section--blush" aria-labelledby="passo-title">
+    <section class="tp-section tp-section--blush" aria-labelledby="passo-title" data-depois-da-vsl>
       <div class="tp-container tp-container--narrow">
         <div class="tp-head" data-reveal>
           <span class="tp-eyebrow">O próximo passo</span>
@@ -189,7 +268,7 @@
     <!-- ==================== /DOBRA 2 ==================== -->
 
     <!-- ==================== DOBRA 3 — BÔNUS ==================== -->
-    <section class="tp-section tp-section--ivory" aria-labelledby="bonus-title">
+    <section class="tp-section tp-section--ivory" aria-labelledby="bonus-title" data-depois-da-vsl>
       <div class="tp-container tp-container--narrow">
         <div class="tp-head" data-reveal>
           <span class="tp-eyebrow">Junto com o método</span>
@@ -215,7 +294,7 @@
     <!-- ==================== /DOBRA 3 ==================== -->
 
     <!-- ==================== DOBRA 4 — OFERTA ==================== -->
-    <section class="tp-section tp-section--offer" id="oferta" aria-labelledby="offer-title">
+    <section class="tp-section tp-section--offer" id="oferta" aria-labelledby="offer-title" data-depois-da-vsl>
       <div class="tp-container">
         <div class="tp-head" data-reveal>
           <span class="tp-eyebrow">Sua condição</span>
@@ -265,7 +344,7 @@
   </main>
 
   <!-- ==================== FOOTER ==================== -->
-  <footer class="footer" role="contentinfo">
+  <footer class="footer" role="contentinfo" data-depois-da-vsl>
     <div class="container">
       <div class="footer__top">
         <p class="footer__copy">
