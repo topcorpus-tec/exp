@@ -46,6 +46,18 @@
 /lt-v5-sp/*
   X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
 
+# As cópias dos funis da PagTrust (-pag) e da LIA (-lia), de 02/12/2026.
+# As da lt-v4-v2-sp já caem no /lt-v4-*; as do upsell e do downsell, nos
+# /upsell1-mml-* e /up-down-mml-*. Ficam aqui as da V5 e da confirmação.
+/lt-v5-sp-pag
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+/lt-v5-sp-pag/*
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+/lt-v5-sp-lia
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+/lt-v5-sp-lia/*
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+
 # A v6 (lt-v6) nasceu em 23/11/2026 como cópia da lt-v5, com a oferta em
 # pacotes (Básico, Premium e o popup do Premium). Nasceu como lt-v5-v2 e
 # foi renomeada no mesmo dia. Fora dos buscadores pelo mesmo motivo.
@@ -122,4 +134,11 @@
 # A confirmacao-v3 nasceu em 21/10/2026, com a pesquisa como ação principal.
 # Fora dos buscadores pelo mesmo motivo: também é pós-compra.
 /confirmacao-v3/*
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+
+# As cópias da /confirmacao/ para os funis da PagTrust e da LIA (02/12/2026).
+# Fora dos buscadores pelo mesmo motivo: também são pós-compra.
+/confirmacao-pag/*
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+/confirmacao-lia/*
   X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
