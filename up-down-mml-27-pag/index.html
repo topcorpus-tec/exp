@@ -156,10 +156,15 @@
         <div class="mml-slot" data-reveal>
           <!-- PagTrust (02/12/2026): aqui ficava o widget de funil da
                Hotmart, que só funciona depois de uma compra feita na
-               Hotmart. PENDENTE: o código dos botões de aceitar e recusar
-               da PagTrust entra neste lugar. Os botões da página apontam
-               para #funil. -->
-          <div id="funil-pag"></div>
+               Hotmart. No lugar entrou o div dos botões de aceitar e
+               recusar da PagTrust, colado como a plataforma entrega. Quem
+               monta os botões dentro dele é o script da PagTrust, no fim
+               do <body>; ele lê os dados da compra na URL com que a
+               PagTrust manda o comprador para cá. Os botões da página
+               apontam para #funil. -->
+          <div id="funil-pag">
+            <div class="pagtrust-upsell-button-div" primary-color="#28a745"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -294,6 +299,12 @@
     </div>
   </footer>
   <!-- ==================== /FOOTER ==================== -->
+
+  <!-- PagTrust: script dos botões de aceitar e recusar, colado como a
+       plataforma entrega ("texto para final do body"). Ele carrega o
+       upsell.min.js da PagTrust, que monta os botões no
+       .pagtrust-upsell-button-div do #funil. -->
+  <script>(function (P, l, a, t, f, o, r, m) { if (l[t]) return; l[t] = 1; a = l.getElementsByTagName("body")[0]; const s = l.createElement("script"); s.src = "https://static.pagtrust.com.br/js/upsell.min.js"; s.async = 1;s.defer = 1; s.addEventListener("load", () => { if (P.upsell) { P.upsell?.({}); }}); a.appendChild(s); })(window, document, null, "platform-initialized");</script>
 
 </body>
 </html>
