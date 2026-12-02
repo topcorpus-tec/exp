@@ -24,6 +24,16 @@
 <link rel="preload" as="font" type="font/woff2" href="https://pcm.topcorpus.com.br/assets/shared/fonts/Manrope-600.woff2" crossorigin />
 <link rel="preload" as="font" type="font/woff2" href="https://pcm.topcorpus.com.br/assets/shared/fonts/Manrope-800.woff2" crossorigin />
 
+<script>
+  /* Abas do índice: a aba vem do endereço (#lia, #pagtrust), ou Hotmart.
+     Fica no <html> antes de a página desenhar, para as outras abas não
+     aparecerem por um instante. */
+  (function () {
+    var a = location.hash.slice(1);
+    if (a !== "lia" && a !== "pagtrust") a = "hotmart";
+    document.documentElement.setAttribute("data-aba", a);
+  })();
+</script>
 <style>
 /* =========================================================================
    Índice das páginas — EXP
@@ -341,6 +351,53 @@ body {
 .pe strong { color: var(--ink-2); }
 .pe code { padding: .1em .38em; border-radius: 5px; background: var(--neutro-bg);
            font-family: var(--mono); font-size: .88em; color: var(--ink-2); }
+
+/* =========================================================================
+   Abas por plataforma (02/12/2026)
+
+   Três botões grandes no alto: Hotmart, LIA e PagTrust. Cada um tem a sua
+   cor, repetida na faixa de aviso do painel, para não haver dúvida de qual
+   funil está aberto. O <html data-aba> diz qual painel aparece; sem JS
+   não há data-aba e os três aparecem.
+   ========================================================================= */
+.aba--hotmart,  .painel__aviso--hotmart  { --cor: #E8461F; --cor-bg: #FDEDE8; }
+.aba--lia,      .painel__aviso--lia      { --cor: #6D3FD6; --cor-bg: #F1ECFD; }
+.aba--pagtrust, .painel__aviso--pagtrust { --cor: #0E8467; --cor-bg: #E5F5F0; }
+
+.abas {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.4rem, 1.6vw, .6rem);
+  margin-top: clamp(1.4rem, 4vw, 2.2rem);
+}
+.aba {
+  appearance: none; font: inherit; cursor: pointer; text-align: left;
+  display: flex; flex-direction: column; gap: .15rem; min-width: 0;
+  padding: clamp(.75rem, 2.4vw, 1.1rem) clamp(.55rem, 2.6vw, 1.3rem);
+  background: var(--surface); border: 2px solid var(--line); border-top: 6px solid var(--cor);
+  border-radius: 14px; color: var(--ink);
+  transition: background-color .15s, border-color .15s, box-shadow .15s;
+}
+.aba:hover { border-color: var(--cor); }
+.aba:focus-visible { outline: 3px solid var(--cor); outline-offset: 2px; }
+.aba__nome { font-size: clamp(.95rem, 3.6vw, 1.45rem); font-weight: 800; letter-spacing: -.01em; white-space: nowrap; }
+.aba__n { font-size: .78rem; font-weight: 600; color: var(--muted); }
+html[data-aba] .aba[aria-selected="true"] {
+  background: var(--cor); border-color: var(--cor); color: #fff;
+  box-shadow: 0 8px 20px -10px var(--cor);
+}
+html[data-aba] .aba[aria-selected="true"] .aba__n { color: rgba(255, 255, 255, .85); }
+
+.painel:focus { outline: none; }
+.painel__aviso {
+  margin: clamp(1.2rem, 3vw, 1.6rem) 0 0; padding: .7rem .95rem;
+  border-left: 5px solid var(--cor); border-radius: 10px;
+  background: var(--cor-bg); color: var(--ink-2); font-size: .88rem;
+}
+.painel__aviso b { color: var(--cor); }
+
+html[data-aba] .painel { display: none; }
+html[data-aba="hotmart"]  #painel-hotmart,
+html[data-aba="lia"]      #painel-lia,
+html[data-aba="pagtrust"] #painel-pagtrust { display: block; }
 </style>
 </head>
 <body>
@@ -364,6 +421,32 @@ body {
 </header>
 
 <div class="wrap">
+
+  <!-- ==================== ABAS POR PLATAFORMA ====================
+       Desde 02/12/2026 o índice abre em abas, uma por plataforma de
+       pagamento (pedido do Emilio: "botões grandes lá em cima... Hotmart,
+       LIA, PagTrust... pra evitar qualquer B.O."). Cada aba mostra só as
+       páginas daquele funil: as da LIA terminam em -lia e as da PagTrust
+       em -pag. A aba aberta fica no endereço (#hotmart, #lia, #pagtrust),
+       para dar para mandar o link já na aba certa. Sem JS, aparecem as
+       três, uma embaixo da outra. -->
+  <div class="abas" role="tablist" aria-label="Plataforma de pagamento">
+    <button class="aba aba--hotmart" id="aba-hotmart" type="button" role="tab" aria-controls="painel-hotmart" aria-selected="true" data-aba="hotmart">
+      <span class="aba__nome">Hotmart</span>
+      <span class="aba__n">16 páginas</span>
+    </button>
+    <button class="aba aba--lia" id="aba-lia" type="button" role="tab" aria-controls="painel-lia" aria-selected="false" data-aba="lia">
+      <span class="aba__nome">LIA</span>
+      <span class="aba__n">5 páginas</span>
+    </button>
+    <button class="aba aba--pagtrust" id="aba-pagtrust" type="button" role="tab" aria-controls="painel-pagtrust" aria-selected="false" data-aba="pagtrust">
+      <span class="aba__nome">PagTrust</span>
+      <span class="aba__n">5 páginas</span>
+    </button>
+  </div>
+
+  <div class="painel" id="painel-hotmart" role="tabpanel" aria-labelledby="aba-hotmart" tabindex="-1">
+  <p class="painel__aviso painel__aviso--hotmart">Funil da <b>Hotmart</b>: checkout pela Hotmart (pelo SF). Os endereços não têm sufixo.</p>
 
   <!-- ==================== QUIZ ==================== -->
   <!-- Fica na Inlead, não no EXP: tem um endereço só, sem o par fb/gg. -->
@@ -900,143 +983,10 @@ body {
     </div>
   </section>
 
-  <!-- ==================== FUNIL PAGTRUST ====================
-       Cópias das páginas do funil para a PagTrust, criadas em 02/12/2026,
-       com "-pag" no fim do endereço. Os botões de compra e os de
-       aceitar/recusar do upsell e do downsell esperam os links da
-       PagTrust; até lá não levam a lugar nenhum (nunca para a Hotmart). -->
-  <section class="grupo">
-    <div class="grupo__cab">
-      <span class="grupo__rot grupo__rot--neutro">PagTrust</span>
-      <h2>Funil PagTrust</h2>
-      <span class="grupo__n">5 páginas &middot; venda (V4 Verde e V5 sem pacote), upsell, downsell e confirmação &middot; endereços com -pag no fim</span>
-    </div>
+  </div>
 
-    <div class="grade">
-
-      <article class="bloco bloco--t27">
-        <div class="bloco__topo">
-          <h3 class="bloco__nome">V4 Verde &middot; sem pacote &middot; PagTrust</h3>
-          <span class="bloco__preco">R$ 27</span>
-        </div>
-        <p class="bloco__papel">cópia da V4 Verde sem pacote, para o funil da PagTrust</p>
-        <ul class="planos" aria-label="Plano e checkout">
-          <li><span class="planos__nome">Oferta única</span><span class="planos__preco">R$ 27</span><span class="planos__sf planos__sf--falta">sem link: checkout da PagTrust</span></li>
-        </ul>
-        <span class="bloco__slug">/lt-v4-v2-sp-pag/</span>
-        <div class="bloco__urls">
-          <a class="bloco__url" href="https://exp-fb.topcorpus.com.br/lt-v4-v2-sp-pag/"><b>fb</b> exp-fb.topcorpus.com.br/lt-v4-v2-sp-pag/</a>
-          <a class="bloco__url" href="https://exp-gg.topcorpus.com.br/lt-v4-v2-sp-pag/"><b>gg</b> exp-gg.topcorpus.com.br/lt-v4-v2-sp-pag/</a>
-          <a class="bloco__url" href="https://exp-org.topcorpus.com.br/lt-v4-v2-sp-pag/"><b>org</b> exp-org.topcorpus.com.br/lt-v4-v2-sp-pag/</a>
-        </div>
-        <div class="bloco__pe">
-          <div class="falta"><span>checkout de R$ 27</span></div>
-          <div class="copias">
-            <button class="cp" type="button" data-copiar="https://exp-fb.topcorpus.com.br/lt-v4-v2-sp-pag/">Copiar fb</button>
-            <button class="cp" type="button" data-copiar="https://exp-gg.topcorpus.com.br/lt-v4-v2-sp-pag/">Copiar gg</button>
-            <button class="cp" type="button" data-copiar="https://exp-org.topcorpus.com.br/lt-v4-v2-sp-pag/">Copiar org</button>
-          </div>
-          <a class="abrir" href="/lt-v4-v2-sp-pag/"><span>Abrir página</span><span aria-hidden="true">&rarr;</span></a>
-        </div>
-      </article>
-
-      <article class="bloco bloco--t27">
-        <div class="bloco__topo">
-          <h3 class="bloco__nome">V5 &middot; sem pacote &middot; PagTrust</h3>
-          <span class="bloco__preco">R$ 27</span>
-        </div>
-        <p class="bloco__papel">cópia da V5 sem pacote, para o funil da PagTrust</p>
-        <ul class="planos" aria-label="Plano e checkout">
-          <li><span class="planos__nome">Oferta única</span><span class="planos__preco">R$ 27</span><span class="planos__sf planos__sf--falta">sem link: checkout da PagTrust</span></li>
-        </ul>
-        <span class="bloco__slug">/lt-v5-sp-pag/</span>
-        <div class="bloco__urls">
-          <a class="bloco__url" href="https://exp-fb.topcorpus.com.br/lt-v5-sp-pag/"><b>fb</b> exp-fb.topcorpus.com.br/lt-v5-sp-pag/</a>
-          <a class="bloco__url" href="https://exp-gg.topcorpus.com.br/lt-v5-sp-pag/"><b>gg</b> exp-gg.topcorpus.com.br/lt-v5-sp-pag/</a>
-          <a class="bloco__url" href="https://exp-org.topcorpus.com.br/lt-v5-sp-pag/"><b>org</b> exp-org.topcorpus.com.br/lt-v5-sp-pag/</a>
-        </div>
-        <div class="bloco__pe">
-          <div class="falta"><span>checkout de R$ 27</span></div>
-          <div class="copias">
-            <button class="cp" type="button" data-copiar="https://exp-fb.topcorpus.com.br/lt-v5-sp-pag/">Copiar fb</button>
-            <button class="cp" type="button" data-copiar="https://exp-gg.topcorpus.com.br/lt-v5-sp-pag/">Copiar gg</button>
-            <button class="cp" type="button" data-copiar="https://exp-org.topcorpus.com.br/lt-v5-sp-pag/">Copiar org</button>
-          </div>
-          <a class="abrir" href="/lt-v5-sp-pag/"><span>Abrir página</span><span aria-hidden="true">&rarr;</span></a>
-        </div>
-      </article>
-
-      <article class="bloco bloco--t27">
-        <div class="bloco__topo">
-          <h3 class="bloco__nome">Upsell &middot; PagTrust</h3>
-          <span class="bloco__preco">R$ 297</span>
-        </div>
-        <p class="bloco__papel">cópia do Upsell do Método Mãos Lucrativas, para o funil da PagTrust</p>
-        <span class="bloco__slug">/upsell1-mml-27-pag/</span>
-        <div class="bloco__urls">
-          <a class="bloco__url" href="https://exp-fb.topcorpus.com.br/upsell1-mml-27-pag/"><b>fb</b> exp-fb.topcorpus.com.br/upsell1-mml-27-pag/</a>
-          <a class="bloco__url" href="https://exp-gg.topcorpus.com.br/upsell1-mml-27-pag/"><b>gg</b> exp-gg.topcorpus.com.br/upsell1-mml-27-pag/</a>
-          <a class="bloco__url" href="https://exp-org.topcorpus.com.br/upsell1-mml-27-pag/"><b>org</b> exp-org.topcorpus.com.br/upsell1-mml-27-pag/</a>
-        </div>
-        <div class="bloco__pe">
-          <div class="falta"><span>botões de aceitar e recusar</span></div>
-          <div class="copias">
-            <button class="cp" type="button" data-copiar="https://exp-fb.topcorpus.com.br/upsell1-mml-27-pag/">Copiar fb</button>
-            <button class="cp" type="button" data-copiar="https://exp-gg.topcorpus.com.br/upsell1-mml-27-pag/">Copiar gg</button>
-            <button class="cp" type="button" data-copiar="https://exp-org.topcorpus.com.br/upsell1-mml-27-pag/">Copiar org</button>
-          </div>
-          <a class="abrir" href="/upsell1-mml-27-pag/"><span>Abrir página</span><span aria-hidden="true">&rarr;</span></a>
-        </div>
-      </article>
-
-      <article class="bloco bloco--t27">
-        <div class="bloco__topo">
-          <h3 class="bloco__nome">Downsell do Upsell &middot; PagTrust</h3>
-          <span class="bloco__preco">R$ 197</span>
-        </div>
-        <p class="bloco__papel">cópia do Downsell do Upsell, para o funil da PagTrust</p>
-        <span class="bloco__slug">/up-down-mml-27-pag/</span>
-        <div class="bloco__urls">
-          <a class="bloco__url" href="https://exp-fb.topcorpus.com.br/up-down-mml-27-pag/"><b>fb</b> exp-fb.topcorpus.com.br/up-down-mml-27-pag/</a>
-          <a class="bloco__url" href="https://exp-gg.topcorpus.com.br/up-down-mml-27-pag/"><b>gg</b> exp-gg.topcorpus.com.br/up-down-mml-27-pag/</a>
-          <a class="bloco__url" href="https://exp-org.topcorpus.com.br/up-down-mml-27-pag/"><b>org</b> exp-org.topcorpus.com.br/up-down-mml-27-pag/</a>
-        </div>
-        <div class="bloco__pe">
-          <div class="falta"><span>botões de aceitar e recusar</span></div>
-          <div class="copias">
-            <button class="cp" type="button" data-copiar="https://exp-fb.topcorpus.com.br/up-down-mml-27-pag/">Copiar fb</button>
-            <button class="cp" type="button" data-copiar="https://exp-gg.topcorpus.com.br/up-down-mml-27-pag/">Copiar gg</button>
-            <button class="cp" type="button" data-copiar="https://exp-org.topcorpus.com.br/up-down-mml-27-pag/">Copiar org</button>
-          </div>
-          <a class="abrir" href="/up-down-mml-27-pag/"><span>Abrir página</span><span aria-hidden="true">&rarr;</span></a>
-        </div>
-      </article>
-
-      <article class="bloco bloco--azul">
-        <div class="bloco__topo">
-          <h3 class="bloco__nome">Compra aprovada &middot; PagTrust</h3>
-          <span class="bloco__preco bloco__preco--vazio">&mdash;</span>
-        </div>
-        <p class="bloco__papel">cópia da /confirmacao/, para o funil da PagTrust</p>
-        <span class="bloco__slug">/confirmacao-pag/</span>
-        <div class="bloco__urls">
-          <a class="bloco__url" href="https://exp-fb.topcorpus.com.br/confirmacao-pag/"><b>fb</b> exp-fb.topcorpus.com.br/confirmacao-pag/</a>
-          <a class="bloco__url" href="https://exp-gg.topcorpus.com.br/confirmacao-pag/"><b>gg</b> exp-gg.topcorpus.com.br/confirmacao-pag/</a>
-          <a class="bloco__url" href="https://exp-org.topcorpus.com.br/confirmacao-pag/"><b>org</b> exp-org.topcorpus.com.br/confirmacao-pag/</a>
-        </div>
-        <div class="bloco__pe">
-          <div class="falta"><span>conferir o bloco do app da Hotmart</span></div>
-          <div class="copias">
-            <button class="cp" type="button" data-copiar="https://exp-fb.topcorpus.com.br/confirmacao-pag/">Copiar fb</button>
-            <button class="cp" type="button" data-copiar="https://exp-gg.topcorpus.com.br/confirmacao-pag/">Copiar gg</button>
-            <button class="cp" type="button" data-copiar="https://exp-org.topcorpus.com.br/confirmacao-pag/">Copiar org</button>
-          </div>
-          <a class="abrir" href="/confirmacao-pag/"><span>Abrir página</span><span aria-hidden="true">&rarr;</span></a>
-        </div>
-      </article>
-
-    </div>
-  </section>
+  <div class="painel" id="painel-lia" role="tabpanel" aria-labelledby="aba-lia" tabindex="-1">
+  <p class="painel__aviso painel__aviso--lia">Funil da <b>LIA</b>: só endereços que terminam em <b>-lia</b>. Checkout e botões do upsell e do downsell da LIA.</p>
 
   <!-- ==================== FUNIL LIA ====================
        Cópias das páginas do funil para a LIA, criadas em 02/12/2026,
@@ -1176,6 +1126,151 @@ body {
     </div>
   </section>
 
+  </div>
+
+  <div class="painel" id="painel-pagtrust" role="tabpanel" aria-labelledby="aba-pagtrust" tabindex="-1">
+  <p class="painel__aviso painel__aviso--pagtrust">Funil da <b>PagTrust</b>: só endereços que terminam em <b>-pag</b>. Checkout e botões do upsell e do downsell da PagTrust.</p>
+
+  <!-- ==================== FUNIL PAGTRUST ====================
+       Cópias das páginas do funil para a PagTrust, criadas em 02/12/2026,
+       com "-pag" no fim do endereço. Os botões de compra e os de
+       aceitar/recusar do upsell e do downsell esperam os links da
+       PagTrust; até lá não levam a lugar nenhum (nunca para a Hotmart). -->
+  <section class="grupo">
+    <div class="grupo__cab">
+      <span class="grupo__rot grupo__rot--neutro">PagTrust</span>
+      <h2>Funil PagTrust</h2>
+      <span class="grupo__n">5 páginas &middot; venda (V4 Verde e V5 sem pacote), upsell, downsell e confirmação &middot; endereços com -pag no fim</span>
+    </div>
+
+    <div class="grade">
+
+      <article class="bloco bloco--t27">
+        <div class="bloco__topo">
+          <h3 class="bloco__nome">V4 Verde &middot; sem pacote &middot; PagTrust</h3>
+          <span class="bloco__preco">R$ 27</span>
+        </div>
+        <p class="bloco__papel">cópia da V4 Verde sem pacote, para o funil da PagTrust</p>
+        <ul class="planos" aria-label="Plano e checkout">
+          <li><span class="planos__nome">Oferta única</span><span class="planos__preco">R$ 27</span><span class="planos__sf planos__sf--falta">sem link: checkout da PagTrust</span></li>
+        </ul>
+        <span class="bloco__slug">/lt-v4-v2-sp-pag/</span>
+        <div class="bloco__urls">
+          <a class="bloco__url" href="https://exp-fb.topcorpus.com.br/lt-v4-v2-sp-pag/"><b>fb</b> exp-fb.topcorpus.com.br/lt-v4-v2-sp-pag/</a>
+          <a class="bloco__url" href="https://exp-gg.topcorpus.com.br/lt-v4-v2-sp-pag/"><b>gg</b> exp-gg.topcorpus.com.br/lt-v4-v2-sp-pag/</a>
+          <a class="bloco__url" href="https://exp-org.topcorpus.com.br/lt-v4-v2-sp-pag/"><b>org</b> exp-org.topcorpus.com.br/lt-v4-v2-sp-pag/</a>
+        </div>
+        <div class="bloco__pe">
+          <div class="falta"><span>checkout de R$ 27</span></div>
+          <div class="copias">
+            <button class="cp" type="button" data-copiar="https://exp-fb.topcorpus.com.br/lt-v4-v2-sp-pag/">Copiar fb</button>
+            <button class="cp" type="button" data-copiar="https://exp-gg.topcorpus.com.br/lt-v4-v2-sp-pag/">Copiar gg</button>
+            <button class="cp" type="button" data-copiar="https://exp-org.topcorpus.com.br/lt-v4-v2-sp-pag/">Copiar org</button>
+          </div>
+          <a class="abrir" href="/lt-v4-v2-sp-pag/"><span>Abrir página</span><span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="bloco bloco--t27">
+        <div class="bloco__topo">
+          <h3 class="bloco__nome">V5 &middot; sem pacote &middot; PagTrust</h3>
+          <span class="bloco__preco">R$ 27</span>
+        </div>
+        <p class="bloco__papel">cópia da V5 sem pacote, para o funil da PagTrust</p>
+        <ul class="planos" aria-label="Plano e checkout">
+          <li><span class="planos__nome">Oferta única</span><span class="planos__preco">R$ 27</span><span class="planos__sf planos__sf--falta">sem link: checkout da PagTrust</span></li>
+        </ul>
+        <span class="bloco__slug">/lt-v5-sp-pag/</span>
+        <div class="bloco__urls">
+          <a class="bloco__url" href="https://exp-fb.topcorpus.com.br/lt-v5-sp-pag/"><b>fb</b> exp-fb.topcorpus.com.br/lt-v5-sp-pag/</a>
+          <a class="bloco__url" href="https://exp-gg.topcorpus.com.br/lt-v5-sp-pag/"><b>gg</b> exp-gg.topcorpus.com.br/lt-v5-sp-pag/</a>
+          <a class="bloco__url" href="https://exp-org.topcorpus.com.br/lt-v5-sp-pag/"><b>org</b> exp-org.topcorpus.com.br/lt-v5-sp-pag/</a>
+        </div>
+        <div class="bloco__pe">
+          <div class="falta"><span>checkout de R$ 27</span></div>
+          <div class="copias">
+            <button class="cp" type="button" data-copiar="https://exp-fb.topcorpus.com.br/lt-v5-sp-pag/">Copiar fb</button>
+            <button class="cp" type="button" data-copiar="https://exp-gg.topcorpus.com.br/lt-v5-sp-pag/">Copiar gg</button>
+            <button class="cp" type="button" data-copiar="https://exp-org.topcorpus.com.br/lt-v5-sp-pag/">Copiar org</button>
+          </div>
+          <a class="abrir" href="/lt-v5-sp-pag/"><span>Abrir página</span><span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="bloco bloco--t27">
+        <div class="bloco__topo">
+          <h3 class="bloco__nome">Upsell &middot; PagTrust</h3>
+          <span class="bloco__preco">R$ 297</span>
+        </div>
+        <p class="bloco__papel">cópia do Upsell do Método Mãos Lucrativas, para o funil da PagTrust</p>
+        <span class="bloco__slug">/upsell1-mml-27-pag/</span>
+        <div class="bloco__urls">
+          <a class="bloco__url" href="https://exp-fb.topcorpus.com.br/upsell1-mml-27-pag/"><b>fb</b> exp-fb.topcorpus.com.br/upsell1-mml-27-pag/</a>
+          <a class="bloco__url" href="https://exp-gg.topcorpus.com.br/upsell1-mml-27-pag/"><b>gg</b> exp-gg.topcorpus.com.br/upsell1-mml-27-pag/</a>
+          <a class="bloco__url" href="https://exp-org.topcorpus.com.br/upsell1-mml-27-pag/"><b>org</b> exp-org.topcorpus.com.br/upsell1-mml-27-pag/</a>
+        </div>
+        <div class="bloco__pe">
+          <div class="falta"><span>botões de aceitar e recusar</span></div>
+          <div class="copias">
+            <button class="cp" type="button" data-copiar="https://exp-fb.topcorpus.com.br/upsell1-mml-27-pag/">Copiar fb</button>
+            <button class="cp" type="button" data-copiar="https://exp-gg.topcorpus.com.br/upsell1-mml-27-pag/">Copiar gg</button>
+            <button class="cp" type="button" data-copiar="https://exp-org.topcorpus.com.br/upsell1-mml-27-pag/">Copiar org</button>
+          </div>
+          <a class="abrir" href="/upsell1-mml-27-pag/"><span>Abrir página</span><span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="bloco bloco--t27">
+        <div class="bloco__topo">
+          <h3 class="bloco__nome">Downsell do Upsell &middot; PagTrust</h3>
+          <span class="bloco__preco">R$ 197</span>
+        </div>
+        <p class="bloco__papel">cópia do Downsell do Upsell, para o funil da PagTrust</p>
+        <span class="bloco__slug">/up-down-mml-27-pag/</span>
+        <div class="bloco__urls">
+          <a class="bloco__url" href="https://exp-fb.topcorpus.com.br/up-down-mml-27-pag/"><b>fb</b> exp-fb.topcorpus.com.br/up-down-mml-27-pag/</a>
+          <a class="bloco__url" href="https://exp-gg.topcorpus.com.br/up-down-mml-27-pag/"><b>gg</b> exp-gg.topcorpus.com.br/up-down-mml-27-pag/</a>
+          <a class="bloco__url" href="https://exp-org.topcorpus.com.br/up-down-mml-27-pag/"><b>org</b> exp-org.topcorpus.com.br/up-down-mml-27-pag/</a>
+        </div>
+        <div class="bloco__pe">
+          <div class="falta"><span>botões de aceitar e recusar</span></div>
+          <div class="copias">
+            <button class="cp" type="button" data-copiar="https://exp-fb.topcorpus.com.br/up-down-mml-27-pag/">Copiar fb</button>
+            <button class="cp" type="button" data-copiar="https://exp-gg.topcorpus.com.br/up-down-mml-27-pag/">Copiar gg</button>
+            <button class="cp" type="button" data-copiar="https://exp-org.topcorpus.com.br/up-down-mml-27-pag/">Copiar org</button>
+          </div>
+          <a class="abrir" href="/up-down-mml-27-pag/"><span>Abrir página</span><span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="bloco bloco--azul">
+        <div class="bloco__topo">
+          <h3 class="bloco__nome">Compra aprovada &middot; PagTrust</h3>
+          <span class="bloco__preco bloco__preco--vazio">&mdash;</span>
+        </div>
+        <p class="bloco__papel">cópia da /confirmacao/, para o funil da PagTrust</p>
+        <span class="bloco__slug">/confirmacao-pag/</span>
+        <div class="bloco__urls">
+          <a class="bloco__url" href="https://exp-fb.topcorpus.com.br/confirmacao-pag/"><b>fb</b> exp-fb.topcorpus.com.br/confirmacao-pag/</a>
+          <a class="bloco__url" href="https://exp-gg.topcorpus.com.br/confirmacao-pag/"><b>gg</b> exp-gg.topcorpus.com.br/confirmacao-pag/</a>
+          <a class="bloco__url" href="https://exp-org.topcorpus.com.br/confirmacao-pag/"><b>org</b> exp-org.topcorpus.com.br/confirmacao-pag/</a>
+        </div>
+        <div class="bloco__pe">
+          <div class="falta"><span>conferir o bloco do app da Hotmart</span></div>
+          <div class="copias">
+            <button class="cp" type="button" data-copiar="https://exp-fb.topcorpus.com.br/confirmacao-pag/">Copiar fb</button>
+            <button class="cp" type="button" data-copiar="https://exp-gg.topcorpus.com.br/confirmacao-pag/">Copiar gg</button>
+            <button class="cp" type="button" data-copiar="https://exp-org.topcorpus.com.br/confirmacao-pag/">Copiar org</button>
+          </div>
+          <a class="abrir" href="/confirmacao-pag/"><span>Abrir página</span><span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  </div>
+
 </div>
 
 <script>
@@ -1217,5 +1312,38 @@ body {
   });
 </script>
 
+
+<script>
+  // Abas por plataforma: clique ou setas do teclado trocam o painel, e a
+  // aba aberta vai para o endereço (#hotmart, #lia, #pagtrust).
+  (function () {
+    var abas = [].slice.call(document.querySelectorAll(".aba"));
+    if (!abas.length) return;
+    function abrir(chave, foco) {
+      document.documentElement.setAttribute("data-aba", chave);
+      abas.forEach(function (a) {
+        var on = a.getAttribute("data-aba") === chave;
+        a.setAttribute("aria-selected", on ? "true" : "false");
+        a.tabIndex = on ? 0 : -1;
+        if (on && foco) a.focus();
+      });
+      if (history.replaceState) history.replaceState(null, "", "#" + chave);
+    }
+    abas.forEach(function (a, i) {
+      a.addEventListener("click", function () { abrir(a.getAttribute("data-aba")); });
+      a.addEventListener("keydown", function (e) {
+        var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        abrir(abas[(i + d + abas.length) % abas.length].getAttribute("data-aba"), true);
+      });
+    });
+    window.addEventListener("hashchange", function () {
+      var c = location.hash.slice(1);
+      if (c === "hotmart" || c === "lia" || c === "pagtrust") abrir(c);
+    });
+    abrir(document.documentElement.getAttribute("data-aba") || "hotmart");
+  })();
+</script>
 </body>
 </html>
