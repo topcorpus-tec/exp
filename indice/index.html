@@ -298,7 +298,10 @@ body {
 }
 .bloco__url:hover, .bloco__url:focus-visible { color: var(--ink-2); text-decoration: underline; }
 .bloco__url b { font-family: Manrope, sans-serif; font-size: .68rem; font-weight: 800;
-                letter-spacing: .07em; text-transform: uppercase; color: var(--faint); }
+                letter-spacing: .07em; text-transform: uppercase; color: var(--faint);
+                /* Endereço comprido (os -pag e -lia) quebra só a URL; o rótulo
+                   ficava espremido e virava "OR / G". */
+                flex: none; white-space: nowrap; }
 
 /* Empurra o rodapé do bloco para a base, para os blocos da mesma linha
    terminarem alinhados mesmo com textos de alturas diferentes. */
@@ -996,11 +999,14 @@ html[data-aba="pagtrust"] #painel-pagtrust { display: block; }
        Em 03/12/2026 entrou a cópia da /upsell-api-27/ (a "API do
        upsell"), pedido do Emilio: quem comprou o Manual pela LIA
        recebe esta página, com a compra indo para a LIA. -->
+  <!-- 03/12/2026: a aba segue a mesma ordem da Hotmart, um grupo por
+       etapa: venda do Manual, Mãos Lucrativas (a API do upsell),
+       pós-compra (upsell e downsell) e confirmação. -->
   <section class="grupo">
     <div class="grupo__cab">
-      <span class="grupo__rot grupo__rot--neutro">LIA</span>
-      <h2>Funil LIA</h2>
-      <span class="grupo__n">6 páginas &middot; venda (V4 Verde e V5 sem pacote), upsell, downsell, API do upsell e confirmação &middot; endereços com -lia no fim</span>
+      <span class="grupo__rot grupo__rot--azul">Entrada</span>
+      <h2>Manual Ilustrado para Alívio da Dor</h2>
+      <span class="grupo__n">2 páginas &middot; V4 Verde e V5, sem pacote &middot; R$ 27</span>
     </div>
 
     <div class="grade">
@@ -1057,6 +1063,53 @@ html[data-aba="pagtrust"] #painel-pagtrust { display: block; }
         </div>
       </article>
 
+    </div>
+  </section>
+
+  <section class="grupo">
+    <div class="grupo__cab">
+      <span class="grupo__rot grupo__rot--neutro">Entrada</span>
+      <h2>Método Mãos Lucrativas</h2>
+      <span class="grupo__n">1 página &middot; a API do upsell &middot; R$ 297</span>
+    </div>
+
+    <div class="grade">
+
+      <article class="bloco bloco--t27">
+        <div class="bloco__topo">
+          <h3 class="bloco__nome">API do upsell &middot; LIA</h3>
+          <span class="bloco__preco">R$ 297</span>
+        </div>
+        <p class="bloco__papel">cópia da /upsell-api-27/ (Mãos Lucrativas), para o funil da LIA</p>
+        <span class="bloco__slug">/upsell-api-27-lia/</span>
+        <div class="bloco__urls">
+          <a class="bloco__url" href="https://exp-fb.topcorpus.com.br/upsell-api-27-lia/"><b>fb</b> exp-fb.topcorpus.com.br/upsell-api-27-lia/</a>
+          <a class="bloco__url" href="https://exp-gg.topcorpus.com.br/upsell-api-27-lia/"><b>gg</b> exp-gg.topcorpus.com.br/upsell-api-27-lia/</a>
+          <a class="bloco__url" href="https://exp-org.topcorpus.com.br/upsell-api-27-lia/"><b>org</b> exp-org.topcorpus.com.br/upsell-api-27-lia/</a>
+        </div>
+        <div class="bloco__pe">
+          <div class="falta"><span>link do checkout da LIA</span></div>
+          <div class="copias">
+            <button class="cp" type="button" data-copiar="https://exp-fb.topcorpus.com.br/upsell-api-27-lia/">Copiar fb</button>
+            <button class="cp" type="button" data-copiar="https://exp-gg.topcorpus.com.br/upsell-api-27-lia/">Copiar gg</button>
+            <button class="cp" type="button" data-copiar="https://exp-org.topcorpus.com.br/upsell-api-27-lia/">Copiar org</button>
+          </div>
+          <a class="abrir" href="/upsell-api-27-lia/"><span>Abrir página</span><span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="grupo">
+    <div class="grupo__cab">
+      <span class="grupo__rot grupo__rot--t27">Pós-compra</span>
+      <h2>Método Mãos Lucrativas &middot; ticket 27</h2>
+      <span class="grupo__n">2 etapas &middot; upsell e downsell &middot; botões da LIA</span>
+    </div>
+
+    <div class="grade">
+
       <article class="bloco bloco--t27">
         <div class="bloco__topo">
           <h3 class="bloco__nome">Upsell &middot; LIA</h3>
@@ -1103,28 +1156,17 @@ html[data-aba="pagtrust"] #painel-pagtrust { display: block; }
         </div>
       </article>
 
-      <article class="bloco bloco--t27">
-        <div class="bloco__topo">
-          <h3 class="bloco__nome">API do upsell &middot; LIA</h3>
-          <span class="bloco__preco">R$ 297</span>
-        </div>
-        <p class="bloco__papel">cópia da /upsell-api-27/ (Mãos Lucrativas), para o funil da LIA</p>
-        <span class="bloco__slug">/upsell-api-27-lia/</span>
-        <div class="bloco__urls">
-          <a class="bloco__url" href="https://exp-fb.topcorpus.com.br/upsell-api-27-lia/"><b>fb</b> exp-fb.topcorpus.com.br/upsell-api-27-lia/</a>
-          <a class="bloco__url" href="https://exp-gg.topcorpus.com.br/upsell-api-27-lia/"><b>gg</b> exp-gg.topcorpus.com.br/upsell-api-27-lia/</a>
-          <a class="bloco__url" href="https://exp-org.topcorpus.com.br/upsell-api-27-lia/"><b>org</b> exp-org.topcorpus.com.br/upsell-api-27-lia/</a>
-        </div>
-        <div class="bloco__pe">
-          <div class="falta"><span>link do checkout da LIA</span></div>
-          <div class="copias">
-            <button class="cp" type="button" data-copiar="https://exp-fb.topcorpus.com.br/upsell-api-27-lia/">Copiar fb</button>
-            <button class="cp" type="button" data-copiar="https://exp-gg.topcorpus.com.br/upsell-api-27-lia/">Copiar gg</button>
-            <button class="cp" type="button" data-copiar="https://exp-org.topcorpus.com.br/upsell-api-27-lia/">Copiar org</button>
-          </div>
-          <a class="abrir" href="/upsell-api-27-lia/"><span>Abrir página</span><span aria-hidden="true">&rarr;</span></a>
-        </div>
-      </article>
+    </div>
+  </section>
+
+  <section class="grupo">
+    <div class="grupo__cab">
+      <span class="grupo__rot grupo__rot--neutro">Obrigado</span>
+      <h2>Confirmação de compra</h2>
+      <span class="grupo__n">1 página &middot; fecha o funil do Manual</span>
+    </div>
+
+    <div class="grade">
 
       <article class="bloco bloco--azul">
         <div class="bloco__topo">
@@ -1165,11 +1207,14 @@ html[data-aba="pagtrust"] #painel-pagtrust { display: block; }
        Em 03/12/2026 entrou a cópia da /upsell-api-27/ (a "API do
        upsell"), pedido do Emilio: quem comprou o Manual pela PagTrust
        recebe esta página, com a compra indo para a PagTrust. -->
+  <!-- 03/12/2026: a aba segue a mesma ordem da Hotmart, um grupo por
+       etapa: venda do Manual, Mãos Lucrativas (a API do upsell),
+       pós-compra (upsell e downsell) e confirmação. -->
   <section class="grupo">
     <div class="grupo__cab">
-      <span class="grupo__rot grupo__rot--neutro">PagTrust</span>
-      <h2>Funil PagTrust</h2>
-      <span class="grupo__n">6 páginas &middot; venda (V4 Verde e V5 sem pacote), upsell, downsell, API do upsell e confirmação &middot; endereços com -pag no fim</span>
+      <span class="grupo__rot grupo__rot--azul">Entrada</span>
+      <h2>Manual Ilustrado para Alívio da Dor</h2>
+      <span class="grupo__n">2 páginas &middot; V4 Verde e V5, sem pacote &middot; R$ 27</span>
     </div>
 
     <div class="grade">
@@ -1226,6 +1271,53 @@ html[data-aba="pagtrust"] #painel-pagtrust { display: block; }
         </div>
       </article>
 
+    </div>
+  </section>
+
+  <section class="grupo">
+    <div class="grupo__cab">
+      <span class="grupo__rot grupo__rot--neutro">Entrada</span>
+      <h2>Método Mãos Lucrativas</h2>
+      <span class="grupo__n">1 página &middot; a API do upsell &middot; R$ 297</span>
+    </div>
+
+    <div class="grade">
+
+      <article class="bloco bloco--t27">
+        <div class="bloco__topo">
+          <h3 class="bloco__nome">API do upsell &middot; PagTrust</h3>
+          <span class="bloco__preco">R$ 297</span>
+        </div>
+        <p class="bloco__papel">cópia da /upsell-api-27/ (Mãos Lucrativas), para o funil da PagTrust</p>
+        <span class="bloco__slug">/upsell-api-27-pag/</span>
+        <div class="bloco__urls">
+          <a class="bloco__url" href="https://exp-fb.topcorpus.com.br/upsell-api-27-pag/"><b>fb</b> exp-fb.topcorpus.com.br/upsell-api-27-pag/</a>
+          <a class="bloco__url" href="https://exp-gg.topcorpus.com.br/upsell-api-27-pag/"><b>gg</b> exp-gg.topcorpus.com.br/upsell-api-27-pag/</a>
+          <a class="bloco__url" href="https://exp-org.topcorpus.com.br/upsell-api-27-pag/"><b>org</b> exp-org.topcorpus.com.br/upsell-api-27-pag/</a>
+        </div>
+        <div class="bloco__pe">
+          <div class="falta"><span>link do checkout da PagTrust</span></div>
+          <div class="copias">
+            <button class="cp" type="button" data-copiar="https://exp-fb.topcorpus.com.br/upsell-api-27-pag/">Copiar fb</button>
+            <button class="cp" type="button" data-copiar="https://exp-gg.topcorpus.com.br/upsell-api-27-pag/">Copiar gg</button>
+            <button class="cp" type="button" data-copiar="https://exp-org.topcorpus.com.br/upsell-api-27-pag/">Copiar org</button>
+          </div>
+          <a class="abrir" href="/upsell-api-27-pag/"><span>Abrir página</span><span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="grupo">
+    <div class="grupo__cab">
+      <span class="grupo__rot grupo__rot--t27">Pós-compra</span>
+      <h2>Método Mãos Lucrativas &middot; ticket 27</h2>
+      <span class="grupo__n">2 etapas &middot; upsell e downsell &middot; botões da PagTrust</span>
+    </div>
+
+    <div class="grade">
+
       <article class="bloco bloco--t27">
         <div class="bloco__topo">
           <h3 class="bloco__nome">Upsell &middot; PagTrust</h3>
@@ -1272,28 +1364,17 @@ html[data-aba="pagtrust"] #painel-pagtrust { display: block; }
         </div>
       </article>
 
-      <article class="bloco bloco--t27">
-        <div class="bloco__topo">
-          <h3 class="bloco__nome">API do upsell &middot; PagTrust</h3>
-          <span class="bloco__preco">R$ 297</span>
-        </div>
-        <p class="bloco__papel">cópia da /upsell-api-27/ (Mãos Lucrativas), para o funil da PagTrust</p>
-        <span class="bloco__slug">/upsell-api-27-pag/</span>
-        <div class="bloco__urls">
-          <a class="bloco__url" href="https://exp-fb.topcorpus.com.br/upsell-api-27-pag/"><b>fb</b> exp-fb.topcorpus.com.br/upsell-api-27-pag/</a>
-          <a class="bloco__url" href="https://exp-gg.topcorpus.com.br/upsell-api-27-pag/"><b>gg</b> exp-gg.topcorpus.com.br/upsell-api-27-pag/</a>
-          <a class="bloco__url" href="https://exp-org.topcorpus.com.br/upsell-api-27-pag/"><b>org</b> exp-org.topcorpus.com.br/upsell-api-27-pag/</a>
-        </div>
-        <div class="bloco__pe">
-          <div class="falta"><span>link do checkout da PagTrust</span></div>
-          <div class="copias">
-            <button class="cp" type="button" data-copiar="https://exp-fb.topcorpus.com.br/upsell-api-27-pag/">Copiar fb</button>
-            <button class="cp" type="button" data-copiar="https://exp-gg.topcorpus.com.br/upsell-api-27-pag/">Copiar gg</button>
-            <button class="cp" type="button" data-copiar="https://exp-org.topcorpus.com.br/upsell-api-27-pag/">Copiar org</button>
-          </div>
-          <a class="abrir" href="/upsell-api-27-pag/"><span>Abrir página</span><span aria-hidden="true">&rarr;</span></a>
-        </div>
-      </article>
+    </div>
+  </section>
+
+  <section class="grupo">
+    <div class="grupo__cab">
+      <span class="grupo__rot grupo__rot--neutro">Obrigado</span>
+      <h2>Confirmação de compra</h2>
+      <span class="grupo__n">1 página &middot; fecha o funil do Manual</span>
+    </div>
+
+    <div class="grade">
 
       <article class="bloco bloco--azul">
         <div class="bloco__topo">
