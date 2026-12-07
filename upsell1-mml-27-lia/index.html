@@ -113,7 +113,7 @@
        mesma etapa de funil, então compartilham a identidade verde. -->
   <link rel="stylesheet" href="assets/css/design-system.css" />
   <link rel="stylesheet" href="assets/css/taping.css" />
-  <link rel="stylesheet" href="assets/css/mml.css" />
+  <link rel="stylesheet" href="assets/css/mml.css?v=20261207" />
 
   <script src="assets/js/mml.js" defer></script>
 </head>
@@ -230,12 +230,30 @@
     <section class="mml-funnel" id="funil" aria-label="Escolha sua condição">
       <div class="tp-container">
         <div class="mml-slot" data-reveal>
-          <!-- LIA (02/12/2026): aqui ficava o widget de funil da
-               Hotmart, que só funciona depois de uma compra feita na
-               Hotmart. PENDENTE: o código dos botões de aceitar e recusar
-               da LIA entra neste lugar. Os botões da página apontam
-               para #funil. -->
-          <div id="funil-lia"></div>
+          <!-- LIA (07/12/2026): aqui ficava o widget de funil da Hotmart.
+               A LIA não mandou código de botão de 1 clique, então são dois
+               links comuns:
+                 - "sim" abre a oferta de upsell (R$ 297) no checkout da LIA (a pessoa
+                   preenche o pagamento de novo);
+                 - "não" segue o funil, para o downsell da LIA.
+               Se a LIA entregar um código de 1 clique, ele entra no lugar
+               destes dois links. Os outros botões da página apontam para
+               #funil. -->
+          <div id="funil-lia" class="mml-lia">
+            <a class="btn btn--tp" href="https://pague.lia.com.br/topcorpus/oferta?offer_id=QNr1aMaVhjoJz22SQj5hN2">Sim, quero o Método Mãos Lucrativas</a>
+            <a class="mml-lia__nao" href="/up-down-mml-27-lia/">Não, obrigado. Vou seguir sem o método.</a>
+          </div>
+          <script>
+            /* O "sim" já sai com os parâmetros da URL (UTMs e o que a LIA
+               mandar), porque o GTM completa os links externos. O "não" é
+               interno e o GTM não mexe nele; aqui ele leva os mesmos
+               parâmetros para a próxima página do funil. */
+            (function () {
+              var q = location.search;
+              var nao = document.querySelector("#funil-lia .mml-lia__nao");
+              if (q && nao) nao.href = nao.getAttribute("href") + q;
+            })();
+          </script>
         </div>
       </div>
     </section>

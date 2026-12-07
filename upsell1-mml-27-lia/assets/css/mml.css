@@ -724,3 +724,27 @@
 @media (prefers-reduced-motion: reduce) {
   [data-delay] { animation: none; }
 }
+
+/* =========================================================================
+   13. BOTÕES DA LIA (só nas cópias -lia, 07/12/2026)
+
+   A LIA não tem botão de 1 clique como a Hotmart e a PagTrust: o "sim" é
+   um link para a oferta no checkout da LIA, e o "não" segue o funil. O
+   "não" fica discreto, como texto, para o "sim" ser a ação principal.
+   ========================================================================= */
+.mml-lia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  text-align: center;
+}
+.mml-lia .btn--tp { width: min(100%, 520px); }
+.mml-lia__nao {
+  font-size: .92rem;
+  color: var(--tp-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.mml-lia__nao:hover,
+.mml-lia__nao:focus-visible { color: var(--tp-ink); }
