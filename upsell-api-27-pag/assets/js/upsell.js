@@ -20,12 +20,12 @@
 
      Na /upsell-api-27/ o destino é o "link-pagina" (página de vendas do MML 2.0,
      que leva ao checkout da Hotmart). Esta cópia é do funil da PagTrust
-     (03/12/2026), e a compra não pode cair na Hotmart. PENDENTE: o link do
-     checkout da PagTrust para o Método Mãos Lucrativas (R$ 297). Vazio, o
-     botão de compra fica inerte e o console avisa. Trocar aqui muda todos
-     os botões [data-checkout] de uma vez.
+     (03/12/2026), e a compra não pode cair na Hotmart: o destino é o
+     checkout da PagTrust "Método Mãos Lucrativas 2.0 - Upsell", R$ 297, recebido em 07/12/2026.
+     Se ficar vazio, o botão de compra fica inerte e o console avisa.
+     Trocar aqui muda todos os botões [data-checkout] de uma vez.
      ======================================================================= */
-  var CHECKOUT_URL = "";
+  var CHECKOUT_URL = "https://checkout.pagtrust.com.br/ckd4757e08?funnel=fn44ee8789";
 
   /* A revisão do doc tirou as duas dobras de WhatsApp — "Fale diretamente com
      minha equipe" e "Precisa de ajuda?" —, então não sobrou nenhum botão
