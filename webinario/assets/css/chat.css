@@ -1,22 +1,23 @@
 /* =========================================================================
    Chat ao vivo do webinário: visual
 
-   Tema escuro, nas cores da página: cartão verde profundo, texto claro,
-   dourado para a equipe e o botão verde para enviar. Segue o desenho do chat das lives do YouTube (bolinha com
+   Tema escuro, quase preto (pedido de 08/12: "mais escuro"), com um fio
+   de verde; texto claro, dourado para a equipe e o botão verde para
+   enviar. Segue o desenho do chat das lives do YouTube (bolinha com
    a inicial, nome e mensagem na mesma linha, fixada no alto, campo no pé)
    e acrescenta curtir, responder e enquete.
 
    As cores ficam nas variáveis logo abaixo.
    ========================================================================= */
 .chat {
-  --chat-fundo: #052113;
-  --chat-fundo-2: #041A0F;
-  --chat-cartao: rgba(255, 255, 255, .045);
-  --chat-cartao-forte: rgba(255, 255, 255, .08);
-  --chat-linha: rgba(184, 255, 158, .12);
-  --chat-tinta: #EAF3EC;
-  --chat-nome: #93B29E;
-  --chat-apoio: #7E9C89;
+  --chat-fundo: #080D0A;
+  --chat-fundo-2: #050806;
+  --chat-cartao: rgba(255, 255, 255, .04);
+  --chat-cartao-forte: rgba(255, 255, 255, .075);
+  --chat-linha: rgba(255, 255, 255, .08);
+  --chat-tinta: #E8EEEA;
+  --chat-nome: #8DA597;
+  --chat-apoio: #6F8579;
   --chat-verde: #7CE58A;
   --chat-verde-fundo: #1CB332;
   --chat-dourado: #F1CA71;
@@ -47,7 +48,7 @@
   gap: .4rem .7rem;
   padding: .85rem 1rem;
   border-bottom: 1px solid var(--chat-linha);
-  background: rgba(0, 0, 0, .12);
+  background: rgba(255, 255, 255, .02);
 }
 .chat__titulo {
   margin: 0;
@@ -282,13 +283,13 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: rgba(184, 255, 158, .18) transparent;
+  scrollbar-color: rgba(255, 255, 255, .15) transparent;
 }
 
 .chat__sistema {
   margin: .2rem .9rem .6rem;
   padding: .6rem .75rem;
-  border: 1px dashed rgba(184, 255, 158, .18);
+  border: 1px dashed rgba(255, 255, 255, .12);
   border-radius: 10px;
   color: var(--chat-apoio);
   font-size: .78rem;
@@ -326,8 +327,8 @@
   height: 28px;
   margin-top: .05rem;
   border-radius: 50%;
-  background: hsl(var(--matiz) 32% 26%);
-  color: hsl(var(--matiz) 75% 86%);
+  background: hsl(var(--matiz) 28% 20%);
+  color: hsl(var(--matiz) 70% 84%);
   font-size: .78rem;
   font-weight: 800;
   line-height: 1;
@@ -503,7 +504,7 @@
 .chat__rodape {
   padding: .75rem .9rem .8rem;
   border-top: 1px solid var(--chat-linha);
-  background: rgba(0, 0, 0, .18);
+  background: rgba(255, 255, 255, .02);
 }
 .chat__aviso {
   margin: 0 0 .55rem;
