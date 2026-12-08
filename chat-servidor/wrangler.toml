@@ -1,0 +1,33 @@
+# =========================================================================
+# Servidor do chat ao vivo do webinário (criado em 08/12/2026)
+#
+# As páginas do site são arquivos estáticos (Cloudflare Pages) e não
+# conseguem, sozinhas, passar a mensagem de uma pessoa para as outras.
+# Quem faz isso é este Worker: cada webinário é uma "sala" (um Durable
+# Object), e todo mundo que está na página fica ligado à sala por
+# WebSocket. Mensagem que chega é gravada e repassada na hora para todos.
+#
+# Ele NÃO é publicado pelo push das páginas: é um projeto à parte na
+# Cloudflare (Workers), com este nome. Para publicar, de dentro desta
+# pasta:  npx wrangler deploy
+#
+# A chave da equipe (quem pode apagar, fixar e bloquear) é um segredo e
+# não fica aqui. Para criar ou trocar:  npx wrangler secret put CHAVE_EQUIPE
+# =========================================================================
+name = "chat-webinario"
+main = "src/index.js"
+compatibility_date = "2025-11-01"
+
+[[durable_objects.bindings]]
+name = "SALAS"
+class_name = "Sala"
+
+# Durable Object com SQLite: é o tipo que funciona no plano gratuito.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Sala"]
+
+[vars]
+# Só páginas destes endereços conseguem entrar no chat. Para testar no
+# computador, o .dev.vars (fora do git) acrescenta o endereço local.
+ORIGENS = "https://exp-fb.topcorpus.com.br,https://exp-gg.topcorpus.com.br,https://exp-org.topcorpus.com.br"

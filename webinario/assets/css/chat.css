@@ -1,0 +1,386 @@
+/* =========================================================================
+   Chat ao vivo do webinário: visual
+
+   Segue o desenho do chat das lives do YouTube: bolinha com a inicial,
+   nome em cinza e a mensagem na mesma linha, a fixada no alto, o campo
+   no pé e os emojis voando por cima da lista. As cores vêm do roxo da
+   TopCorpus; para trocar, basta mexer nas variáveis logo abaixo.
+   ========================================================================= */
+.chat {
+  --chat-fundo: #ffffff;
+  --chat-linha: rgba(52, 34, 47, .10);
+  --chat-tinta: #34222F;
+  --chat-nome: #8A7885;
+  --chat-suave: #F7F3FC;
+  --chat-roxo: #8B5BD6;
+  --chat-roxo-fundo: #6E3FB8;
+  --chat-fonte: "Manrope", system-ui, -apple-system, sans-serif;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--chat-fundo);
+  border: 1px solid var(--chat-linha);
+  border-radius: 16px;
+  color: var(--chat-tinta);
+  font-family: var(--chat-fonte);
+}
+
+/* ------------------------------------------------------------------ topo */
+.chat__topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem .75rem;
+  padding: .8rem 1rem;
+  border-bottom: 1px solid var(--chat-linha);
+}
+.chat__titulo {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -.01em;
+}
+.chat__online {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--chat-nome);
+}
+.chat__online b { color: var(--chat-tinta); font-weight: 800; }
+.chat__ponto {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e11d48;
+  box-shadow: 0 0 0 0 rgba(225, 29, 72, .5);
+  animation: chat-pulso 2s infinite;
+}
+@keyframes chat-pulso {
+  70%  { box-shadow: 0 0 0 7px rgba(225, 29, 72, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
+}
+.chat__status {
+  margin-left: auto;
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--chat-nome);
+}
+
+/* Só a equipe vê. */
+.chat__equipe {
+  flex-basis: 100%;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--chat-roxo-fundo);
+}
+.chat__equipe[hidden] { display: none; }
+.chat__equipe select {
+  font: inherit;
+  padding: .15rem .35rem;
+  border: 1px solid var(--chat-linha);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--chat-tinta);
+}
+
+/* --------------------------------------------------------------- fixada */
+.chat__fixada {
+  display: flex;
+  align-items: flex-start;
+  gap: .6rem;
+  padding: .7rem 1rem;
+  background: var(--chat-suave);
+  border-bottom: 1px solid var(--chat-linha);
+  font-size: .9rem;
+  line-height: 1.45;
+}
+.chat__fixada[hidden] { display: none; }
+.chat__alfinete { flex: none; font-size: 1rem; line-height: 1.3; }
+.chat__fixada .chat__corpo { flex: 1; }
+
+/* ---------------------------------------------------------------- lista */
+.chat__lista {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: .5rem 0;
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.chat__msg {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: .65rem;
+  padding: .32rem 1rem;
+  font-size: .92rem;
+  line-height: 1.45;
+}
+.chat__msg:hover { background: rgba(52, 34, 47, .03); }
+
+.chat__av {
+  --matiz: 270;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: hsl(var(--matiz) 70% 88%);
+  color: hsl(var(--matiz) 45% 30%);
+  font-size: .78rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.chat__corpo { min-width: 0; overflow-wrap: anywhere; }
+.chat__nome {
+  margin-right: .45rem;
+  font-weight: 700;
+  color: var(--chat-nome);
+}
+.chat__texto { color: var(--chat-tinta); }
+
+/* Equipe: nome em roxo com selo, como o moderador no YouTube. */
+.chat__msg--equipe { background: var(--chat-suave); }
+.chat__msg--equipe .chat__nome,
+.chat__fixada .chat__nome { color: var(--chat-roxo-fundo); }
+.chat__selo {
+  display: inline-block;
+  margin-right: .45rem;
+  padding: .05rem .45rem;
+  border-radius: 999px;
+  background: var(--chat-roxo);
+  color: #fff;
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  vertical-align: .08em;
+}
+.chat__msg--minha .chat__nome { color: var(--chat-roxo); }
+
+/* Botões da equipe em cada mensagem: aparecem ao passar o mouse ou com o
+   foco do teclado; no celular ficam sempre à vista. */
+.chat__ferramentas {
+  position: absolute;
+  top: .2rem;
+  right: .5rem;
+  display: none;
+  gap: .25rem;
+}
+.chat--equipe .chat__msg:hover .chat__ferramentas,
+.chat--equipe .chat__msg:focus-within .chat__ferramentas { display: inline-flex; }
+@media (hover: none) {
+  .chat--equipe .chat__ferramentas { position: static; display: inline-flex; margin-left: auto; }
+}
+.chat__ferr {
+  padding: .15rem .5rem;
+  border: 1px solid var(--chat-linha);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--chat-tinta);
+  font: 700 .72rem/1.4 var(--chat-fonte);
+  cursor: pointer;
+}
+.chat__ferr:hover { border-color: var(--chat-roxo); color: var(--chat-roxo-fundo); }
+.chat__fixada .chat__ferr { flex: none; }
+
+.chat__novas {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--chat-pe, 150px) + .75rem);
+  transform: translateX(-50%);
+  z-index: 3;
+  padding: .4rem .9rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--chat-roxo);
+  color: #fff;
+  font: 700 .8rem/1.2 var(--chat-fonte);
+  box-shadow: 0 6px 18px rgba(110, 63, 184, .35);
+  cursor: pointer;
+}
+.chat__novas[hidden] { display: none; }
+
+/* ------------------------------------------------------- emojis voando
+   Saem do pé do chat e sobem por cima da lista. O --chat-pe é a altura do
+   pé, que muda com o aviso e o painel de emojis; quem mede é o chat.js. */
+.chat__voo {
+  position: absolute;
+  right: 1.2rem;
+  bottom: calc(var(--chat-pe, 150px) + .25rem);
+  z-index: 2;
+  width: 60px;
+  height: 0;
+  pointer-events: none;
+}
+.chat__voando {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  font-size: 1.6rem;
+  line-height: 1;
+  animation: chat-voo var(--dur, 2.2s) cubic-bezier(.25, .6, .4, 1) forwards;
+  will-change: transform, opacity;
+}
+@keyframes chat-voo {
+  0%   { transform: translate(-50%, 0) scale(.5) rotate(0); opacity: 0; }
+  12%  { transform: translate(-50%, -18px) scale(1.1) rotate(0); opacity: 1; }
+  50%  { transform: translate(calc(-50% + var(--x)), -120px) scale(1) rotate(var(--giro)); opacity: 1; }
+  100% { transform: translate(calc(-50% - var(--x)), -240px) scale(.9) rotate(0); opacity: 0; }
+}
+
+/* ----------------------------------------------------------------- pé */
+.chat__rodape {
+  padding: .7rem .9rem .8rem;
+  border-top: 1px solid var(--chat-linha);
+  background: var(--chat-fundo);
+}
+.chat__aviso {
+  margin: 0 0 .55rem;
+  padding: .45rem .7rem;
+  border-radius: 8px;
+  background: #FEF3C7;
+  color: #78350F;
+  font-size: .8rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.chat__aviso[hidden] { display: none; }
+
+.chat__form[hidden] { display: none; }
+.chat__form label {
+  display: block;
+  margin-bottom: .45rem;
+  font-size: .85rem;
+  font-weight: 700;
+}
+.chat__quem {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: .45rem;
+}
+.chat__meu-nome {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--chat-nome);
+  font: 700 .82rem/1.3 var(--chat-fonte);
+  cursor: pointer;
+}
+.chat__meu-nome::after { content: " · trocar"; font-weight: 600; opacity: .75; }
+.chat__meu-nome:hover { color: var(--chat-roxo-fundo); }
+
+.chat__linha { display: flex; align-items: center; gap: .4rem; }
+.chat__linha input {
+  flex: 1;
+  min-width: 0;
+  padding: .6rem .8rem;
+  border: 1px solid var(--chat-linha);
+  border-radius: 999px;
+  background: var(--chat-suave);
+  color: var(--chat-tinta);
+  /* 16 px: abaixo disso o iPhone dá zoom ao tocar no campo. */
+  font: 500 16px/1.3 var(--chat-fonte);
+}
+.chat__linha input:focus {
+  outline: 2px solid var(--chat-roxo);
+  outline-offset: 1px;
+  background: #fff;
+}
+.chat__emoji-btn {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+.chat__emoji-btn:hover,
+.chat__emoji-btn[aria-expanded="true"] { background: var(--chat-suave); }
+.chat__enviar {
+  flex: none;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 .9rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--chat-roxo);
+  color: #fff;
+  font: 800 .85rem/1 var(--chat-fonte);
+  cursor: pointer;
+}
+.chat__enviar:hover { background: var(--chat-roxo-fundo); }
+.chat__enviar svg { display: block; margin: auto; }
+.chat button:disabled { opacity: .45; cursor: default; }
+
+.chat__emojis {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+  gap: .15rem;
+  max-height: 140px;
+  margin-top: .5rem;
+  padding: .4rem;
+  overflow-y: auto;
+  border: 1px solid var(--chat-linha);
+  border-radius: 12px;
+  background: #fff;
+}
+.chat__emojis[hidden] { display: none; }
+.chat__emoji {
+  height: 38px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font-size: 1.35rem;
+  cursor: pointer;
+}
+.chat__emoji:hover { background: var(--chat-suave); }
+
+.chat__reagir {
+  display: flex;
+  justify-content: space-between;
+  gap: .25rem;
+  margin-top: .6rem;
+}
+.chat__reacao {
+  flex: 1;
+  height: 36px;
+  border: 1px solid var(--chat-linha);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 1.15rem;
+  cursor: pointer;
+  transition: background .15s, transform .15s;
+}
+.chat__reacao:hover { background: var(--chat-suave); }
+.chat__reacao--pulo { animation: chat-pulo .35s ease; }
+@keyframes chat-pulo {
+  40% { transform: scale(1.25); }
+}
+
+.chat__privacidade {
+  margin: .55rem 0 0;
+  font-size: .72rem;
+  line-height: 1.4;
+  color: var(--chat-nome);
+}
+
+.chat :focus-visible { outline: 2px solid var(--chat-roxo); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .chat__ponto, .chat__reacao--pulo { animation: none; }
+}

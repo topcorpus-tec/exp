@@ -142,3 +142,8 @@
   X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
 /confirmacao-lia/*
   X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+
+# O webinário com chat ao vivo (08/12/2026). Página de funil: fora dos
+# buscadores, como as /lt-*.
+/webinario/*
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
