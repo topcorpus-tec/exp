@@ -9,8 +9,15 @@
    - data-sala: nome da sala. Webinário novo, sala nova: com o mesmo nome,
      quem chega vê as mensagens do webinário anterior.
 
-   O que a pessoa faz no chat: escolhe um nome, comenta, responde a uma
-   mensagem, curte mensagens, manda emojis voando e vota na enquete.
+   O que a pessoa faz no chat: comenta, responde a uma mensagem, curte
+   mensagens, manda emojis voando e vota na enquete. O nome é o que ela
+   deu na entrada da aula (entrada.js); dá para trocar no "trocar".
+
+   O chat conecta já na abertura da página, para as mensagens aparecerem
+   no fundo desfocado atrás da entrada. Quando a pessoa entra (evento
+   "aula:entrou"), ele se apresenta de novo ao servidor com o nome, o
+   WhatsApp e as UTMs da entrada; o servidor guarda o WhatsApp na lista
+   de inscritas, e ele nunca aparece no chat.
 
    No navegador de cada pessoa ficam guardados o nome que ela escolheu, um
    código aleatório (chat-uid) que identifica o navegador para o bloqueio e
@@ -78,6 +85,10 @@
   }
   var meuNome = ler("chat-nome");
 
+  function lerEntrada() {
+    try { return JSON.parse(ler("aula-entrada") || "{}") || {}; } catch (e) { return {}; }
+  }
+
   // Números das mensagens que mandei (as últimas 100), para marcar como
   // minhas depois de recarregar e para destacar quando alguém me responde.
   var minhas = new Set();
@@ -123,7 +134,8 @@
     } catch (e) { voltarDepois(); return; }
 
     ws.onopen = function () {
-      mandar({ t: "entrar", uid: uid, nome: meuNome, chave: ler("chat-chave") });
+      var entrada = lerEntrada();
+      mandar({ t: "entrar", uid: uid, nome: meuNome, chave: ler("chat-chave"), tel: entrada.tel, utm: entrada.utm });
       clearInterval(timerPing);
       timerPing = setInterval(function () { if (ws && ws.readyState === 1) ws.send("ping"); }, 25000);
     };
@@ -147,7 +159,7 @@
   function voltarDepois() {
     tentativas += 1;
     var espera = Math.min(15000, 1000 * Math.pow(2, tentativas - 1)) + Math.random() * 1000;
-    status("Reconectando…");
+    status(tentativas > 3 ? "Chat indisponível no momento. Tentando de novo…" : "Reconectando…");
     clearTimeout(timerVolta);
     timerVolta = setTimeout(conectar, espera);
   }
@@ -806,7 +818,15 @@
   }
 
   /* ------------------------------------------------------------ início */
+  meuNome = ler("chat-nome") || lerEntrada().nome || "";
   definirNome(meuNome);
   liberarEnvio();
   conectar();
+
+  document.addEventListener("aula:entrou", function () {
+    meuNome = ler("chat-nome") || lerEntrada().nome || "";
+    definirNome(meuNome);
+    var entrada = lerEntrada();
+    mandar({ t: "entrar", uid: uid, nome: meuNome, chave: ler("chat-chave"), tel: entrada.tel, utm: entrada.utm });
+  });
 })();

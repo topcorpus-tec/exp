@@ -9,7 +9,9 @@
    Conversa (JSON pelo WebSocket):
 
    página -> servidor
-     { t: "entrar", uid, nome?, chave? }   primeira coisa ao conectar
+     { t: "entrar", uid, nome?, chave?, tel?, utm? }
+                                           primeira coisa ao conectar; tel e utm
+                                           vêm da entrada da aula (nome + WhatsApp)
      { t: "nome", nome }                   escolhe ou troca o nome
      { t: "msg", texto, resp? }            mensagem (resp = id da respondida)
      { t: "curtir", id }                   curte / descurte uma mensagem
@@ -35,6 +37,13 @@
      { t: "reacoes", r }    r = { "❤️": 3, "👏": 1 } (somadas a cada 0,7 s)
      { t: "online", n }     quantas pessoas estão com a página aberta
      { t: "erro", motivo }  aviso só para quem mandou
+
+   Inscritas
+   Quem entra na aula informa nome e WhatsApp. O WhatsApp nunca vai para o
+   chat: fica na tabela "inscritas" da sala, com o subdomínio de onde a
+   pessoa veio (exp-fb, exp-gg, exp-org) e as UTMs. A equipe baixa a lista
+   em planilha (CSV, separada por ponto e vírgula, que o Excel abre direto):
+       https://<este worker>/sala/<nome-da-sala>/inscritas.csv?chave=<CHAVE_EQUIPE>
 
    Moderação
    - Ninguém além da equipe manda link nem telefone (anti-spam e para
@@ -69,6 +78,9 @@ const PALAVRAO = /\b(porra|caralh\w*|puta|putas|puto|merda|foda|fodase|foder|fdp
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
+    const lista = url.pathname.match(/^\/sala\/([a-z0-9-]{1,40})\/inscritas\.csv$/);
+    if (lista) return planilha(req, env, lista[1]);
+
     const m = url.pathname.match(/^\/sala\/([a-z0-9-]{1,40})$/);
     if (!m) return new Response("chat do webinário: ok", { status: url.pathname === "/" ? 200 : 404 });
 
@@ -86,6 +98,15 @@ export default {
   },
 };
 
+// A lista de inscritas, só com a chave da equipe.
+async function planilha(req, env, nomeSala) {
+  const chave = new URL(req.url).searchParams.get("chave") || "";
+  if (!env.CHAVE_EQUIPE || chave !== env.CHAVE_EQUIPE) {
+    return new Response("Chave da equipe errada.", { status: 401 });
+  }
+  return env.SALAS.get(env.SALAS.idFromName(nomeSala)).fetch(req);
+}
+
 export class Sala extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
@@ -99,6 +120,10 @@ export class Sala extends DurableObject {
     this.sql.exec(`CREATE TABLE IF NOT EXISTS votos (enquete INTEGER, uid TEXT, op INTEGER, PRIMARY KEY (enquete, uid))`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS bloqueados (uid TEXT PRIMARY KEY, ts INTEGER)`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS estado (k TEXT PRIMARY KEY, v TEXT)`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS inscritas (
+      uid TEXT PRIMARY KEY, nome TEXT, tel TEXT, origem TEXT,
+      utm_source TEXT, utm_medium TEXT, utm_campaign TEXT, utm_content TEXT, utm_term TEXT,
+      primeiro INTEGER, ultimo INTEGER)`);
 
     // A página manda "ping" a cada 25 s para a conexão não cair por falta de
     // uso; a Cloudflare responde sozinha, sem acordar a sala.
@@ -110,11 +135,15 @@ export class Sala extends DurableObject {
     this.timers = {};
   }
 
-  async fetch() {
+  async fetch(req) {
+    if (new URL(req.url).pathname.endsWith("/inscritas.csv")) return this.csv();
+
+    // De qual subdomínio a pessoa veio (exp-fb, exp-gg, exp-org).
+    const origem = (req.headers.get("Origin") || "").replace(/^https?:\/\//, "").split(".")[0].slice(0, 30);
     const par = new WebSocketPair();
     const [cliente, servidor] = Object.values(par);
     this.ctx.acceptWebSocket(servidor);
-    servidor.serializeAttachment({ uid: "", nome: "", equipe: false, ultima: 0, j: 0, rn: 0, cn: 0 });
+    servidor.serializeAttachment({ uid: "", nome: "", equipe: false, ultima: 0, j: 0, rn: 0, cn: 0, origem });
     this.avisarOnline();
     return new Response(null, { status: 101, webSocket: cliente });
   }
@@ -170,6 +199,7 @@ export class Sala extends DurableObject {
     const nome = limpar(d.nome, LIMITE_NOME);
     eu.nome = nome && (eu.equipe || this.nomeLivre(nome)) ? nome : "";
     ws.serializeAttachment(eu);
+    this.inscrever(eu, nome, d.tel, d.utm);
 
     const historico = this.sql
       .exec(`SELECT m.*, (SELECT COUNT(*) FROM curtidas c WHERE c.msg_id = m.id) AS c
@@ -195,6 +225,56 @@ export class Sala extends DurableObject {
       enquete: this.enqueteCompleta(eu.uid),
       online: this.ctx.getWebSockets().length,
       lento: this.lento(),
+    });
+  }
+
+  // Guarda (ou atualiza) quem entrou na aula. A cada nova conexão a mesma
+  // pessoa só atualiza nome, WhatsApp e a hora da última visita; a origem e
+  // as UTMs ficam as da primeira vez.
+  inscrever(eu, nome, telBruto, utmBruto) {
+    const tel = "+" + String(telBruto || "").replace(/\D/g, "");
+    if (!/^\+\d{10,15}$/.test(tel)) return;
+    const utm = utmBruto && typeof utmBruto === "object" ? utmBruto : {};
+    const u = (k) => limpar(utm[k], 100);
+    const agora = Date.now();
+    this.sql.exec(
+      `INSERT INTO inscritas (uid, nome, tel, origem, utm_source, utm_medium, utm_campaign, utm_content, utm_term, primeiro, ultimo)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(uid) DO UPDATE SET nome = excluded.nome, tel = excluded.tel, ultimo = excluded.ultimo`,
+      eu.uid, nome || "", tel, eu.origem || "",
+      u("utm_source"), u("utm_medium"), u("utm_campaign"), u("utm_content"), u("utm_term"), agora, agora);
+  }
+
+  csv() {
+    const linhas = this.sql.exec(`SELECT * FROM inscritas ORDER BY primeiro`).toArray();
+    const hora = (ts) => new Date(ts).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" });
+    // Telefone do Brasil fica "(12) 99999-8888"; o link wa.me abre a conversa.
+    const bonito = (tel) => {
+      const n = tel.slice(3);
+      if (!tel.startsWith("+55") || (n.length !== 10 && n.length !== 11)) return tel;
+      const corte = n.length === 11 ? 7 : 6;
+      return "(" + n.slice(0, 2) + ") " + n.slice(2, corte) + "-" + n.slice(corte);
+    };
+    // Aspas em tudo, e apóstrofo na frente do que o Excel leria como fórmula.
+    const cel = (v) => {
+      let s = String(v ?? "");
+      if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+      return '"' + s.replace(/"/g, '""') + '"';
+    };
+    const cab = ["nome", "whatsapp", "telefone", "entrou_em", "ultima_visita", "origem",
+                 "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+    const corpo = linhas.map((l) => [
+      l.nome, "https://wa.me/" + l.tel.slice(1), bonito(l.tel), hora(l.primeiro), hora(l.ultimo), l.origem,
+      l.utm_source, l.utm_medium, l.utm_campaign, l.utm_content, l.utm_term,
+    ].map(cel).join(";"));
+    // O BOM no começo faz o Excel ler os acentos certo.
+    const texto = String.fromCharCode(0xFEFF) + [cab.join(";")].concat(corpo).join("\r\n");
+    return new Response(texto, {
+      headers: {
+        "Content-Type": "text/csv; charset=utf-8",
+        "Content-Disposition": 'attachment; filename="inscritas-webinario.csv"',
+        "Cache-Control": "no-store",
+      },
     });
   }
 

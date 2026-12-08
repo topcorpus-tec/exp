@@ -33,10 +33,34 @@
        parte, que não é publicado pelo push das páginas. O endereço dele vai
        no data-servidor do <aside class="chat">.
 
-       PENDENTE: o vídeo (no lugar da caixa .palco__video) e o endereço do
-       servidor do chat (data-servidor). Sem o endereço, o chat mostra
-       "Chat indisponível no momento.".
+       Entrada: para assistir, a pessoa informa nome e WhatsApp (o +55 já
+       vem preenchido), numa janela por cima da página da aula, que fica
+       desfocada no fundo (o teaser já rodando sem som e o chat já
+       mostrando as mensagens). O nome aparece no chat; o WhatsApp vai só
+       para a lista de inscritas da equipe. Quem já entrou uma vez entra
+       direto (fica guardado no navegador). A equipe, com #equipe, pula a
+       entrada.
+
+       Vídeo: o teaser roda em loop até a hora da live; na hora, a página
+       troca sozinha para a live. Os dois ids do YouTube e a hora ficam nos
+       data-* da caixa .palco__video (ver assets/js/video.js).
+
+       PENDENTE: publicar o servidor do chat na Cloudflare, com o nome
+       chat-webinario (o data-servidor já aponta para ele). Até lá, o chat
+       mostra "Chat indisponível" e as inscrições não ficam guardadas.
        ========================================================= -->
+
+  <!-- Quem já entrou na aula (ou a equipe, com #equipe) vê a página direto:
+       a classe "entrou" entra antes de a página ser desenhada. -->
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("aula-entrada") || location.hash === "#equipe") {
+          document.documentElement.classList.add("entrou");
+        }
+      } catch (e) {}
+    })();
+  </script>
 
   <link rel="preconnect" href="https://pcm.topcorpus.com.br" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/anton-latin.woff2" crossorigin />
@@ -46,9 +70,11 @@
   <script src="assets/js/env-config.js"></script>
   <script src="assets/js/gtm-loader.js"></script>
 
-  <link rel="stylesheet" href="assets/css/webinario.css?v=20261208b" />
-  <link rel="stylesheet" href="assets/css/chat.css?v=20261208b" />
-  <script src="assets/js/chat.js?v=20261208b" defer></script>
+  <link rel="stylesheet" href="assets/css/webinario.css?v=20261208c" />
+  <link rel="stylesheet" href="assets/css/chat.css?v=20261208c" />
+  <script src="assets/js/entrada.js?v=20261208c" defer></script>
+  <script src="assets/js/video.js?v=20261208c" defer></script>
+  <script src="assets/js/chat.js?v=20261208c" defer></script>
 </head>
 <body>
 
@@ -68,17 +94,62 @@
     </h1>
   </div>
 
+  <!-- ==================== ENTRADA ====================
+       Janela por cima da página (que fica desfocada no fundo). Some quando
+       a pessoa entra (classe "entrou" no <html>). -->
+  <section class="entrada" role="dialog" aria-modal="true" aria-labelledby="entrada-titulo">
+    <form class="entrada__cartao" data-entrada-form novalidate>
+      <p class="entrada__selo">Aula prática:</p>
+      <p class="entrada__aula">3 técnicas de massagem</p>
+      <p class="entrada__quando"><span class="entrada__ponto" aria-hidden="true"></span><span data-entrada-quando>Aula ao vivo</span></p>
+      <h2 class="entrada__titulo" id="entrada-titulo">Entre para assistir à aula</h2>
+      <p class="entrada__sub">Seu nome aparece no chat ao vivo.</p>
+
+      <label class="entrada__rotulo" for="entrada-nome">Seu nome</label>
+      <input class="entrada__campo" id="entrada-nome" name="nome" type="text" maxlength="30"
+             autocomplete="given-name" placeholder="Como você quer ser chamada" required />
+
+      <label class="entrada__rotulo" for="entrada-tel">Seu WhatsApp</label>
+      <input class="entrada__campo" id="entrada-tel" name="tel" type="tel" inputmode="tel"
+             autocomplete="tel" value="+55 " required />
+
+      <p class="entrada__erro" data-entrada-erro role="alert" hidden></p>
+
+      <button class="entrada__botao" type="submit">Entrar na aula</button>
+
+      <p class="entrada__privacidade">
+        Seu WhatsApp não aparece no chat: fica só com a equipe TopCorpus,
+        para falar com você sobre esta aula.
+      </p>
+    </form>
+  </section>
+
   <main class="palco">
 
     <!-- ==================== VÍDEO ==================== -->
     <section class="palco__principal" aria-label="Vídeo da aula">
-      <div class="palco__video">
-        <!-- PENDENTE: o player do vídeo entra aqui, no lugar deste aviso. -->
-        <p class="palco__espera">
-          <svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg>
-          O vídeo da aula entra aqui
-        </p>
+      <!-- Teaser até a hora da live, depois a live (assets/js/video.js).
+           data-teaser: "TPC LF02 LEM Vídeo de Abertura Trailer Youtube";
+           data-live: "AULA 1 - Prosperando com a MASSAGEM que REDUZ MEDIDAS…"
+           (youtube.com/live/lCAYF9oIz_8, não listada), marcada no YouTube
+           para 08/12/2026 às 20h de Brasília. -->
+      <div class="palco__video" data-video
+           data-teaser="8mZUDizfNto"
+           data-live="lCAYF9oIz_8"
+           data-inicio="2026-12-08T20:00:00-03:00">
+        <div data-video-player></div>
+
+        <button class="video__som" type="button" data-video-som hidden>
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z"/></svg>
+          Toque para ativar o som
+        </button>
       </div>
+
+      <!-- Faixa da contagem, logo abaixo do vídeo (some na hora da live). -->
+      <p class="video__contagem" data-video-contagem hidden>
+        <span class="video__quando"><span class="video__ponto" aria-hidden="true"></span>Ao vivo <b data-video-quando>hoje às 20h</b></span>
+        <span class="video__falta">Começa em <b data-video-falta>--:--:--</b></span>
+      </p>
 
       <div class="anfitria">
         <img class="anfitria__foto" src="assets/img/ana-avatar.webp" alt="" width="128" height="128" decoding="async" />
@@ -93,7 +164,7 @@
          As peças com data-chat-* são encontradas pelo assets/js/chat.js;
          o resto (textos, ordem) pode ser mexido à vontade. -->
     <aside class="chat" data-chat aria-labelledby="chat-titulo"
-           data-servidor=""
+           data-servidor="wss://chat-webinario.ferramentas-a55.workers.dev"
            data-sala="webinario">
 
       <header class="chat__topo">

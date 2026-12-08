@@ -115,21 +115,184 @@ img { display: block; max-width: 100%; height: auto; }
 .palco__video iframe,
 .palco__video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
-.palco__espera {
-  display: grid;
-  justify-items: center;
-  gap: .9rem;
-  margin: 0;
-  color: rgba(234, 243, 236, .6);
+
+/* Faixa logo abaixo do vídeo, antes da live: "Ao vivo hoje às 20h" e
+   "Começa em 02:14:33". Fora do vídeo para não tampar o título e os
+   controles do YouTube. */
+.video__contagem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .35rem 1rem;
+  margin: .8rem 0 0;
+  padding: .65rem 1rem;
+  border: 1px solid rgba(241, 202, 113, .28);
+  border-radius: 14px;
+  background: linear-gradient(90deg, rgba(241, 202, 113, .12), rgba(241, 202, 113, .04));
+  color: #fff;
+  font-size: .88rem;
   font-weight: 700;
-  font-size: .95rem;
 }
-.palco__espera svg {
-  box-sizing: content-box;
-  padding: 14px 12px 14px 16px;
-  border: 2px solid rgba(234, 243, 236, .35);
+.video__contagem[hidden] { display: none; }
+.video__contagem b { color: var(--wb-dourado); font-weight: 800; }
+.video__quando { display: inline-flex; align-items: center; gap: .5rem; text-transform: uppercase; letter-spacing: .04em; font-size: .8rem; }
+.video__falta { display: inline-flex; align-items: baseline; gap: .45rem; color: var(--wb-apoio); }
+.video__falta b { font-size: 1.25rem; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+.video__ponto {
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
+  background: #FF3B5C;
+  box-shadow: 0 0 0 3px rgba(255, 59, 92, .25);
 }
+
+/* O teaser começa sem som (regra dos navegadores): o botão chama o toque. */
+.video__som {
+  position: absolute;
+  left: 50%;
+  bottom: 64px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .7rem 1.2rem;
+  border: 0;
+  border-radius: 999px;
+  background-image: linear-gradient(263deg, #7CE58A 0%, #1CB332 100%);
+  color: #04140A;
+  font: 800 .9rem/1 "Manrope", system-ui, sans-serif;
+  white-space: nowrap;
+  box-shadow: 0 12px 30px -8px rgba(0, 0, 0, .6), 0 0 0 4px rgba(124, 229, 138, .2);
+  transform: translateX(-50%);
+  cursor: pointer;
+  animation: video-chama 2.4s ease-in-out infinite;
+}
+@keyframes video-chama {
+  50% { box-shadow: 0 12px 30px -8px rgba(0, 0, 0, .6), 0 0 0 9px rgba(124, 229, 138, .08); }
+}
+.palco__video [hidden] { display: none !important; }
+
+/* --------------------------------------------------------------- entrada
+   Antes de entrar, a página da aula fica no fundo, desfocada, e o
+   formulário numa janela por cima; depois, a janela some (a classe
+   "entrou" vai no <html>). */
+html.entrou .entrada { display: none; }
+html:not(.entrou) body { overflow: hidden; }
+
+.entrada {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  overflow-y: auto;
+  background: rgba(1, 20, 11, .5);
+  -webkit-backdrop-filter: blur(14px) saturate(.9);
+          backdrop-filter: blur(14px) saturate(.9);
+}
+/* Sem desfoque no navegador: o fundo escurece mais, para o texto da
+   janela não brigar com a página atrás. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .entrada { background: rgba(1, 20, 11, .9); }
+}
+/* A janela é clara, quase branca (pedido de 08/12), com o verde do MML
+   nos textos e no botão. */
+.entrada__cartao {
+  display: grid;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: clamp(1.4rem, 4vw, 2rem);
+  border: 1px solid rgba(255, 255, 255, .7);
+  border-radius: 22px;
+  background: #FCFEFC;
+  color: #0A3621;
+  box-shadow: 0 40px 100px -20px rgba(0, 0, 0, .75), 0 0 0 6px rgba(255, 255, 255, .08);
+}
+.entrada__selo {
+  justify-self: center;
+  margin: 0 0 .35rem;
+  padding: .18em .7em .12em;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #DDF8E5 0%, #B5ECC4 100%);
+  color: #0A3A22;
+  font: 400 1rem/1 "Anton", "Manrope", sans-serif;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+.entrada__aula {
+  margin: 0 0 .9rem;
+  text-align: center;
+  font: 400 clamp(1.9rem, 8vw, 2.4rem)/1 "Anton", "Manrope", sans-serif;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #036245 0%, #0A3621 100%);
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent;
+}
+.entrada__quando {
+  display: inline-flex;
+  align-items: center;
+  justify-self: center;
+  gap: .45rem;
+  margin: 0 0 .8rem;
+  padding: .3rem .8rem;
+  border-radius: 999px;
+  background: #EEF6F0;
+  font-size: .74rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #036245;
+}
+.entrada__ponto { width: 8px; height: 8px; border-radius: 50%; background: #E5304F; box-shadow: 0 0 0 3px rgba(229, 48, 79, .18); }
+.entrada__titulo { margin: 0; text-align: center; font-size: 1.3rem; font-weight: 800; color: #01140B; }
+.entrada__sub { margin: .3rem 0 1.2rem; text-align: center; font-size: .92rem; color: #5B7666; }
+.entrada__rotulo { margin: 0 0 .35rem; font-size: .85rem; font-weight: 700; color: #0A3621; }
+.entrada__campo {
+  height: 52px;
+  margin-bottom: .9rem;
+  padding: 0 1rem;
+  border: 1px solid #D5E3D9;
+  border-radius: 12px;
+  background: #F4F9F5;
+  color: #01140B;
+  /* 16 px: abaixo disso o iPhone dá zoom ao tocar no campo. */
+  font: 600 16px/1.2 "Manrope", system-ui, sans-serif;
+  transition: border-color .15s, background .15s, box-shadow .15s;
+}
+.entrada__campo::placeholder { color: #8AA394; font-weight: 500; }
+.entrada__campo:focus { outline: 0; border-color: #1CB332; background: #fff; box-shadow: 0 0 0 3px rgba(28, 179, 50, .16); }
+.entrada__campo[aria-invalid="true"] { border-color: #E0A030; background: #FFFBF1; }
+.entrada__erro {
+  margin: -.3rem 0 .9rem;
+  padding: .5rem .75rem;
+  border-radius: 10px;
+  background: #FFF4DB;
+  color: #7A4B00;
+  font-size: .85rem;
+  font-weight: 700;
+}
+.entrada__erro[hidden] { display: none; }
+.entrada__botao {
+  min-height: 58px;
+  margin-top: .2rem;
+  border: 0;
+  border-radius: 999px;
+  background-image: linear-gradient(263deg, #7CE58A 0%, #1CB332 100%);
+  color: #04140A;
+  font: 800 1rem/1 "Manrope", system-ui, sans-serif;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  box-shadow: 0 12px 26px -12px rgba(28, 179, 50, .7);
+  cursor: pointer;
+  transition: box-shadow .2s;
+}
+.entrada__botao:hover { box-shadow: 0 0 5px #B8EC68, 0 0 10px #B8EC68, 0 0 30px #B8EC68; }
+.entrada__botao:focus-visible { outline: 3px solid #036245; outline-offset: 3px; }
+.entrada__privacidade { margin: .9rem 0 0; text-align: center; font-size: .74rem; line-height: 1.5; color: #6B8274; }
 
 /* Quem dá a aula, embaixo do vídeo, como o canal no YouTube. */
 .anfitria {
@@ -179,13 +342,26 @@ img { display: block; max-width: 100%; height: auto; }
     border-radius: 0;
     box-shadow: none;
   }
+  .video__contagem {
+    margin: 0;
+    padding: .45rem 1rem;
+    border-width: 0 0 1px;
+    border-radius: 0;
+    font-size: .78rem;
+  }
+  .video__quando { font-size: .7rem; }
+  .video__falta b { font-size: 1.05rem; }
+  .video__som { bottom: 48px; padding: .6rem 1rem; font-size: .82rem; }
   .anfitria { display: none; }
 
-  /* O resto da tela abaixo do vídeo (56,25vw). */
+  /* O resto da tela abaixo do vídeo (56,25vw) e, antes da live, da
+     faixa da contagem (--faixa). */
+  .palco { --faixa: 0px; }
+  .palco:has(.video__contagem:not([hidden])) { --faixa: 42px; }
   .palco > .chat {
     contain: none;
-    height: calc(100vh - 56.25vw);
-    height: calc(100dvh - 56.25vw);
+    height: calc(100vh - 56.25vw - var(--faixa));
+    height: calc(100dvh - 56.25vw - var(--faixa));
     min-height: 400px;
     border-width: 1px 0 0;
     border-radius: 0;
