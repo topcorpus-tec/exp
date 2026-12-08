@@ -106,6 +106,10 @@
   /* --------------------------------------------------------- o servidor */
   var servidor = raiz.getAttribute("data-servidor") || "";
   var sala = raiz.getAttribute("data-sala") || "webinario";
+  // Teste no site de verdade sem misturar com a sala da aula: o endereço
+  // com ?sala=teste-<qualquer coisa> usa outra sala, vazia.
+  var salaTeste = new URLSearchParams(location.search).get("sala");
+  if (salaTeste && /^teste-[a-z0-9-]{1,30}$/.test(salaTeste)) sala = salaTeste;
   // Só no computador de teste: ?chat-servidor=ws://127.0.0.1:8787
   if (/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) {
     var teste = new URLSearchParams(location.search).get("chat-servidor");
