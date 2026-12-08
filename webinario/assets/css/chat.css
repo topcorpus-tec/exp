@@ -107,7 +107,7 @@
   color: var(--chat-tinta);
   font: 600 .76rem var(--chat-fonte);
 }
-.chat__equipe .chat__acao { margin-left: auto; }
+.chat__equipe .chat__acao:first-of-type { margin-left: auto; }
 
 .chat__form-enquete {
   display: grid;

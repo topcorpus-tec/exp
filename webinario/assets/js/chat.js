@@ -230,6 +230,14 @@
       case "fixada":
         mostrarFixada(d.m);
         break;
+      case "limpo":
+        lista.textContent = "";
+        lista.appendChild(boasVindas());
+        mostrarFixada(null);
+        mostrarEnquete(null);
+        responder(null);
+        rolarParaOFim();
+        break;
       case "enquete":
         // O aviso de "encerrada" vai igual para todos e não traz o voto de
         // cada um: quem já tinha votado continua com o voto marcado.
@@ -621,6 +629,15 @@
       seletorLento.appendChild(o);
     }
     seletorLento.value = v;
+  }
+
+  var btnZerar = peca("zerar");
+  if (btnZerar) {
+    btnZerar.addEventListener("click", function () {
+      if (window.confirm("Zerar o chat para todo mundo? Somem as mensagens, a fixada e a enquete. A lista de inscritas não é apagada.")) {
+        mandar({ t: "limpar" });
+      }
+    });
   }
 
   var btnNovaEnquete = peca("nova-enquete");

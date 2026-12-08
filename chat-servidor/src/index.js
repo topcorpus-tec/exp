@@ -23,6 +23,7 @@
      { t: "enquete", pergunta, opcoes }    abre enquete (2 a 4 opções)
      { t: "enquete_fechar" }               encerra (o resultado fica)
      { t: "enquete_tirar" }                tira a enquete do chat
+     { t: "limpar" }                       zera o chat (ver limpar())
 
    servidor -> página
      { t: "bemvindo", equipe, historico, curtidas, fixada, enquete, online, lento }
@@ -35,6 +36,7 @@
      { t: "votos", id, votos, total }      (somados a cada 1 s)
      { t: "votei", id, op }                confirmação só para quem votou
      { t: "reacoes", r }    r = { "❤️": 3, "👏": 1 } (somadas a cada 0,7 s)
+     { t: "limpo" }         o chat foi zerado pela equipe
      { t: "online", n }     quantas pessoas estão com a página aberta
      { t: "erro", motivo }  aviso só para quem mandou
 
@@ -174,6 +176,7 @@ export class Sala extends DurableObject {
     if (d.t === "enquete") return this.abrirEnquete(ws, d.pergunta, d.opcoes);
     if (d.t === "enquete_fechar") return this.fecharEnquete();
     if (d.t === "enquete_tirar") return this.tirarEnquete();
+    if (d.t === "limpar") return this.limpar();
   }
 
   async webSocketClose(ws) {
@@ -455,6 +458,17 @@ export class Sala extends DurableObject {
   }
 
   /* ------------------------------------------------------------- moderação */
+  // Zera o chat para todo mundo: mensagens, curtidas, fixada e enquete.
+  // A lista de inscritas e os bloqueios ficam. Os números das mensagens
+  // continuam de onde estavam, para não confundir com as antigas.
+  limpar() {
+    this.sql.exec(`DELETE FROM msgs`);
+    this.sql.exec(`DELETE FROM curtidas`);
+    this.sql.exec(`DELETE FROM votos`);
+    this.sql.exec(`DELETE FROM estado WHERE k IN ('fixada', 'enquete')`);
+    this.enviarTodos({ t: "limpo" });
+  }
+
   apagar(ids) {
     const validos = ids.filter((id) => Number.isInteger(id) && id > 0);
     if (!validos.length) return;
