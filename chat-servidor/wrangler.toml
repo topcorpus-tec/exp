@@ -18,6 +18,11 @@ name = "chat-webinario"
 main = "src/index.js"
 compatibility_date = "2025-11-01"
 
+# A CHAVE_EQUIPE foi criada no painel da Cloudflare. O deploy apaga as
+# variáveis do painel que não estão aqui, a menos que sejam "Segredo";
+# keep_vars faz o deploy mantê-las, para a moderação não sumir.
+keep_vars = true
+
 [[durable_objects.bindings]]
 name = "SALAS"
 class_name = "Sala"
@@ -26,11 +31,6 @@ class_name = "Sala"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Sala"]
-
-# A CHAVE_EQUIPE foi criada no painel da Cloudflare. O deploy apaga as
-# variáveis do painel que não estão aqui, a menos que sejam "Segredo";
-# keep_vars faz o deploy mantê-las, para a moderação não sumir.
-keep_vars = true
 
 [vars]
 # Só páginas destes endereços conseguem entrar no chat. Para testar no
