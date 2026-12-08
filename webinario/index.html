@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#FFFCFB" />
-  <meta name="description" content="Webinário TopCorpus com chat ao vivo." />
+  <meta name="theme-color" content="#01140B" />
+  <meta name="description" content="Aula prática: 3 técnicas de massagem, com Ana Martha. Assista e comente no chat ao vivo." />
 
   <!-- Página de funil: fora dos buscadores, como as /lt-*. -->
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
@@ -16,18 +16,22 @@
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-  <title>Webinário TopCorpus</title>
+  <title>Aula prática: 3 técnicas de massagem — Método Mãos Lucrativas</title>
 
   <!-- ==================== WEBINÁRIO COM CHAT AO VIVO ====================
-       Criada em 08/12/2026. O vídeo fica à esquerda e o chat à direita,
-       como numa live do YouTube; no celular, o vídeo fica no alto e o chat
-       ocupa o resto da tela.
+       Criada em 08/12/2026, na identidade do Método Mãos Lucrativas (o
+       verde-escuro, o dourado e o verde do botão da /upsell-api-27/).
+
+       Computador: título no alto, vídeo à esquerda e chat à direita, como
+       numa live do YouTube. Celular: o vídeo fica preso no alto da tela e
+       o chat ocupa o resto.
 
        O chat é de verdade: quem está com a página aberta vê na hora o que
-       os outros escrevem. Quem passa as mensagens de um para o outro é o
-       servidor do chat (pasta /chat-servidor/ do repositório), um Worker
-       da Cloudflare à parte, que não é publicado pelo push das páginas.
-       O endereço dele vai no data-servidor do <aside class="chat">.
+       os outros escrevem, curte, responde, manda emojis e vota na enquete.
+       Quem passa as mensagens de um para o outro é o servidor do chat
+       (pasta /chat-servidor/ do repositório), um Worker da Cloudflare à
+       parte, que não é publicado pelo push das páginas. O endereço dele vai
+       no data-servidor do <aside class="chat">.
 
        PENDENTE: o vídeo (no lugar da caixa .palco__video) e o endereço do
        servidor do chat (data-servidor). Sem o endereço, o chat mostra
@@ -35,31 +39,53 @@
        ========================================================= -->
 
   <link rel="preconnect" href="https://pcm.topcorpus.com.br" crossorigin />
-  <link rel="preload" as="font" type="font/woff2" href="https://pcm.topcorpus.com.br/assets/shared/fonts/Manrope-600.woff2" crossorigin />
-  <link rel="preload" as="font" type="font/woff2" href="https://pcm.topcorpus.com.br/assets/shared/fonts/Manrope-800.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/anton-latin.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="https://pcm.topcorpus.com.br/assets/shared/fonts/Manrope-700.woff2" crossorigin />
 
   <script>window.dataLayer = window.dataLayer || [];</script>
   <script src="assets/js/env-config.js"></script>
   <script src="assets/js/gtm-loader.js"></script>
 
-  <link rel="stylesheet" href="assets/css/webinario.css?v=20261208" />
-  <link rel="stylesheet" href="assets/css/chat.css?v=20261208" />
-  <script src="assets/js/chat.js?v=20261208" defer></script>
+  <link rel="stylesheet" href="assets/css/webinario.css?v=20261208b" />
+  <link rel="stylesheet" href="assets/css/chat.css?v=20261208b" />
+  <script src="assets/js/chat.js?v=20261208b" defer></script>
 </head>
 <body>
+
+  <header class="topo">
+    <img class="topo__logo" src="assets/img/logo-mml.webp" alt="Método Mãos Lucrativas"
+         width="350" height="117" fetchpriority="high" decoding="async" />
+  </header>
+
+  <!-- ==================== TÍTULO ====================
+       O mesmo da arte da aula: o selo verde "AULA PRÁTICA:" e o título em
+       letra condensada (Anton, na pasta assets/fonts), com o degradê de
+       creme para dourado. -->
+  <div class="titulo">
+    <h1 class="titulo__h1">
+      <span class="titulo__selo">Aula prática:</span>
+      <span class="titulo__texto">3 técnicas de <span class="titulo__quebra"></span>massagem</span>
+    </h1>
+  </div>
 
   <main class="palco">
 
     <!-- ==================== VÍDEO ==================== -->
-    <section class="palco__principal" aria-labelledby="webinario-titulo">
+    <section class="palco__principal" aria-label="Vídeo da aula">
       <div class="palco__video">
         <!-- PENDENTE: o player do vídeo entra aqui, no lugar deste aviso. -->
-        <p class="palco__espera">O vídeo do webinário entra aqui</p>
+        <p class="palco__espera">
+          <svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg>
+          O vídeo da aula entra aqui
+        </p>
       </div>
 
-      <div class="palco__info">
-        <h1 class="palco__titulo" id="webinario-titulo">Webinário TopCorpus</h1>
-        <p class="palco__sub">Comente no chat: a equipe está acompanhando.</p>
+      <div class="anfitria">
+        <img class="anfitria__foto" src="assets/img/ana-avatar.webp" alt="" width="128" height="128" decoding="async" />
+        <div>
+          <p class="anfitria__nome">Ana Martha</p>
+          <p class="anfitria__papel">Fisioterapeuta dermatofuncional e criadora do Método Mãos Lucrativas</p>
+        </div>
       </div>
     </section>
 
@@ -87,14 +113,36 @@
             <option value="30">30 s</option>
             <option value="60">1 min</option>
           </select>
+          <button class="chat__acao" type="button" data-chat-nova-enquete>Nova enquete</button>
         </div>
       </header>
 
-      <div class="chat__fixada" data-chat-fixada hidden></div>
+      <!-- Equipe: criar enquete (2 a 4 opções). -->
+      <form class="chat__form-enquete" data-chat-form-enquete hidden>
+        <input type="text" maxlength="120" placeholder="Pergunta" aria-label="Pergunta da enquete" required />
+        <input type="text" maxlength="40" placeholder="Opção 1" aria-label="Opção 1" required />
+        <input type="text" maxlength="40" placeholder="Opção 2" aria-label="Opção 2" required />
+        <input type="text" maxlength="40" placeholder="Opção 3 (opcional)" aria-label="Opção 3" />
+        <input type="text" maxlength="40" placeholder="Opção 4 (opcional)" aria-label="Opção 4" />
+        <div class="chat__form-enquete-botoes">
+          <button class="chat__acao" type="reset">Cancelar</button>
+          <button class="chat__enviar" type="submit">Publicar enquete</button>
+        </div>
+      </form>
+
+      <!-- Fixada e enquete: no máximo uma fatia do chat (rolam por dentro),
+           para nunca tirarem o lugar das mensagens. -->
+      <div class="chat__destaques">
+        <div class="chat__fixada" data-chat-fixada hidden></div>
+        <div class="chat__enquete" data-chat-enquete hidden></div>
+      </div>
 
       <ol class="chat__lista" data-chat-lista role="log" aria-label="Mensagens do chat"></ol>
 
-      <button class="chat__novas" type="button" data-chat-novas hidden>Novas mensagens &darr;</button>
+      <button class="chat__novas" type="button" data-chat-novas hidden>
+        <span>Mensagens novas</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 16.5 5 9.5l1.4-1.4 5.6 5.6 5.6-5.6L19 9.5z"/></svg>
+      </button>
       <div class="chat__voo" data-chat-voo aria-hidden="true"></div>
 
       <div class="chat__rodape">
@@ -106,23 +154,26 @@
           <div class="chat__linha">
             <input id="chat-nome" name="nome" type="text" maxlength="30"
                    autocomplete="given-name" placeholder="Seu nome" required />
-            <button class="chat__enviar" type="submit">Entrar</button>
+            <button class="chat__enviar" type="submit">Entrar no chat</button>
           </div>
+          <p class="chat__privacidade">Seu nome e seus comentários ficam visíveis para todos no chat.</p>
         </form>
 
         <!-- …depois comenta. -->
         <form class="chat__form" data-chat-form hidden>
+          <div class="chat__resposta" data-chat-resposta hidden></div>
           <div class="chat__quem">
             <span class="chat__av" data-chat-meu-av aria-hidden="true"></span>
             <button class="chat__meu-nome" type="button" data-chat-meu-nome
                     aria-label="Trocar o nome"></button>
+            <span class="chat__contador" data-chat-contador aria-live="polite"></span>
           </div>
           <div class="chat__linha">
             <input name="texto" type="text" maxlength="200" autocomplete="off"
                    placeholder="Escreva um comentário…" aria-label="Seu comentário" />
             <button class="chat__emoji-btn" type="button" data-chat-emoji-btn
                     aria-label="Emojis" aria-expanded="false">&#x1F60A;</button>
-            <button class="chat__enviar" type="submit" aria-label="Enviar">
+            <button class="chat__enviar chat__enviar--icone" type="submit" aria-label="Enviar">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10.1 15 12 3.4 13.9z"/></svg>
             </button>
           </div>
@@ -130,15 +181,13 @@
         </form>
 
         <div class="chat__reagir" data-chat-reagir aria-label="Reações"></div>
-
-        <p class="chat__privacidade">Seu nome e seus comentários ficam visíveis para todos no chat.</p>
       </div>
     </aside>
 
   </main>
 
   <footer class="rodape" role="contentinfo">
-    <p>Copyright &copy; ANA MARTHA CURSOS ONLINE LTDA. Todos os direitos reservados.</p>
+    <p class="rodape__marca">Todos os direitos reservados &ndash; TOPCORPUS&reg; &ndash; 2026</p>
     <p>ANA MARTHA CURSOS ONLINE LTDA &middot; CNPJ 41.219.310/0001-89</p>
     <p class="rodape__legal">
       <b>Aviso Legal:</b> Os resultados podem variar de pessoa para pessoa. Este material tem caráter

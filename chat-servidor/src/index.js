@@ -9,18 +9,29 @@
    Conversa (JSON pelo WebSocket):
 
    página -> servidor
-     { t: "entrar", uid, nome?, chave? }  primeira coisa ao conectar
-     { t: "nome", nome }                  escolhe ou troca o nome
-     { t: "msg", texto }                  manda uma mensagem
-     { t: "reacao", e }                   manda um emoji voador
+     { t: "entrar", uid, nome?, chave? }   primeira coisa ao conectar
+     { t: "nome", nome }                   escolhe ou troca o nome
+     { t: "msg", texto, resp? }            mensagem (resp = id da respondida)
+     { t: "curtir", id }                   curte / descurte uma mensagem
+     { t: "reacao", e }                    emoji voador
+     { t: "votar", id, op }                voto na enquete aberta
      só a equipe (quem entrou com a chave certa):
      { t: "apagar", id }   { t: "fixar", id }   { t: "desafixar" }
      { t: "bloquear", id } { t: "lento", s }
+     { t: "enquete", pergunta, opcoes }    abre enquete (2 a 4 opções)
+     { t: "enquete_fechar" }               encerra (o resultado fica)
+     { t: "enquete_tirar" }                tira a enquete do chat
 
    servidor -> página
-     { t: "bemvindo", equipe, historico, fixada, online, lento }
-     { t: "msg", m }        m = { id, nome, texto, ts, equipe }
+     { t: "bemvindo", equipe, historico, curtidas, fixada, enquete, online, lento }
+     { t: "msg", m }        m = { id, nome, texto, ts, equipe, c, r }
+                            c = curtidas; r = { id, nome, texto } da respondida
+     { t: "curtidas", c }   { id: total, ... } (somadas a cada 1 s)
+     { t: "curti", id, sim }               confirmação só para quem curtiu
      { t: "apagada", ids }  { t: "fixada", m|null }  { t: "lento", s }
+     { t: "enquete", e|null }              e = { id, pergunta, opcoes, aberta, votos, total, meu? }
+     { t: "votos", id, votos, total }      (somados a cada 1 s)
+     { t: "votei", id, op }                confirmação só para quem votou
      { t: "reacoes", r }    r = { "❤️": 3, "👏": 1 } (somadas a cada 0,7 s)
      { t: "online", n }     quantas pessoas estão com a página aberta
      { t: "erro", motivo }  aviso só para quem mandou
@@ -46,8 +57,9 @@ const HISTORICO = 50;          // mensagens que quem chega recebe
 const GUARDAR = 3000;          // mensagens guardadas por sala
 const LENTO_PADRAO = 3;        // segundos entre duas mensagens da mesma pessoa
 const REACOES = ["❤️", "😂", "👏", "🙏", "😮", "🔥"];
-const REACOES_JANELA = 4000;   // no máximo 8 reações a cada 4 s por pessoa
-const REACOES_MAX = 8;
+const JANELA = 4000;           // limites por pessoa a cada 4 s:
+const REACOES_MAX = 8;         //   reações
+const CURTIDAS_MAX = 10;       //   curtidas
 
 const RESERVADOS = /(equipe|topcorpus|top corpus|ana martha|anamartha|suporte|moderador|admin)/;
 const LINK = /(https?:\/\/|www\.|\b[a-z0-9-]+\.(com|net|org|br|io|ly|me|app|site|online|link|info|xyz|shop|store)\b|@[a-z0-9_.]{3,})/i;
@@ -81,7 +93,10 @@ export class Sala extends DurableObject {
     this.sql.exec(`CREATE TABLE IF NOT EXISTS msgs (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       uid TEXT, nome TEXT, texto TEXT, ts INTEGER,
-      equipe INTEGER DEFAULT 0, apagada INTEGER DEFAULT 0)`);
+      equipe INTEGER DEFAULT 0, apagada INTEGER DEFAULT 0,
+      resp_id INTEGER, resp_nome TEXT, resp_texto TEXT)`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS curtidas (msg_id INTEGER, uid TEXT, PRIMARY KEY (msg_id, uid))`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS votos (enquete INTEGER, uid TEXT, op INTEGER, PRIMARY KEY (enquete, uid))`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS bloqueados (uid TEXT PRIMARY KEY, ts INTEGER)`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS estado (k TEXT PRIMARY KEY, v TEXT)`);
 
@@ -89,18 +104,18 @@ export class Sala extends DurableObject {
     // uso; a Cloudflare responde sozinha, sem acordar a sala.
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair("ping", "pong"));
 
-    // Estes dois vivem só na memória: se a sala dormir, recomeçam do zero.
+    // Estes vivem só na memória: se a sala dormir, recomeçam do zero.
     this.reacoesPendentes = {};
-    this.timerReacoes = null;
-    this.timerOnline = null;
+    this.curtidasPendentes = new Set();
+    this.timers = {};
   }
 
   async fetch() {
     const par = new WebSocketPair();
     const [cliente, servidor] = Object.values(par);
     this.ctx.acceptWebSocket(servidor);
-    servidor.serializeAttachment({ uid: "", nome: "", equipe: false, ultima: 0, rj: 0, rn: 0 });
-    this.agendarOnline();
+    servidor.serializeAttachment({ uid: "", nome: "", equipe: false, ultima: 0, j: 0, rn: 0, cn: 0 });
+    this.avisarOnline();
     return new Response(null, { status: 101, webSocket: cliente });
   }
 
@@ -116,8 +131,10 @@ export class Sala extends DurableObject {
     if (!eu.uid) return; // tudo o mais só depois de entrar
 
     if (d.t === "nome") return this.trocarNome(ws, eu, d.nome);
-    if (d.t === "msg") return this.mensagem(ws, eu, d.texto);
+    if (d.t === "msg") return this.mensagem(ws, eu, d.texto, Number(d.resp) || 0);
+    if (d.t === "curtir") return this.curtir(ws, eu, Number(d.id));
     if (d.t === "reacao") return this.reacao(ws, eu, d.e);
+    if (d.t === "votar") return this.votar(ws, eu, Number(d.id), Number(d.op));
 
     if (!eu.equipe) return;
     if (d.t === "apagar") return this.apagar([Number(d.id)]);
@@ -125,15 +142,22 @@ export class Sala extends DurableObject {
     if (d.t === "desafixar") return this.desafixar();
     if (d.t === "bloquear") return this.bloquear(Number(d.id));
     if (d.t === "lento") return this.mudarLento(Number(d.s));
+    if (d.t === "enquete") return this.abrirEnquete(ws, d.pergunta, d.opcoes);
+    if (d.t === "enquete_fechar") return this.fecharEnquete();
+    if (d.t === "enquete_tirar") return this.tirarEnquete();
   }
 
   async webSocketClose(ws) {
     try { ws.close(1000, "tchau"); } catch (e) {}
-    this.agendarOnline();
+    this.avisarOnline();
   }
 
   async webSocketError() {
-    this.agendarOnline();
+    this.avisarOnline();
+  }
+
+  avisarOnline() {
+    this.depois("online", 2000, () => this.enviarTodos({ t: "online", n: this.ctx.getWebSockets().length }));
   }
 
   /* ---------------------------------------------------------------- entrada */
@@ -148,10 +172,16 @@ export class Sala extends DurableObject {
     ws.serializeAttachment(eu);
 
     const historico = this.sql
-      .exec(`SELECT id, nome, texto, ts, equipe FROM msgs WHERE apagada = 0 ORDER BY id DESC LIMIT ?`, HISTORICO)
+      .exec(`SELECT m.*, (SELECT COUNT(*) FROM curtidas c WHERE c.msg_id = m.id) AS c
+             FROM msgs m WHERE m.apagada = 0 ORDER BY m.id DESC LIMIT ?`, HISTORICO)
       .toArray()
       .reverse()
       .map(paraPagina);
+    const primeira = historico.length ? historico[0].id : 0;
+    const curtidas = this.sql
+      .exec(`SELECT msg_id FROM curtidas WHERE uid = ? AND msg_id >= ?`, eu.uid, primeira)
+      .toArray()
+      .map((l) => l.msg_id);
 
     enviar(ws, {
       t: "bemvindo",
@@ -160,7 +190,9 @@ export class Sala extends DurableObject {
       equipe: eu.equipe,
       chaveErrada: Boolean(chave) && !eu.equipe,
       historico,
+      curtidas,
       fixada: this.lerEstado("fixada"),
+      enquete: this.enqueteCompleta(eu.uid),
       online: this.ctx.getWebSockets().length,
       lento: this.lento(),
     });
@@ -182,7 +214,7 @@ export class Sala extends DurableObject {
   }
 
   /* --------------------------------------------------------------- mensagem */
-  mensagem(ws, eu, bruto) {
+  mensagem(ws, eu, bruto, respId) {
     if (!eu.nome) return enviar(ws, { t: "erro", motivo: "Escolha um nome para comentar." });
     const texto = limpar(bruto, LIMITE_TEXTO);
     if (!texto) return;
@@ -200,20 +232,29 @@ export class Sala extends DurableObject {
     eu.ultima = agora;
     ws.serializeAttachment(eu);
 
+    // A respondida tem de existir e não estar apagada; dela guardamos só o
+    // começo do texto, que é o que aparece na citação.
+    let r = null;
+    if (respId > 0) {
+      const l = this.sql.exec(`SELECT id, nome, texto FROM msgs WHERE id = ? AND apagada = 0`, respId).toArray()[0];
+      if (l) r = { id: l.id, nome: l.nome, texto: Array.from(l.texto).slice(0, 90).join("") };
+    }
+
     // Bloqueado ou palavrão: só a própria pessoa vê (ver o topo do arquivo).
     const escondida = !eu.equipe && (this.bloqueado(eu.uid) || PALAVRAO.test(normalizar(texto)));
     if (escondida) {
-      return this.paraMim(eu.uid, { t: "msg", m: { id: -agora, nome: eu.nome, texto, ts: agora, equipe: false } });
+      return this.paraMim(eu.uid, { t: "msg", m: { id: -agora, nome: eu.nome, texto, ts: agora, equipe: false, c: 0, r } });
     }
 
     const linha = this.sql
-      .exec(`INSERT INTO msgs (uid, nome, texto, ts, equipe) VALUES (?, ?, ?, ?, ?) RETURNING id`,
-        eu.uid, eu.nome, texto, agora, eu.equipe ? 1 : 0)
+      .exec(`INSERT INTO msgs (uid, nome, texto, ts, equipe, resp_id, resp_nome, resp_texto)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING id`,
+        eu.uid, eu.nome, texto, agora, eu.equipe ? 1 : 0, r ? r.id : null, r ? r.nome : null, r ? r.texto : null)
       .one();
-    const m = { id: linha.id, nome: eu.nome, texto, ts: agora, equipe: eu.equipe };
-    this.enviarTodos({ t: "msg", m });
+    this.enviarTodos({ t: "msg", m: { id: linha.id, nome: eu.nome, texto, ts: agora, equipe: eu.equipe, c: 0, r } });
 
     if (linha.id % 200 === 0) {
+      this.sql.exec(`DELETE FROM curtidas WHERE msg_id <= ?`, linha.id - GUARDAR);
       this.sql.exec(`DELETE FROM msgs WHERE id <= ?`, linha.id - GUARDAR);
     }
   }
@@ -231,23 +272,106 @@ export class Sala extends DurableObject {
     }
   }
 
+  // Conta por pessoa numa janela de 4 s (reações e curtidas).
+  dentroDoLimite(ws, eu, campo, max) {
+    const agora = Date.now();
+    if (agora - (eu.j || 0) > JANELA) { eu.j = agora; eu.rn = 0; eu.cn = 0; }
+    if ((eu[campo] || 0) >= max) return false;
+    eu[campo] = (eu[campo] || 0) + 1;
+    ws.serializeAttachment(eu);
+    return true;
+  }
+
+  /* --------------------------------------------------------------- curtidas */
+  curtir(ws, eu, id) {
+    if (!Number.isInteger(id) || id <= 0) return;
+    if (!this.dentroDoLimite(ws, eu, "cn", CURTIDAS_MAX)) return;
+    const existe = this.sql.exec(`SELECT 1 FROM msgs WHERE id = ? AND apagada = 0`, id).toArray().length > 0;
+    if (!existe) return;
+
+    const ja = this.sql.exec(`SELECT 1 FROM curtidas WHERE msg_id = ? AND uid = ?`, id, eu.uid).toArray().length > 0;
+    if (ja) this.sql.exec(`DELETE FROM curtidas WHERE msg_id = ? AND uid = ?`, id, eu.uid);
+    else this.sql.exec(`INSERT INTO curtidas (msg_id, uid) VALUES (?, ?)`, id, eu.uid);
+    this.paraMim(eu.uid, { t: "curti", id, sim: !ja });
+
+    // Os totais saem juntos a cada 1 s: numa mensagem muito curtida, são
+    // poucos avisos em vez de um por clique.
+    this.curtidasPendentes.add(id);
+    this.depois("curtidas", 1000, () => {
+      const c = {};
+      for (const mid of this.curtidasPendentes) {
+        c[mid] = this.sql.exec(`SELECT COUNT(*) AS n FROM curtidas WHERE msg_id = ?`, mid).one().n;
+      }
+      this.curtidasPendentes.clear();
+      this.enviarTodos({ t: "curtidas", c });
+    });
+  }
+
   /* ---------------------------------------------------------------- reações */
   reacao(ws, eu, e) {
     if (!REACOES.includes(e)) return;
-    const agora = Date.now();
-    if (agora - (eu.rj || 0) > REACOES_JANELA) { eu.rj = agora; eu.rn = 0; }
-    if (eu.rn >= REACOES_MAX) return;
-    eu.rn += 1;
-    ws.serializeAttachment(eu);
-
+    if (!this.dentroDoLimite(ws, eu, "rn", REACOES_MAX)) return;
     this.reacoesPendentes[e] = (this.reacoesPendentes[e] || 0) + 1;
-    if (this.timerReacoes) return;
-    this.timerReacoes = setTimeout(() => {
+    this.depois("reacoes", 700, () => {
       const r = this.reacoesPendentes;
       this.reacoesPendentes = {};
-      this.timerReacoes = null;
       this.enviarTodos({ t: "reacoes", r });
-    }, 700);
+    });
+  }
+
+  /* ---------------------------------------------------------------- enquete */
+  abrirEnquete(ws, pergunta, opcoes) {
+    const p = limpar(pergunta, 120);
+    const ops = (Array.isArray(opcoes) ? opcoes : []).map((o) => limpar(o, 40)).filter(Boolean).slice(0, 4);
+    if (!p || ops.length < 2) {
+      return enviar(ws, { t: "erro", motivo: "A enquete precisa de uma pergunta e de pelo menos 2 opções." });
+    }
+    const e = { id: Date.now(), pergunta: p, opcoes: ops, aberta: true };
+    this.gravarEstado("enquete", e);
+    this.enviarTodos({ t: "enquete", e: { ...e, votos: ops.map(() => 0), total: 0, meu: null } });
+  }
+
+  votar(ws, eu, id, op) {
+    const e = this.lerEstado("enquete");
+    if (!e || !e.aberta || e.id !== id || !Number.isInteger(op) || op < 0 || op >= e.opcoes.length) return;
+    this.sql.exec(`INSERT OR REPLACE INTO votos (enquete, uid, op) VALUES (?, ?, ?)`, id, eu.uid, op);
+    this.paraMim(eu.uid, { t: "votei", id, op });
+    this.depois("votos", 1000, () => {
+      const atual = this.lerEstado("enquete");
+      if (atual) this.enviarTodos({ t: "votos", id: atual.id, ...this.contarVotos(atual) });
+    });
+  }
+
+  contarVotos(e) {
+    const votos = e.opcoes.map(() => 0);
+    for (const l of this.sql.exec(`SELECT op, COUNT(*) AS n FROM votos WHERE enquete = ? GROUP BY op`, e.id).toArray()) {
+      if (l.op >= 0 && l.op < votos.length) votos[l.op] = l.n;
+    }
+    return { votos, total: votos.reduce((a, b) => a + b, 0) };
+  }
+
+  enqueteCompleta(uid) {
+    const e = this.lerEstado("enquete");
+    if (!e) return null;
+    const meu = this.sql.exec(`SELECT op FROM votos WHERE enquete = ? AND uid = ?`, e.id, uid).toArray()[0];
+    return { ...e, ...this.contarVotos(e), meu: meu ? meu.op : null };
+  }
+
+  // Ao encerrar, cada página mantém o voto que já marcou: o aviso não leva
+  // o "meu", e a página não o apaga quando ele não vem.
+  fecharEnquete() {
+    const e = this.lerEstado("enquete");
+    if (!e) return;
+    e.aberta = false;
+    this.gravarEstado("enquete", e);
+    this.enviarTodos({ t: "enquete", e: { ...e, ...this.contarVotos(e) } });
+  }
+
+  tirarEnquete() {
+    const e = this.lerEstado("enquete");
+    if (e) this.sql.exec(`DELETE FROM votos WHERE enquete = ?`, e.id);
+    this.sql.exec(`DELETE FROM estado WHERE k = 'enquete'`);
+    this.enviarTodos({ t: "enquete", e: null });
   }
 
   /* ------------------------------------------------------------- moderação */
@@ -262,7 +386,7 @@ export class Sala extends DurableObject {
 
   fixar(id) {
     const linha = this.sql
-      .exec(`SELECT id, nome, texto, ts, equipe FROM msgs WHERE id = ? AND apagada = 0`, id)
+      .exec(`SELECT m.*, 0 AS c FROM msgs m WHERE m.id = ? AND m.apagada = 0`, id)
       .toArray()[0];
     if (!linha) return;
     const m = paraPagina(linha);
@@ -300,18 +424,19 @@ export class Sala extends DurableObject {
     return typeof v === "number" ? v : LENTO_PADRAO;
   }
 
-  /* -------------------------------------------------------- quantos online */
-  // Espera 2 s e manda o número uma vez só: numa entrada em massa (início do
-  // webinário), centenas de conexões geram um aviso, não centenas.
-  agendarOnline() {
-    if (this.timerOnline) return;
-    this.timerOnline = setTimeout(() => {
-      this.timerOnline = null;
-      this.enviarTodos({ t: "online", n: this.ctx.getWebSockets().length });
-    }, 2000);
+  /* ----------------------------------------------------------------- apoio */
+  // Junta avisos parecidos: o primeiro pedido marca a hora, os seguintes
+  // dentro do prazo vão no mesmo envio. Numa entrada em massa (início do
+  // webinário), centenas de conexões geram um aviso de "online", não
+  // centenas.
+  depois(nome, ms, fn) {
+    if (this.timers[nome]) return;
+    this.timers[nome] = setTimeout(() => {
+      this.timers[nome] = null;
+      fn();
+    }, ms);
   }
 
-  /* ----------------------------------------------------------------- apoio */
   enviarTodos(obj) {
     const s = JSON.stringify(obj);
     for (const ws of this.ctx.getWebSockets()) {
@@ -335,12 +460,20 @@ function enviar(ws, obj) {
 }
 
 function paraPagina(l) {
-  return { id: l.id, nome: l.nome, texto: l.texto, ts: l.ts, equipe: Boolean(l.equipe) };
+  return {
+    id: l.id,
+    nome: l.nome,
+    texto: l.texto,
+    ts: l.ts,
+    equipe: Boolean(l.equipe),
+    c: l.c || 0,
+    r: l.resp_id ? { id: l.resp_id, nome: l.resp_nome, texto: l.resp_texto } : null,
+  };
 }
 
 // Tira caracteres de controle e invisíveis (menos o "colador" de emoji, o
-// U+200D, que junta emojis compostos, como as famílias), junta espaços e corta no limite
-// sem partir emoji no meio.
+// U+200D, que junta emojis compostos, como as famílias), junta espaços e
+// corta no limite sem partir emoji no meio.
 function limpar(s, max) {
   const t = String(s ?? "")
     .replace(/[\u0000-\u001F\u007F\u200B\u200E\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g, " ")
@@ -351,5 +484,5 @@ function limpar(s, max) {
 
 // Minúsculas e sem acento, para os filtros não dependerem de grafia.
 function normalizar(s) {
-  return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  return String(s).normalize("NFD").replace(/[\u0300-\u036F]/g, "").toLowerCase();
 }

@@ -1,19 +1,28 @@
 /* =========================================================================
    Chat ao vivo do webinário: visual
 
-   Segue o desenho do chat das lives do YouTube: bolinha com a inicial,
-   nome em cinza e a mensagem na mesma linha, a fixada no alto, o campo
-   no pé e os emojis voando por cima da lista. As cores vêm do roxo da
-   TopCorpus; para trocar, basta mexer nas variáveis logo abaixo.
+   Tema escuro na identidade do Método Mãos Lucrativas: cartão verde
+   profundo, texto claro, dourado para a equipe e o verde do botão do MML
+   para enviar. Segue o desenho do chat das lives do YouTube (bolinha com
+   a inicial, nome e mensagem na mesma linha, fixada no alto, campo no pé)
+   e acrescenta curtir, responder e enquete.
+
+   As cores ficam nas variáveis logo abaixo.
    ========================================================================= */
 .chat {
-  --chat-fundo: #ffffff;
-  --chat-linha: rgba(52, 34, 47, .10);
-  --chat-tinta: #34222F;
-  --chat-nome: #8A7885;
-  --chat-suave: #F7F3FC;
-  --chat-roxo: #8B5BD6;
-  --chat-roxo-fundo: #6E3FB8;
+  --chat-fundo: #052113;
+  --chat-fundo-2: #041A0F;
+  --chat-cartao: rgba(255, 255, 255, .045);
+  --chat-cartao-forte: rgba(255, 255, 255, .08);
+  --chat-linha: rgba(184, 255, 158, .12);
+  --chat-tinta: #EAF3EC;
+  --chat-nome: #93B29E;
+  --chat-apoio: #7E9C89;
+  --chat-verde: #7CE58A;
+  --chat-verde-fundo: #1CB332;
+  --chat-dourado: #F1CA71;
+  --chat-dourado-claro: #FFF3C4;
+  --chat-rosa: #FF5C7A;
   --chat-fonte: "Manrope", system-ui, -apple-system, sans-serif;
 
   position: relative;
@@ -21,74 +30,120 @@
   flex-direction: column;
   min-height: 0;
   overflow: hidden;
-  background: var(--chat-fundo);
+  background: linear-gradient(180deg, var(--chat-fundo) 0%, var(--chat-fundo-2) 100%);
   border: 1px solid var(--chat-linha);
-  border-radius: 16px;
+  border-radius: 18px;
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .8);
   color: var(--chat-tinta);
   font-family: var(--chat-fonte);
 }
+.chat button { font-family: var(--chat-fonte); }
+.chat [hidden] { display: none !important; }
 
 /* ------------------------------------------------------------------ topo */
 .chat__topo {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: .35rem .75rem;
-  padding: .8rem 1rem;
+  gap: .4rem .7rem;
+  padding: .85rem 1rem;
   border-bottom: 1px solid var(--chat-linha);
+  background: rgba(0, 0, 0, .12);
 }
 .chat__titulo {
   margin: 0;
   font-size: 1rem;
   font-weight: 800;
   letter-spacing: -.01em;
+  color: #fff;
 }
 .chat__online {
   display: inline-flex;
   align-items: center;
   gap: .4rem;
-  font-size: .82rem;
-  font-weight: 600;
-  color: var(--chat-nome);
-}
-.chat__online b { color: var(--chat-tinta); font-weight: 800; }
-.chat__ponto {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #e11d48;
-  box-shadow: 0 0 0 0 rgba(225, 29, 72, .5);
-  animation: chat-pulso 2s infinite;
-}
-@keyframes chat-pulso {
-  70%  { box-shadow: 0 0 0 7px rgba(225, 29, 72, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
-}
-.chat__status {
-  margin-left: auto;
+  padding: .2rem .6rem;
+  border-radius: 999px;
+  background: var(--chat-cartao-forte);
   font-size: .78rem;
   font-weight: 600;
   color: var(--chat-nome);
+}
+.chat__online b { color: #fff; font-weight: 800; }
+.chat__ponto {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #FF3B5C;
+  box-shadow: 0 0 0 0 rgba(255, 59, 92, .55);
+  animation: chat-pulso 2s infinite;
+}
+@keyframes chat-pulso {
+  70%  { box-shadow: 0 0 0 7px rgba(255, 59, 92, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 59, 92, 0); }
+}
+.chat__status {
+  margin-left: auto;
+  font-size: .76rem;
+  font-weight: 600;
+  color: var(--chat-apoio);
 }
 
 /* Só a equipe vê. */
 .chat__equipe {
   flex-basis: 100%;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: .5rem;
-  font-size: .78rem;
+  padding-top: .25rem;
+  font-size: .76rem;
   font-weight: 700;
-  color: var(--chat-roxo-fundo);
+  color: var(--chat-dourado);
 }
-.chat__equipe[hidden] { display: none; }
 .chat__equipe select {
-  font: inherit;
-  padding: .15rem .35rem;
+  padding: .2rem .4rem;
   border: 1px solid var(--chat-linha);
-  border-radius: 6px;
-  background: #fff;
+  border-radius: 7px;
+  background: var(--chat-fundo-2);
   color: var(--chat-tinta);
+  font: 600 .76rem var(--chat-fonte);
+}
+.chat__equipe .chat__acao { margin-left: auto; }
+
+.chat__form-enquete {
+  display: grid;
+  gap: .4rem;
+  padding: .8rem 1rem;
+  border-bottom: 1px solid var(--chat-linha);
+  background: rgba(241, 202, 113, .06);
+}
+.chat__form-enquete input {
+  padding: .5rem .7rem;
+  border: 1px solid var(--chat-linha);
+  border-radius: 9px;
+  background: var(--chat-cartao);
+  color: var(--chat-tinta);
+  font: 500 15px/1.3 var(--chat-fonte);
+}
+.chat__form-enquete-botoes { display: flex; justify-content: flex-end; gap: .5rem; }
+.chat__form-enquete .chat__enviar { height: 34px; font-size: .78rem; }
+
+/* ------------------------------------------------------------ destaques
+   Fixada + enquete: no máximo 40% da altura do chat (rolam por dentro),
+   para a lista de mensagens nunca ficar sem lugar. */
+.chat__destaques {
+  flex: none;
+  max-height: 40%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(184, 255, 158, .18) transparent;
+}
+.chat__destaques:has(> .chat__enquete:not([hidden])) { padding-bottom: .55rem; }
+/* Quando não cabe tudo, o pé esfuma: sinal de que dá para rolar. */
+.chat__destaques--rola {
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 30px), transparent);
+          mask-image: linear-gradient(#000 calc(100% - 30px), transparent);
 }
 
 /* --------------------------------------------------------------- fixada */
@@ -97,52 +152,194 @@
   align-items: flex-start;
   gap: .6rem;
   padding: .7rem 1rem;
-  background: var(--chat-suave);
-  border-bottom: 1px solid var(--chat-linha);
-  font-size: .9rem;
+  background: linear-gradient(90deg, rgba(241, 202, 113, .12), rgba(241, 202, 113, .04));
+  border-bottom: 1px solid rgba(241, 202, 113, .22);
+  font-size: .88rem;
   line-height: 1.45;
 }
-.chat__fixada[hidden] { display: none; }
-.chat__alfinete { flex: none; font-size: 1rem; line-height: 1.3; }
-.chat__fixada .chat__corpo { flex: 1; }
+.chat__alfinete { flex: none; color: var(--chat-dourado); padding-top: .1rem; }
+.chat__fixada .chat__corpo { flex: 1; cursor: pointer; }
+/* Fechada, mostra 2 linhas; um toque abre o resto. */
+.chat__fixada .chat__linha-msg {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.chat__fixada--aberta .chat__linha-msg { display: block; -webkit-line-clamp: none; }
+.chat__fixada-rot {
+  display: block;
+  margin-bottom: .1rem;
+  font-size: .66rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--chat-dourado);
+}
+
+/* -------------------------------------------------------------- enquete */
+.chat__enquete {
+  margin: .6rem .8rem 0;
+  padding: .65rem .75rem .6rem;
+  border: 1px solid rgba(241, 202, 113, .28);
+  border-radius: 14px;
+  background: linear-gradient(160deg, rgba(241, 202, 113, .10), rgba(241, 202, 113, .03));
+}
+.chat__enq-topo { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.chat__enq-rot {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  font-size: .66rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--chat-dourado);
+}
+.chat__enq-rot--aberta::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--chat-verde);
+  box-shadow: 0 0 0 3px rgba(124, 229, 138, .2);
+}
+.chat__enq-min {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--chat-apoio);
+  font-size: .72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.chat__enq-min:hover { color: var(--chat-tinta); }
+.chat__enq-perg {
+  display: block;
+  margin: .3rem 0 .5rem;
+  font-size: .9rem;
+  font-weight: 800;
+  line-height: 1.35;
+  color: #fff;
+}
+.chat__enquete--min .chat__enq-perg { margin-bottom: 0; font-size: .85rem; }
+.chat__enq-ops { display: grid; gap: .3rem; }
+.chat__enq-op {
+  --pct: 0%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  min-height: 34px;
+  padding: .35rem .7rem;
+  overflow: hidden;
+  border: 1px solid var(--chat-linha);
+  border-radius: 10px;
+  background: var(--chat-cartao);
+  color: var(--chat-tinta);
+  font-size: .83rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+/* A barra do resultado é o fundo do botão, crescendo até a porcentagem. */
+.chat__enq-op::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--pct);
+  background: linear-gradient(90deg, rgba(124, 229, 138, .28), rgba(124, 229, 138, .14));
+  transition: width .6s cubic-bezier(.2, .7, .2, 1);
+}
+.chat__enq-op > span { position: relative; }
+.chat__enq-op:hover:not(:disabled) { border-color: rgba(124, 229, 138, .55); background: var(--chat-cartao-forte); }
+/* Encerrada: as opções não votam mais, mas não ficam apagadas. */
+.chat .chat__enq-op:disabled { cursor: default; opacity: 1; }
+.chat__enq-op--minha { border-color: var(--chat-verde); }
+.chat__enq-op--minha .chat__enq-txt::after { content: " ✓"; color: var(--chat-verde); }
+.chat__enq-pct { font-variant-numeric: tabular-nums; color: #fff; }
+.chat__enq-pe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem .6rem;
+  margin-top: .45rem;
+  font-size: .72rem;
+  color: var(--chat-apoio);
+}
+.chat__enq-total { font-weight: 700; }
+.chat__enq-pe .chat__acao { padding: .1rem .5rem; font-size: .68rem; }
+.chat__enq-pe .chat__acao:first-of-type { margin-left: auto; }
 
 /* ---------------------------------------------------------------- lista */
 .chat__lista {
   flex: 1;
-  min-height: 0;
+  min-height: 110px;
   margin: 0;
-  padding: .5rem 0;
+  padding: .55rem 0 .7rem;
   list-style: none;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
+  scrollbar-color: rgba(184, 255, 158, .18) transparent;
 }
+
+.chat__sistema {
+  margin: .2rem .9rem .6rem;
+  padding: .6rem .75rem;
+  border: 1px dashed rgba(184, 255, 158, .18);
+  border-radius: 10px;
+  color: var(--chat-apoio);
+  font-size: .78rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
 .chat__msg {
   position: relative;
   display: flex;
   align-items: flex-start;
   gap: .65rem;
-  padding: .32rem 1rem;
-  font-size: .92rem;
+  padding: .38rem .7rem .38rem 1rem;
+  font-size: .9rem;
   line-height: 1.45;
+  transition: background .15s;
 }
-.chat__msg:hover { background: rgba(52, 34, 47, .03); }
+.chat__msg:hover,
+.chat__msg--aberta { background: rgba(255, 255, 255, .035); }
+.chat__msg--nova { animation: chat-entra .28s ease-out; }
+@keyframes chat-entra {
+  from { opacity: 0; transform: translateY(6px); }
+}
+.chat__msg--acesa { animation: chat-acende 1.6s ease-out; }
+@keyframes chat-acende {
+  0%, 30% { background: rgba(241, 202, 113, .22); }
+}
 
 .chat__av {
-  --matiz: 270;
+  --matiz: 140;
   flex: none;
   display: inline-grid;
   place-items: center;
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
+  margin-top: .05rem;
   border-radius: 50%;
-  background: hsl(var(--matiz) 70% 88%);
-  color: hsl(var(--matiz) 45% 30%);
+  background: hsl(var(--matiz) 32% 26%);
+  color: hsl(var(--matiz) 75% 86%);
   font-size: .78rem;
   font-weight: 800;
   line-height: 1;
 }
-.chat__corpo { min-width: 0; overflow-wrap: anywhere; }
+.chat__av--equipe {
+  background: linear-gradient(160deg, var(--chat-dourado-claro), var(--chat-dourado));
+  color: #3A2A06;
+  box-shadow: 0 0 0 2px rgba(241, 202, 113, .3);
+}
+
+.chat__corpo { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .chat__nome {
   margin-right: .45rem;
   font-weight: 700;
@@ -150,50 +347,109 @@
 }
 .chat__texto { color: var(--chat-tinta); }
 
-/* Equipe: nome em roxo com selo, como o moderador no YouTube. */
-.chat__msg--equipe { background: var(--chat-suave); }
-.chat__msg--equipe .chat__nome,
-.chat__fixada .chat__nome { color: var(--chat-roxo-fundo); }
 .chat__selo {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: .2rem;
   margin-right: .45rem;
-  padding: .05rem .45rem;
+  padding: .08rem .45rem .08rem .35rem;
   border-radius: 999px;
-  background: var(--chat-roxo);
-  color: #fff;
-  font-size: .68rem;
+  background: linear-gradient(160deg, var(--chat-dourado-claro), var(--chat-dourado));
+  color: #3A2A06;
+  font-size: .62rem;
   font-weight: 800;
-  letter-spacing: .03em;
+  letter-spacing: .05em;
   text-transform: uppercase;
-  vertical-align: .08em;
+  vertical-align: .1em;
 }
-.chat__msg--minha .chat__nome { color: var(--chat-roxo); }
 
-/* Botões da equipe em cada mensagem: aparecem ao passar o mouse ou com o
-   foco do teclado; no celular ficam sempre à vista. */
-.chat__ferramentas {
-  position: absolute;
-  top: .2rem;
-  right: .5rem;
+/* Equipe: nome dourado, fundo levemente dourado. */
+.chat__msg--equipe { background: linear-gradient(90deg, rgba(241, 202, 113, .08), transparent 85%); }
+.chat__msg--equipe .chat__nome,
+.chat__fixada .chat__nome { color: var(--chat-dourado); }
+.chat__msg--minha .chat__nome { color: var(--chat-verde); }
+/* Alguém respondeu a minha mensagem. */
+.chat__msg--paramim { box-shadow: inset 3px 0 0 var(--chat-verde); background: rgba(124, 229, 138, .07); }
+
+/* A quem a mensagem responde. */
+.chat__citacao {
+  display: flex;
+  gap: .35rem;
+  max-width: 100%;
+  margin: 0 0 .15rem;
+  padding: 0 0 0 .5rem;
+  border: 0;
+  border-left: 2px solid rgba(184, 255, 158, .3);
+  background: none;
+  color: var(--chat-apoio);
+  font-size: .76rem;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+.chat__citacao-nome { flex: none; font-weight: 800; }
+.chat__citacao-texto { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.chat__citacao:hover { color: var(--chat-tinta); }
+
+/* Responder e, para a equipe, fixar/apagar/bloquear. Aparecem ao passar o
+   mouse ou, no celular, ao tocar na mensagem. */
+.chat__acoes {
   display: none;
-  gap: .25rem;
+  flex-wrap: wrap;
+  gap: .3rem;
+  margin-top: .3rem;
 }
-.chat--equipe .chat__msg:hover .chat__ferramentas,
-.chat--equipe .chat__msg:focus-within .chat__ferramentas { display: inline-flex; }
+.chat__msg:hover .chat__acoes,
+.chat__msg:focus-within .chat__acoes,
+.chat__msg--aberta .chat__acoes { display: flex; }
 @media (hover: none) {
-  .chat--equipe .chat__ferramentas { position: static; display: inline-flex; margin-left: auto; }
+  .chat__msg:hover .chat__acoes { display: none; }
+  .chat__msg--aberta .chat__acoes { display: flex; }
 }
-.chat__ferr {
-  padding: .15rem .5rem;
+.chat__acao {
+  padding: .18rem .6rem;
   border: 1px solid var(--chat-linha);
-  border-radius: 6px;
-  background: #fff;
+  border-radius: 999px;
+  background: var(--chat-cartao);
   color: var(--chat-tinta);
   font: 700 .72rem/1.4 var(--chat-fonte);
   cursor: pointer;
 }
-.chat__ferr:hover { border-color: var(--chat-roxo); color: var(--chat-roxo-fundo); }
-.chat__fixada .chat__ferr { flex: none; }
+.chat__acao:hover { border-color: rgba(124, 229, 138, .5); color: #fff; }
+
+/* Curtir: coração à direita de cada mensagem, com o total. */
+.chat__curtir {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: .2rem;
+  min-width: 34px;
+  height: 26px;
+  padding: 0 .35rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: rgba(234, 243, 236, .32);
+  font: 700 .72rem/1 var(--chat-fonte);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity .15s, color .15s, background .15s;
+}
+.chat__curtir svg { fill: none; stroke: currentColor; stroke-width: 2; }
+.chat__msg:hover .chat__curtir,
+.chat__msg--aberta .chat__curtir,
+.chat__curtir--tem,
+.chat__curtir:focus-visible,
+.chat__curtir[aria-pressed="true"] { opacity: 1; }
+@media (hover: none) { .chat__curtir { opacity: .7; } }
+.chat__curtir:hover { background: var(--chat-cartao); color: var(--chat-rosa); }
+.chat__curtir--tem { color: var(--chat-nome); }
+.chat__curtir[aria-pressed="true"] { color: var(--chat-rosa); }
+.chat__curtir[aria-pressed="true"] svg { fill: currentColor; }
+.chat__curtir--pulo svg { animation: chat-coracao .4s ease; }
+@keyframes chat-coracao {
+  40% { transform: scale(1.35); }
+}
 
 .chat__novas {
   position: absolute;
@@ -201,20 +457,23 @@
   bottom: calc(var(--chat-pe, 150px) + .75rem);
   transform: translateX(-50%);
   z-index: 3;
-  padding: .4rem .9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .45rem .95rem;
   border: 0;
   border-radius: 999px;
-  background: var(--chat-roxo);
-  color: #fff;
-  font: 700 .8rem/1.2 var(--chat-fonte);
-  box-shadow: 0 6px 18px rgba(110, 63, 184, .35);
+  background: linear-gradient(263deg, #7CE58A 0%, #1CB332 100%);
+  color: #04140A;
+  font: 800 .78rem/1.2 var(--chat-fonte);
+  box-shadow: 0 10px 24px -8px rgba(28, 179, 50, .6);
   cursor: pointer;
 }
-.chat__novas[hidden] { display: none; }
 
 /* ------------------------------------------------------- emojis voando
    Saem do pé do chat e sobem por cima da lista. O --chat-pe é a altura do
-   pé, que muda com o aviso e o painel de emojis; quem mede é o chat.js. */
+   pé, que muda com o aviso, a resposta e o painel de emojis; quem mede é o
+   chat.js. */
 .chat__voo {
   position: absolute;
   right: 1.2rem;
@@ -230,6 +489,7 @@
   bottom: 0;
   font-size: 1.6rem;
   line-height: 1;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .35));
   animation: chat-voo var(--dur, 2.2s) cubic-bezier(.25, .6, .4, 1) forwards;
   will-change: transform, opacity;
 }
@@ -242,67 +502,108 @@
 
 /* ----------------------------------------------------------------- pé */
 .chat__rodape {
-  padding: .7rem .9rem .8rem;
+  padding: .75rem .9rem .8rem;
   border-top: 1px solid var(--chat-linha);
-  background: var(--chat-fundo);
+  background: rgba(0, 0, 0, .18);
 }
 .chat__aviso {
   margin: 0 0 .55rem;
-  padding: .45rem .7rem;
-  border-radius: 8px;
-  background: #FEF3C7;
-  color: #78350F;
-  font-size: .8rem;
-  font-weight: 600;
+  padding: .5rem .7rem;
+  border-radius: 9px;
+  background: rgba(241, 202, 113, .14);
+  color: #F6D88F;
+  font-size: .78rem;
+  font-weight: 700;
   line-height: 1.4;
 }
-.chat__aviso[hidden] { display: none; }
 
-.chat__form[hidden] { display: none; }
 .chat__form label {
   display: block;
-  margin-bottom: .45rem;
-  font-size: .85rem;
+  margin-bottom: .5rem;
+  font-size: .84rem;
   font-weight: 700;
+  color: #fff;
 }
-.chat__quem {
+
+/* "Respondendo a Maria", em cima do campo. */
+.chat__resposta {
   display: flex;
   align-items: center;
   gap: .5rem;
-  margin-bottom: .45rem;
+  margin-bottom: .5rem;
+  padding: .45rem .5rem .45rem .7rem;
+  border-left: 3px solid var(--chat-verde);
+  border-radius: 8px;
+  background: var(--chat-cartao);
 }
+.chat__resposta-txt { flex: 1; min-width: 0; display: grid; font-size: .76rem; line-height: 1.35; }
+.chat__resposta-rot { font-weight: 800; color: var(--chat-verde); }
+.chat__resposta-cit { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--chat-apoio); }
+.chat__resposta-x {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--chat-apoio);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.chat__resposta-x:hover { background: var(--chat-cartao-forte); color: #fff; }
+
+.chat__quem {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  margin-bottom: .4rem;
+}
+.chat__quem .chat__av { width: 22px; height: 22px; font-size: .68rem; }
 .chat__meu-nome {
   padding: 0;
   border: 0;
   background: none;
   color: var(--chat-nome);
-  font: 700 .82rem/1.3 var(--chat-fonte);
+  font: 700 .8rem/1.3 var(--chat-fonte);
   cursor: pointer;
 }
-.chat__meu-nome::after { content: " · trocar"; font-weight: 600; opacity: .75; }
-.chat__meu-nome:hover { color: var(--chat-roxo-fundo); }
+.chat__meu-nome::after { content: " · trocar"; font-weight: 600; opacity: .7; }
+.chat__meu-nome:hover { color: #fff; }
+.chat__contador {
+  margin-left: auto;
+  font-size: .72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--chat-apoio);
+}
 
 .chat__linha { display: flex; align-items: center; gap: .4rem; }
 .chat__linha input {
   flex: 1;
   min-width: 0;
-  padding: .6rem .8rem;
-  border: 1px solid var(--chat-linha);
+  height: 44px;
+  padding: 0 1rem;
+  border: 1px solid rgba(255, 255, 255, .1);
   border-radius: 999px;
-  background: var(--chat-suave);
-  color: var(--chat-tinta);
+  background: var(--chat-cartao);
+  color: #fff;
   /* 16 px: abaixo disso o iPhone dá zoom ao tocar no campo. */
   font: 500 16px/1.3 var(--chat-fonte);
+  transition: border-color .15s, background .15s;
 }
+.chat__linha input::placeholder,
+.chat__form-enquete input::placeholder { color: var(--chat-apoio); }
 .chat__linha input:focus {
-  outline: 2px solid var(--chat-roxo);
-  outline-offset: 1px;
-  background: #fff;
+  outline: 0;
+  border-color: var(--chat-verde);
+  background: var(--chat-cartao-forte);
+  box-shadow: 0 0 0 3px rgba(124, 229, 138, .18);
 }
 .chat__emoji-btn {
   flex: none;
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   border: 0;
   border-radius: 50%;
   background: none;
@@ -310,36 +611,40 @@
   cursor: pointer;
 }
 .chat__emoji-btn:hover,
-.chat__emoji-btn[aria-expanded="true"] { background: var(--chat-suave); }
+.chat__emoji-btn[aria-expanded="true"] { background: var(--chat-cartao-forte); }
+
+/* O botão de enviar é o botão verde do MML. */
 .chat__enviar {
   flex: none;
-  min-width: 40px;
-  height: 40px;
-  padding: 0 .9rem;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 1.1rem;
   border: 0;
   border-radius: 999px;
-  background: var(--chat-roxo);
-  color: #fff;
-  font: 800 .85rem/1 var(--chat-fonte);
+  background-image: linear-gradient(263deg, #7CE58A 0%, #1CB332 100%);
+  color: #04140A;
+  font: 800 .82rem/1 var(--chat-fonte);
+  letter-spacing: .01em;
   cursor: pointer;
+  transition: box-shadow .2s, filter .2s;
 }
-.chat__enviar:hover { background: var(--chat-roxo-fundo); }
+.chat__enviar:hover { box-shadow: 0 0 5px #B8EC68, 0 0 14px rgba(184, 236, 104, .55); }
+.chat__enviar--icone { padding: 0; width: 44px; }
 .chat__enviar svg { display: block; margin: auto; }
-.chat button:disabled { opacity: .45; cursor: default; }
+.chat button:disabled { opacity: .4; cursor: default; box-shadow: none; }
 
 .chat__emojis {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
   gap: .15rem;
-  max-height: 140px;
-  margin-top: .5rem;
-  padding: .4rem;
+  max-height: 148px;
+  margin-top: .55rem;
+  padding: .45rem;
   overflow-y: auto;
   border: 1px solid var(--chat-linha);
   border-radius: 12px;
-  background: #fff;
+  background: var(--chat-fundo-2);
 }
-.chat__emojis[hidden] { display: none; }
 .chat__emoji {
   height: 38px;
   border: 0;
@@ -348,39 +653,41 @@
   font-size: 1.35rem;
   cursor: pointer;
 }
-.chat__emoji:hover { background: var(--chat-suave); }
+.chat__emoji:hover { background: var(--chat-cartao-forte); }
 
 .chat__reagir {
   display: flex;
   justify-content: space-between;
-  gap: .25rem;
+  gap: .3rem;
   margin-top: .6rem;
 }
 .chat__reacao {
   flex: 1;
   height: 36px;
-  border: 1px solid var(--chat-linha);
+  border: 1px solid rgba(255, 255, 255, .08);
   border-radius: 999px;
-  background: #fff;
-  font-size: 1.15rem;
+  background: var(--chat-cartao);
+  font-size: 1.12rem;
   cursor: pointer;
-  transition: background .15s, transform .15s;
+  transition: background .15s, transform .15s, border-color .15s;
 }
-.chat__reacao:hover { background: var(--chat-suave); }
+.chat__reacao:hover { background: var(--chat-cartao-forte); border-color: rgba(124, 229, 138, .35); transform: translateY(-1px); }
 .chat__reacao--pulo { animation: chat-pulo .35s ease; }
 @keyframes chat-pulo {
-  40% { transform: scale(1.25); }
+  40% { transform: scale(1.22); }
 }
 
 .chat__privacidade {
-  margin: .55rem 0 0;
-  font-size: .72rem;
+  margin: .5rem 0 0;
+  font-size: .7rem;
   line-height: 1.4;
-  color: var(--chat-nome);
+  color: var(--chat-apoio);
+  text-align: center;
 }
 
-.chat :focus-visible { outline: 2px solid var(--chat-roxo); outline-offset: 2px; }
+.chat :focus-visible { outline: 2px solid var(--chat-verde); outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .chat__ponto, .chat__reacao--pulo { animation: none; }
+  .chat__ponto, .chat__reacao--pulo, .chat__msg--nova, .chat__curtir--pulo svg { animation: none; }
+  .chat__enq-op::before { transition: none; }
 }
