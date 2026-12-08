@@ -1,9 +1,8 @@
 /* =========================================================================
    Chat ao vivo do webinário: visual
 
-   Tema escuro na identidade do Método Mãos Lucrativas: cartão verde
-   profundo, texto claro, dourado para a equipe e o verde do botão do MML
-   para enviar. Segue o desenho do chat das lives do YouTube (bolinha com
+   Tema escuro, nas cores da página: cartão verde profundo, texto claro,
+   dourado para a equipe e o botão verde para enviar. Segue o desenho do chat das lives do YouTube (bolinha com
    a inicial, nome e mensagem na mesma linha, fixada no alto, campo no pé)
    e acrescenta curtir, responder e enquete.
 
@@ -613,7 +612,7 @@
 .chat__emoji-btn:hover,
 .chat__emoji-btn[aria-expanded="true"] { background: var(--chat-cartao-forte); }
 
-/* O botão de enviar é o botão verde do MML. */
+/* O botão de enviar é o mesmo botão verde da página. */
 .chat__enviar {
   flex: none;
   min-width: 44px;

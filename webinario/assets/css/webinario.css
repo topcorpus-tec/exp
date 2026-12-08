@@ -1,11 +1,11 @@
 /* =========================================================================
    Webinário: página (o chat tem o próprio arquivo, chat.css)
 
-   Identidade do Método Mãos Lucrativas, a mesma da /upsell-api-27/:
-   fundo verde quase preto (#01140B) com brilho verde, dourado (#F1CA71)
-   nos destaques e o verde do botão (#7CE58A → #1CB332).
+   As cores da /upsell-api-27/: fundo verde quase preto (#01140B) com
+   brilho verde, dourado (#F1CA71) nos destaques e o verde do botão
+   (#7CE58A → #1CB332). Sem logo e sem o nome do produto.
 
-   Computador: logo e título no alto; vídeo à esquerda e chat à direita
+   Computador: título no alto; vídeo à esquerda e chat à direita
    com a mesma altura (como no YouTube). Celular: o vídeo fica preso no
    alto e o chat ocupa o resto da tela, para comentar sem perder o vídeo.
    ========================================================================= */
@@ -48,17 +48,9 @@ img { display: block; max-width: 100%; height: auto; }
 
 :focus-visible { outline: 3px solid #B8FF9E; outline-offset: 3px; }
 
-/* ------------------------------------------------------------------ topo */
-.topo {
-  display: flex;
-  justify-content: center;
-  padding: 1.25rem 1rem .5rem;
-}
-.topo__logo { width: clamp(130px, 12vw, 168px); }
-
 /* ---------------------------------------------------------------- título */
 .titulo {
-  padding: .5rem 1rem 1.5rem;
+  padding: clamp(1.4rem, 3vw, 2.2rem) 1rem 1.5rem;
   text-align: center;
 }
 .titulo__h1 { margin: 0; font-weight: 400; }
@@ -90,6 +82,15 @@ img { display: block; max-width: 100%; height: auto; }
 /* No computador o título cabe numa linha; no celular quebra como na arte:
    "3 técnicas de" / "massagem". */
 .titulo__quebra { display: none; }
+
+.titulo__complemento {
+  display: block;
+  margin-top: .35rem;
+  font: 400 clamp(1.25rem, 2.4vw, 2rem)/1.05 "Anton", "Manrope", sans-serif;
+  letter-spacing: .015em;
+  text-transform: uppercase;
+  color: #F4EFE0;
+}
 
 /* ----------------------------------------------------------------- palco */
 .palco {
@@ -197,8 +198,8 @@ html:not(.entrou) body { overflow: hidden; }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .entrada { background: rgba(1, 20, 11, .9); }
 }
-/* A janela é clara, quase branca (pedido de 08/12), com o verde do MML
-   nos textos e no botão. */
+/* A janela é clara, quase branca (pedido de 08/12), com o verde da
+   página nos textos e no botão. */
 .entrada__cartao {
   display: grid;
   width: 100%;
@@ -223,7 +224,7 @@ html:not(.entrou) body { overflow: hidden; }
   text-transform: uppercase;
 }
 .entrada__aula {
-  margin: 0 0 .9rem;
+  margin: 0;
   text-align: center;
   font: 400 clamp(1.9rem, 8vw, 2.4rem)/1 "Anton", "Manrope", sans-serif;
   text-transform: uppercase;
@@ -231,6 +232,14 @@ html:not(.entrou) body { overflow: hidden; }
   -webkit-background-clip: text;
           background-clip: text;
   color: transparent;
+}
+.entrada__complemento {
+  margin: .25rem 0 .9rem;
+  text-align: center;
+  font: 400 1.05rem/1.1 "Anton", "Manrope", sans-serif;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  color: #036245;
 }
 .entrada__quando {
   display: inline-flex;
@@ -321,8 +330,8 @@ html:not(.entrou) body { overflow: hidden; }
 
 /* --------------------------------------------------------------- celular */
 @media (max-width: 899px) {
-  .topo { padding: .9rem 1rem .25rem; }
-  .titulo { padding: .35rem 1rem 1rem; }
+  .titulo { padding: 1.1rem 1rem 1rem; }
+  .titulo__complemento { font-size: clamp(1.15rem, 6vw, 1.6rem); }
   .titulo__texto { font-size: clamp(2.6rem, 13.5vw, 4rem); }
   .titulo__quebra { display: block; }
 
