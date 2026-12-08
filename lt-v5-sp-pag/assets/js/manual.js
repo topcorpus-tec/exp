@@ -61,9 +61,10 @@
      Manual com todos os bônus (conferido em 30/11/2026). As vendas das
      duas páginas caem juntas nesse funil. */
   var CHECKOUTS = {
-    /* PagTrust (02/12/2026): PENDENTE, o link do checkout da PagTrust
-       (R$ 27, o Manual com todos os bônus). O SF 220 é da Hotmart. */
-    "unico": ""
+    /* PagTrust: o SF 220 é da Hotmart. Desde 07/12/2026 vai para o SF 234,
+       que redireciona para o checkout da PagTrust (R$ 27, conferido em
+       07/12/2026). */
+    "unico": "https://sf.topcorpus.com.br/sf/?sfunnel=234"
   };
 
   /* =======================================================================

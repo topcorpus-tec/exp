@@ -38,10 +38,10 @@
      conferido em 24/11/2026). O texto acima, sobre o 119, é da época da
      lt-v4-v2. */
   /* PagTrust (02/12/2026): esta cópia é do funil da PagTrust. O botão não
-     pode ir para o SF 220, que é da Hotmart. PENDENTE: o link do checkout
-     da PagTrust (R$ 27, o Manual com todos os bônus). Vazio, o botão fica
-     inerte e o console avisa. */
-  var CHECKOUT_URL = "";
+     pode ir para o SF 220, que é da Hotmart. Desde 07/12/2026 vai para o
+     SF 234, que redireciona para o checkout da PagTrust:
+     checkout.pagtrust.com.br/ck0af6bf59 ("Manual Ilustrado para Alívio da Dor - R$ 27,00 - PagTrust") (conferido em 07/12/2026). */
+  var CHECKOUT_URL = "https://sf.topcorpus.com.br/sf/?sfunnel=234";
 
   /* =======================================================================
      DESTINO DO CTA DA OFERTA

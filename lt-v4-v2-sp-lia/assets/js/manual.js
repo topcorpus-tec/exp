@@ -38,10 +38,10 @@
      conferido em 24/11/2026). O texto acima, sobre o 119, é da época da
      lt-v4-v2. */
   /* LIA (02/12/2026): esta cópia é do funil da LIA. O botão não
-     pode ir para o SF 220, que é da Hotmart. PENDENTE: o link do checkout
-     da LIA (R$ 27, o Manual com todos os bônus). Vazio, o botão fica
-     inerte e o console avisa. */
-  var CHECKOUT_URL = "";
+     pode ir para o SF 220, que é da Hotmart. Desde 07/12/2026 vai para o
+     SF 235, que redireciona para o checkout da LIA:
+     pague.lia.com.br/topcorpus/oferta?offer_id=FMtqsWtui7CkkC67L6ycxJ ("Oferta Padrão - R$27,00") (conferido em 07/12/2026). */
+  var CHECKOUT_URL = "https://sf.topcorpus.com.br/sf/?sfunnel=235";
 
   /* =======================================================================
      DESTINO DO CTA DA OFERTA
