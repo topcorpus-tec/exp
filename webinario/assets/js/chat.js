@@ -25,7 +25,9 @@
 
    Equipe: abrir a página com #equipe no fim do endereço. A página pede a
    chave uma vez e passa a mostrar, em cada mensagem, os botões de fixar,
-   apagar e bloquear, e no topo do chat o modo lento e a enquete.
+   apagar e bloquear, e no topo do chat o modo lento, a enquete, o "Zerar
+   chat" e o roteiro automático (as mensagens da equipe que saem sozinhas
+   durante a aula; ver chat-servidor/src/roteiro.js).
    ========================================================================= */
 (function () {
   "use strict";
@@ -207,7 +209,11 @@
         mostrarEnquete(d.enquete);
         online(d.online);
         mostrarLento(d.lento);
+        if (d.equipe) mostrarRoteiro(d.roteiro);
         liberarEnvio();
+        break;
+      case "roteiro":
+        mostrarRoteiro(d.r);
         break;
       case "msg":
         adicionar(d.m, true);
@@ -629,6 +635,38 @@
       seletorLento.appendChild(o);
     }
     seletorLento.value = v;
+  }
+
+  /* ------------------------------------------ equipe: roteiro automático */
+  var elRoteiro = peca("roteiro-status");
+  function mostrarRoteiro(r) {
+    if (!elRoteiro) return;
+    var hora = function (ms) {
+      return new Date(ms).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    };
+    var txt;
+    if (!r) txt = "Roteiro automático: esperando o horário da live na página";
+    else if (r.parado) txt = "Roteiro parado (" + r.enviadas + " de " + r.total + ")";
+    else if (r.proxima == null) txt = "Roteiro terminado (" + r.total + " de " + r.total + ")";
+    else txt = "Roteiro: " + r.enviadas + " de " + r.total + " · próxima " + hora(r.proxima) + (r.fator > 1 ? " · acelerado " + r.fator + "×" : "");
+    if (r && !r.link) txt += " · sem link de inscrição";
+    elRoteiro.textContent = txt;
+  }
+  var btnRoteiroAgora = peca("roteiro-agora");
+  if (btnRoteiroAgora) {
+    btnRoteiroAgora.addEventListener("click", function () {
+      if (window.confirm("Começar o roteiro agora? Os tempos das mensagens passam a contar a partir deste segundo (use quando a live começar atrasada).")) {
+        mandar({ t: "roteiro_agora" });
+      }
+    });
+  }
+  var btnRoteiroParar = peca("roteiro-parar");
+  if (btnRoteiroParar) {
+    btnRoteiroParar.addEventListener("click", function () {
+      if (window.confirm("Parar o roteiro automático? Nenhuma mensagem automática sai mais nesta aula.")) {
+        mandar({ t: "roteiro_parar" });
+      }
+    });
   }
 
   var btnZerar = peca("zerar");

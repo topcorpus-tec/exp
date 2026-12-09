@@ -36,3 +36,6 @@ new_sqlite_classes = ["Sala"]
 # Só páginas destes endereços conseguem entrar no chat. Para testar no
 # computador, o .dev.vars (fora do git) acrescenta o endereço local.
 ORIGENS = "https://exp-fb.topcorpus.com.br,https://exp-gg.topcorpus.com.br,https://exp-org.topcorpus.com.br"
+# A página da aula: o roteiro automático (src/roteiro.js) lê dela o
+# data-inicio, a hora da live.
+PAGINA = "https://exp-fb.topcorpus.com.br/webinario/"

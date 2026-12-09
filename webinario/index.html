@@ -72,10 +72,10 @@
   <script src="assets/js/gtm-loader.js"></script>
 
   <link rel="stylesheet" href="assets/css/webinario.css?v=20261208e" />
-  <link rel="stylesheet" href="assets/css/chat.css?v=20261208g" />
+  <link rel="stylesheet" href="assets/css/chat.css?v=20261209a" />
   <script src="assets/js/entrada.js?v=20261208c" defer></script>
   <script src="assets/js/video.js?v=20261208c" defer></script>
-  <script src="assets/js/chat.js?v=20261208f" defer></script>
+  <script src="assets/js/chat.js?v=20261209a" defer></script>
 </head>
 <body>
 
@@ -184,6 +184,14 @@
           </select>
           <button class="chat__acao" type="button" data-chat-nova-enquete>Nova enquete</button>
           <button class="chat__acao" type="button" data-chat-zerar>Zerar chat</button>
+
+          <!-- Roteiro automático: as mensagens da equipe que saem sozinhas
+               durante a aula (chat-servidor/src/roteiro.js). -->
+          <div class="chat__roteiro">
+            <span data-chat-roteiro-status>Roteiro automático: …</span>
+            <button class="chat__acao" type="button" data-chat-roteiro-agora>Começar agora</button>
+            <button class="chat__acao" type="button" data-chat-roteiro-parar>Parar</button>
+          </div>
         </div>
       </header>
 

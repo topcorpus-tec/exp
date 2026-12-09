@@ -24,6 +24,8 @@
      { t: "enquete_fechar" }               encerra (o resultado fica)
      { t: "enquete_tirar" }                tira a enquete do chat
      { t: "limpar" }                       zera o chat (ver limpar())
+     { t: "roteiro_agora", fator? }        roteiro automático começa agora
+     { t: "roteiro_parar" }                para o roteiro automático
 
    servidor -> página
      { t: "bemvindo", equipe, historico, curtidas, fixada, enquete, online, lento }
@@ -37,6 +39,7 @@
      { t: "votei", id, op }                confirmação só para quem votou
      { t: "reacoes", r }    r = { "❤️": 3, "👏": 1 } (somadas a cada 0,7 s)
      { t: "limpo" }         o chat foi zerado pela equipe
+     { t: "roteiro", r }    situação do roteiro automático (só para a equipe)
      { t: "online", n }     quantas pessoas estão com a página aberta
      { t: "erro", motivo }  aviso só para quem mandou
 
@@ -61,6 +64,7 @@
      não fez nada.
    ========================================================================= */
 import { DurableObject } from "cloudflare:workers";
+import { ROTEIRO, LINK as LINK_INSCRICAO, NOME_ROTEIRO, SALA_PRINCIPAL } from "./roteiro.js";
 
 const LIMITE_TEXTO = 200;
 const LIMITE_NOME = 30;
@@ -135,10 +139,18 @@ export class Sala extends DurableObject {
     this.reacoesPendentes = {};
     this.curtidasPendentes = new Set();
     this.timers = {};
+    this.nomeSala = this.lerEstado("nome") || "";
   }
 
   async fetch(req) {
     if (new URL(req.url).pathname.endsWith("/inscritas.csv")) return this.csv();
+
+    const nomeSala = (new URL(req.url).pathname.match(/^\/sala\/([a-z0-9-]{1,40})/) || [])[1] || "";
+    if (nomeSala && nomeSala !== this.nomeSala) {
+      this.nomeSala = nomeSala;
+      this.gravarEstado("nome", nomeSala);
+    }
+    if (this.nomeSala === SALA_PRINCIPAL) await this.prepararRoteiro();
 
     // De qual subdomínio a pessoa veio (exp-fb, exp-gg, exp-org).
     const origem = (req.headers.get("Origin") || "").replace(/^https?:\/\//, "").split(".")[0].slice(0, 30);
@@ -177,6 +189,8 @@ export class Sala extends DurableObject {
     if (d.t === "enquete_fechar") return this.fecharEnquete();
     if (d.t === "enquete_tirar") return this.tirarEnquete();
     if (d.t === "limpar") return this.limpar();
+    if (d.t === "roteiro_agora") return this.roteiroAgora(Number(d.fator) || 1);
+    if (d.t === "roteiro_parar") return this.roteiroParar();
   }
 
   async webSocketClose(ws) {
@@ -228,6 +242,7 @@ export class Sala extends DurableObject {
       enquete: this.enqueteCompleta(eu.uid),
       online: this.ctx.getWebSockets().length,
       lento: this.lento(),
+      roteiro: eu.equipe ? this.statusRoteiro() : undefined,
     });
   }
 
@@ -455,6 +470,126 @@ export class Sala extends DurableObject {
     if (e) this.sql.exec(`DELETE FROM votos WHERE enquete = ?`, e.id);
     this.sql.exec(`DELETE FROM estado WHERE k = 'enquete'`);
     this.enviarTodos({ t: "enquete", e: null });
+  }
+
+  /* ---------------------------------------------------- roteiro automático */
+  // As mensagens da equipe que saem sozinhas durante a aula (roteiro.js).
+  // O estado guarda: base (o data-inicio lido da página), inicio (ms), i
+  // (a próxima mensagem), parado e fator (acelerado, só em sala de teste).
+  // Cada mensagem tem um alarme da Cloudflare: a sala acorda na hora,
+  // manda e marca o alarme da seguinte.
+
+  // Na sala da aula, olha a página no máximo a cada 5 min. Se a data da
+  // live mudou, o roteiro é armado de novo para a nova data. Uma live que
+  // já passou não manda nada: as mensagens com mais de 1 min de atraso
+  // são puladas.
+  async prepararRoteiro() {
+    const agora = Date.now();
+    if (this.roteiroVisto && agora - this.roteiroVisto < 5 * 60 * 1000) return;
+    this.roteiroVisto = agora;
+    let base = "";
+    try {
+      const resp = await fetch(this.env.PAGINA, { cf: { cacheTtl: 60 } });
+      base = ((await resp.text()).match(/data-inicio="([^"]+)"/) || [])[1] || "";
+    } catch (e) {
+      return;
+    }
+    const inicio = Date.parse(base);
+    if (!inicio) return;
+    const r = this.lerEstado("roteiro");
+    if (r && r.base === base) return;
+    await this.armarRoteiro({ base, inicio, fator: 1 });
+  }
+
+  async armarRoteiro({ base, inicio, fator }) {
+    const r = { base, inicio, fator, i: this.primeiraPendente(inicio, fator), parado: false };
+    this.gravarEstado("roteiro", r);
+    await this.agendarRoteiro(r);
+    this.avisarEquipe();
+  }
+
+  quandoSai(r, i) {
+    return r.inicio + (ROTEIRO[i].s * 1000) / (r.fator || 1);
+  }
+
+  primeiraPendente(inicio, fator) {
+    let i = 0;
+    while (i < ROTEIRO.length && this.quandoSai({ inicio, fator }, i) < Date.now() - 60000) i += 1;
+    return i;
+  }
+
+  async agendarRoteiro(r) {
+    if (r.parado || r.i >= ROTEIRO.length) return this.ctx.storage.deleteAlarm();
+    return this.ctx.storage.setAlarm(Math.max(Date.now() + 50, this.quandoSai(r, r.i)));
+  }
+
+  async alarm() {
+    const r = this.lerEstado("roteiro");
+    if (!r || r.parado) return;
+    const agora = Date.now();
+    while (r.i < ROTEIRO.length && this.quandoSai(r, r.i) <= agora + 500) {
+      const m = ROTEIRO[r.i];
+      const atraso = agora - this.quandoSai(r, r.i);
+      r.i += 1;
+      if (atraso > 120000) continue; // atrasada demais (a sala estava fora do ar): pula
+      if (m.link && !LINK_INSCRICAO) continue; // sem link configurado: pula
+      this.postarRoteiro(m);
+    }
+    this.gravarEstado("roteiro", r);
+    await this.agendarRoteiro(r);
+    this.avisarEquipe();
+  }
+
+  postarRoteiro(m) {
+    const texto = m.texto.replace("{LINK}", LINK_INSCRICAO);
+    const agora = Date.now();
+    const linha = this.sql
+      .exec(`INSERT INTO msgs (uid, nome, texto, ts, equipe) VALUES (?, ?, ?, ?, 1) RETURNING id`,
+        "roteiro", NOME_ROTEIRO, texto, agora)
+      .one();
+    this.enviarTodos({ t: "msg", m: { id: linha.id, nome: NOME_ROTEIRO, texto, ts: agora, equipe: true, c: 0, r: null } });
+    if (m.fixar) this.fixar(linha.id);
+  }
+
+  // "Começar agora", no painel da equipe: para quando a live atrasou. Em
+  // sala de teste (teste-…) dá para acelerar (fator 60 = a aula inteira em
+  // pouco mais de 1 minuto), só para conferir a sequência.
+  async roteiroAgora(fator) {
+    const r = this.lerEstado("roteiro") || {};
+    const f = this.nomeSala.startsWith("teste-") && fator > 1 ? Math.min(fator, 120) : 1;
+    await this.armarRoteiro({ base: r.base || "manual", inicio: Date.now(), fator: f });
+  }
+
+  async roteiroParar() {
+    const r = this.lerEstado("roteiro");
+    if (!r) return;
+    r.parado = true;
+    this.gravarEstado("roteiro", r);
+    await this.ctx.storage.deleteAlarm();
+    this.avisarEquipe();
+  }
+
+  statusRoteiro() {
+    const r = this.lerEstado("roteiro");
+    if (!r) return null;
+    const falta = !r.parado && r.i < ROTEIRO.length;
+    return {
+      inicio: r.inicio,
+      enviadas: r.i,
+      total: ROTEIRO.length,
+      parado: Boolean(r.parado),
+      fator: r.fator || 1,
+      proxima: falta ? this.quandoSai(r, r.i) : null,
+      link: Boolean(LINK_INSCRICAO),
+    };
+  }
+
+  avisarEquipe() {
+    const s = JSON.stringify({ t: "roteiro", r: this.statusRoteiro() });
+    for (const ws of this.ctx.getWebSockets()) {
+      const a = ws.deserializeAttachment() || {};
+      if (a.equipe) { try { ws.send(s); } catch (e) {} }
+    }
   }
 
   /* ------------------------------------------------------------- moderação */
