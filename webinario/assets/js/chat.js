@@ -652,11 +652,15 @@
     if (r && !r.link) txt += " · sem link de inscrição";
     elRoteiro.textContent = txt;
   }
+  // Só para testar: numa sala teste-…, o link com &acelerar=20 faz o roteiro
+  // correr 20 vezes mais rápido (a aula inteira em uns 4 minutos). O servidor
+  // ignora isso na sala da aula.
+  var acelerar = sala.indexOf("teste-") === 0 ? Math.min(Number(new URLSearchParams(location.search).get("acelerar")) || 1, 120) : 1;
   var btnRoteiroAgora = peca("roteiro-agora");
   if (btnRoteiroAgora) {
     btnRoteiroAgora.addEventListener("click", function () {
       if (window.confirm("Começar o roteiro agora? Os tempos das mensagens passam a contar a partir deste segundo (use quando a live começar atrasada).")) {
-        mandar({ t: "roteiro_agora" });
+        mandar(acelerar > 1 ? { t: "roteiro_agora", fator: acelerar } : { t: "roteiro_agora" });
       }
     });
   }
