@@ -61,7 +61,12 @@
     var quando = dia(inicio) === dia(Date.now()) ? "hoje às " + hora
                : dia(inicio) === dia(Date.now() + 864e5) ? "amanhã às " + hora
                : dia(inicio).slice(0, 5) + " às " + hora;
-    elQuando.textContent = (Date.now() >= inicio ? "Ao vivo agora" : "Ao vivo " + quando);
+    // Depois da live (a aula dura 1h16; 2 h de folga), não é mais "ao vivo":
+    // fica só "Aula prática", sem o ponto vermelho.
+    var acabou = Date.now() >= inicio + 2 * 3600e3;
+    elQuando.textContent = acabou ? "Aula prática" : Date.now() >= inicio ? "Ao vivo agora" : "Ao vivo " + quando;
+    var ponto = document.querySelector(".entrada__ponto");
+    if (acabou && ponto) ponto.hidden = true;
   }
 
   /* --------------------------------------------------- máscara do WhatsApp */
