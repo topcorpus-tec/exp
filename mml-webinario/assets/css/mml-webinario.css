@@ -469,8 +469,16 @@ b, strong { font-weight: 800; color: #fff; }
 
 /* ======================================================== tudo que vem */
 .junto__grade { display: grid; gap: 1.4rem; align-items: center; }
-.junto__cert img { width: 100%; max-width: 520px; margin: 0 auto; filter: drop-shadow(0 26px 40px rgba(0, 0, 0, .6)); animation: flutua 7s ease-in-out infinite; }
-@media (min-width: 900px) { .junto__grade { grid-template-columns: 1fr 1.1fr; gap: 2.6rem; } }
+/* O certificado cresce para a esquerda: no celular encosta na borda da
+   tela; no computador avança sobre a margem da página (--sai), até 30% da
+   coluna, sem passar da borda da janela. */
+.junto__cert { margin: 0; }
+.junto__cert img { width: calc(100% + 20px); max-width: none; margin-left: -20px; filter: drop-shadow(0 26px 40px rgba(10, 54, 33, .35)); animation: flutua 7s ease-in-out infinite; }
+@media (min-width: 900px) {
+  .junto__grade { grid-template-columns: 1.15fr 1fr; gap: 2.6rem; }
+  .junto__cert { --sai: min(30%, max(0px, (100vw - 1120px) / 2)); }
+  .junto__cert img { width: calc(100% + var(--sai)); margin-left: calc(-1 * var(--sai)); }
+}
 
 /* ================================================================= preço */
 .preco__faixa {
@@ -500,6 +508,12 @@ b, strong { font-weight: 800; color: #fff; }
   color: #15301F;
 }
 .preco__caixa b { color: #15301F; }
+/* o mockup completo da oferta no alto da caixa, saindo um pouco por cima
+   dela (a caixa desce o mesmo tanto para abrir espaço) */
+.preco { --sobe: clamp(5.2rem, 21vw, 9rem); }
+.preco__caixa { margin-top: calc(var(--sobe) + 1.2rem); }
+.preco__mockup { display: block; max-width: 600px; margin: calc(-1 * var(--sobe)) auto 1.1rem; }
+.preco__mockup img { width: 100%; filter: drop-shadow(0 26px 28px rgba(10, 54, 33, .35)); }
 .preco__sep { margin: 0 0 .6rem; font-size: .85rem; font-weight: 800; letter-spacing: .04em; text-align: center; text-transform: uppercase; color: var(--verde-700); }
 .preco__tabela { width: 100%; border-collapse: collapse; font-size: .95rem; }
 .preco__tabela th { padding: .55rem 0; font-weight: 600; text-align: left; color: #29432F; }

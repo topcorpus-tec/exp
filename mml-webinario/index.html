@@ -44,7 +44,7 @@
   <script src="assets/js/env-config.js"></script>
   <script src="assets/js/gtm-loader.js"></script>
 
-  <link rel="stylesheet" href="assets/css/mml-webinario.css?v=2" />
+  <link rel="stylesheet" href="assets/css/mml-webinario.css?v=5" />
   <link rel="stylesheet" href="assets/css/agenda-mock.css?v=1" />
   <!-- Antes de pintar: se o prazo já passou, a página nasce sem a
        TopBronzeadora (sem piscar). O resto da troca está no mml-webinario.js. -->
@@ -380,6 +380,10 @@
       <p class="preco__faixa" data-rv data-ate-prazo><svg class="ico"><use href="#i-relogio"/></svg><span>Leve junto o curso TopBronzeadora de presente, somente até as 23h59 de&nbsp;hoje!</span></p>
 
       <div class="preco__caixa" data-rv>
+        <picture class="preco__mockup">
+          <source media="(min-width: 900px)" srcset="assets/img/oferta-mockup.webp" width="1400" height="799" />
+          <img src="assets/img/oferta-mockup-movel.webp" alt="Tudo o que você leva: o curso Método Mãos Lucrativas, os materiais e os presentes" width="900" height="514" loading="lazy" decoding="async" />
+        </picture>
         <p class="preco__sep">Se você comprasse cada parte separada, pagaria:</p>
         <table class="preco__tabela">
           <tbody>
