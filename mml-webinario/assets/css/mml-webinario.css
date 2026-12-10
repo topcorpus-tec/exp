@@ -151,7 +151,7 @@ b, strong { font-weight: 800; color: #fff; }
 
 .ico { width: 1.2em; height: 1.2em; flex: none; }
 .ico--sim { width: 24px; height: 24px; color: var(--verde); }
-.ico--nao { width: 24px; height: 24px; color: #D99A90; }
+.ico--nao { width: 24px; height: 24px; color: #F2837A; }
 
 /* ========================================================= faixa do topo */
 .topo {
@@ -344,12 +344,10 @@ b, strong { font-weight: 800; color: #fff; }
 .prova .cta { margin-top: 28px; }
 
 /* ============================================================= para quem */
-.quem__grade { display: grid; gap: 28px; }
-.quem__ana { max-width: 340px; margin: 0 auto; text-align: center; }
-.quem__ana img { border-radius: var(--r-card); background: linear-gradient(180deg, #BFF0CD, #7CE58A); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .9); }
-.quem__ana figcaption { margin-top: 14px; font-size: 14px; line-height: 1.5; color: var(--mut); }
-.quem__ana figcaption strong { display: block; font-size: 20px; color: #fff; }
+/* os dois quadros lado a lado no computador (o "é" tem o dobro de itens,
+   por isso a coluna dele é mais larga); no celular, um embaixo do outro */
 .quem__listas { display: grid; gap: 16px; }
+@media (min-width: 900px) { .quem__listas { grid-template-columns: 1.35fr 1fr; gap: 20px; align-items: stretch; } }
 
 .cartao {
   padding: clamp(22px, 4vw, 36px);
@@ -358,9 +356,11 @@ b, strong { font-weight: 800; color: #fff; }
   background: var(--card);
 }
 .cartao--sim { border-color: var(--line-2); }
-.cartao--nao { background: var(--card-flat); color: var(--mut); }
+/* "Para quem não é": levemente vermelho (fundo, borda, título e os X) */
+.cartao--nao { border-color: rgba(232, 96, 86, .45); background: linear-gradient(180deg, rgba(232, 96, 86, .17), rgba(232, 96, 86, .07)); color: #E2CAC6; }
 .cartao__titulo { margin: 0 0 6px; font-size: clamp(24px, 3.2vw, 32px); font-weight: 800; letter-spacing: -.02em; text-align: center; color: var(--menta); }
-.cartao--nao .cartao__titulo { color: #fff; }
+.cartao--nao .cartao__titulo { color: #FFB2A8; }
+.cartao--nao .lista li + li { border-top-color: rgba(232, 96, 86, .14); }
 
 .lista { margin: 0; padding: 0; list-style: none; }
 .lista li { display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; line-height: 1.55; text-wrap: pretty; }
@@ -369,11 +369,6 @@ b, strong { font-weight: 800; color: #fff; }
 .quem .cartao--sim b { text-transform: uppercase; color: var(--ouro); }
 .cartao--nao b { color: #fff; }
 .lista--curta li { padding: 10px 0; }
-
-@media (min-width: 900px) {
-  .quem__grade { grid-template-columns: 340px 1fr; align-items: start; gap: 48px; }
-  .quem__ana { position: sticky; top: 28px; }
-}
 
 /* =============================================================== pilares */
 .pilar {
