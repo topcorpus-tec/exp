@@ -53,7 +53,6 @@ b, strong { font-weight: 800; color: #fff; }
 .wrap--estreito { max-width: 780px; }
 
 .sec { position: relative; padding: clamp(56px, 9vw, 104px) 0; }
-.sec:nth-of-type(even) { background: var(--fundo-2); }
 /* fio dourado entre as seções, como na Black */
 .sec::before {
   content: "";
@@ -609,6 +608,54 @@ b, strong { font-weight: 800; color: #fff; }
   text-transform: uppercase;
 }
 .barra__btn .cta__seta { width: 16px; height: 16px; }
+
+/* ======================================================= seções claras
+   A página alterna escuro e claro, como a do MML: a hero, o "para quem",
+   os presentes, o preço e a escolha ficam no verde quase preto; a prova,
+   os pilares, o "tudo que vem junto", a garantia e as perguntas ficam no
+   creme. Nas claras, o destaque dourado vira verde (dourado no creme não
+   tem contraste) e os cartões viram brancos. */
+.sec--clara {
+  background:
+    radial-gradient(900px 420px at 50% -10%, rgba(124, 229, 138, .16), transparent 70%),
+    #FBF7EA;
+  color: #2F4A39;
+}
+.sec--clara::before { display: none; }
+.sec--clara b,
+.sec--clara strong,
+.sec--clara .titulo { color: #0A2A17; }
+.sec--clara .ouro { background: linear-gradient(180deg, #17994E 0%, #036245 100%); -webkit-background-clip: text; background-clip: text; }
+.sec--clara .ico--sim { color: var(--verde-btn); }
+
+.sec--clara .cartao,
+.sec--clara .pilar,
+.sec--clara .garantia__caixa {
+  border: 1px solid rgba(10, 54, 33, .1);
+  background: #fff;
+  box-shadow: 0 24px 60px -34px rgba(10, 54, 33, .45);
+}
+.sec--clara .cartao--sim { border-color: rgba(28, 179, 50, .28); background: linear-gradient(180deg, #F1FBF3 0%, #fff 60%); }
+
+.sec--clara .prova__print { box-shadow: 0 26px 60px -28px rgba(10, 54, 33, .55), 0 0 0 1px rgba(10, 54, 33, .12); }
+.sec--clara .prova__eu strong { color: var(--verde-500); }
+
+.sec--clara .pilar__nome { color: #0A2A17; }
+.sec--clara .pilar__lead b { color: var(--verde-500); }
+.sec--clara .neve { border-color: rgba(28, 179, 50, .45); background: #F1FBF3; }
+.sec--clara .neve__ico { color: var(--verde-btn); }
+.sec--clara .tecnica { box-shadow: 0 0 0 1px rgba(10, 54, 33, .08), 0 18px 36px -26px rgba(10, 54, 33, .6); }
+.sec--clara .tecnicas__pontos span { background: rgba(10, 54, 33, .18); }
+.sec--clara .tecnicas__pontos span.is-on { background: var(--verde-500); }
+
+.sec--clara .garantia__selo { filter: drop-shadow(0 16px 26px rgba(160, 110, 20, .35)); }
+.sec--clara .garantia__nome { color: var(--verde-500); }
+
+.sec--clara .faq__item { border-color: rgba(10, 54, 33, .12); background: #fff; }
+.sec--clara .faq__item[open] { border-color: rgba(3, 98, 69, .4); background: #F4FBF5; }
+.sec--clara .faq__item summary { color: #0A2A17; }
+.sec--clara .faq__ico { color: var(--verde-500); }
+.sec--clara .faq__resp { color: #2F4A39; }
 
 /* ============================================= depois do prazo dos presentes */
 .prazo-acabou [data-ate-prazo] { display: none !important; }
