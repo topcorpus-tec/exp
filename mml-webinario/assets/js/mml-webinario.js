@@ -109,6 +109,15 @@
     alvos.forEach(function (el) { io.observe(el); });
   }
 
+  /* Como na Black: as faixas, a luz e os arcos do topo param quando o topo
+     sai da tela (não gastam bateria com o que ninguém está vendo). */
+  var topoHero = document.querySelector(".hero");
+  if (topoHero && temIO) {
+    new IntersectionObserver(function (en) {
+      topoHero.classList.toggle("is-off", !en[0].isIntersecting);
+    }).observe(topoHero);
+  }
+
   /* =======================================================================
      4. BARRA FIXA
 

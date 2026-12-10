@@ -36,15 +36,14 @@
   <link rel="preconnect" href="https://pcm.topcorpus.com.br" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="https://pcm.topcorpus.com.br/assets/shared/fonts/Manrope-700.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="https://pcm.topcorpus.com.br/assets/shared/fonts/Manrope-800.woff2" crossorigin />
-  <link rel="preload" as="image" href="assets/img/oferta-mockup-movel.webp" media="(max-width: 899px)" />
-  <link rel="preload" as="image" href="assets/img/oferta-mockup.webp" media="(min-width: 900px)" />
+  <link rel="preload" as="image" href="assets/img/ana-produtos.webp" />
 
   <!-- dataLayer antes do env-config, como nas outras páginas do repo -->
   <script>window.dataLayer = window.dataLayer || [];</script>
   <script src="assets/js/env-config.js"></script>
   <script src="assets/js/gtm-loader.js"></script>
 
-  <link rel="stylesheet" href="assets/css/mml-webinario.css?v=5" />
+  <link rel="stylesheet" href="assets/css/mml-webinario.css?v=9" />
   <link rel="stylesheet" href="assets/css/agenda-mock.css?v=1" />
   <!-- Antes de pintar: se o prazo já passou, a página nasce sem a
        TopBronzeadora (sem piscar). O resto da troca está no mml-webinario.js. -->
@@ -57,7 +56,7 @@
     })();
   </script>
   <script src="assets/js/agenda-mock.js?v=1" defer></script>
-  <script src="assets/js/mml-webinario.js?v=1" defer></script>
+  <script src="assets/js/mml-webinario.js?v=2" defer></script>
 </head>
 <body>
 
@@ -66,6 +65,7 @@
   <symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".14"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-presente" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8S10.5 3.5 8 4.2C5.8 4.8 7 8 12 8zM12 8s1.5-4.5 4-3.8C18.2 4.8 17 8 12 8z"/></g></symbol>
+  <symbol id="i-estrela" viewBox="0 0 24 24"><path d="M12 2.5c.6 4.6 3.9 8.4 9.5 9.5-5.6 1.1-8.9 4.9-9.5 9.5-.6-4.6-3.9-8.4-9.5-9.5 5.6-1.1 8.9-4.9 9.5-9.5z" fill="currentColor"/></symbol>
   <symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
   <symbol id="i-relogio" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></g></symbol>
   <symbol id="i-neve" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9 4l3 2 3-2M9 20l3-2 3 2M4 10.5l3.5-.3L6 7M20 13.5l-3.5.3L18 17M4 13.5l3.5.3L6 17M20 10.5l-3.5-.3L18 7"/></g></symbol>
@@ -87,23 +87,40 @@
 
   <!-- ================================================================ hero -->
   <section class="hero" aria-labelledby="h-hero">
-    <div class="hero__luz" aria-hidden="true"></div>
-    <div class="wrap hero__in">
-      <div class="hero__txt">
-        <img class="hero__logo" src="assets/img/logo-mml.webp" alt="Método Mãos Lucrativas" width="350" height="117" />
+    <!-- Linhas em arco com brilho correndo, as mesmas da Black (só no computador) -->
+    <svg class="arco" viewBox="0 0 1920 900" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="rgba(235,203,133,.2)">
+        <path vector-effect="non-scaling-stroke" d="M1080 0C1300 170 1600 280 1920 305"/>
+  <path vector-effect="non-scaling-stroke" d="M0 770C300 650 560 625 720 620"/>
+  <path vector-effect="non-scaling-stroke" d="M1200 660C1500 700 1700 790 1920 860"/>
+  <g class="brilho b1"><path class="l1" pathLength="100" vector-effect="non-scaling-stroke" d="M1080 0C1300 170 1600 280 1920 305"/><path class="l2" pathLength="100" vector-effect="non-scaling-stroke" d="M1080 0C1300 170 1600 280 1920 305"/><path class="l3" pathLength="100" vector-effect="non-scaling-stroke" d="M1080 0C1300 170 1600 280 1920 305"/><path class="l4" pathLength="100" vector-effect="non-scaling-stroke" d="M1080 0C1300 170 1600 280 1920 305"/><path class="l5" pathLength="100" vector-effect="non-scaling-stroke" d="M1080 0C1300 170 1600 280 1920 305"/><path class="l6" pathLength="100" vector-effect="non-scaling-stroke" d="M1080 0C1300 170 1600 280 1920 305"/><path class="l7" pathLength="100" vector-effect="non-scaling-stroke" d="M1080 0C1300 170 1600 280 1920 305"/><path class="l8" pathLength="100" vector-effect="non-scaling-stroke" d="M1080 0C1300 170 1600 280 1920 305"/><path class="l9" pathLength="100" vector-effect="non-scaling-stroke" d="M1080 0C1300 170 1600 280 1920 305"/><path class="l10" pathLength="100" vector-effect="non-scaling-stroke" d="M1080 0C1300 170 1600 280 1920 305"/><path class="l11" pathLength="100" vector-effect="non-scaling-stroke" d="M1080 0C1300 170 1600 280 1920 305"/><path class="l12" pathLength="100" vector-effect="non-scaling-stroke" d="M1080 0C1300 170 1600 280 1920 305"/><path class="l13" pathLength="100" vector-effect="non-scaling-stroke" d="M1080 0C1300 170 1600 280 1920 305"/><path class="l14" pathLength="100" vector-effect="non-scaling-stroke" d="M1080 0C1300 170 1600 280 1920 305"/><path class="l15" pathLength="100" vector-effect="non-scaling-stroke" d="M1080 0C1300 170 1600 280 1920 305"/><path class="l16" pathLength="100" vector-effect="non-scaling-stroke" d="M1080 0C1300 170 1600 280 1920 305"/><path class="l17" pathLength="100" vector-effect="non-scaling-stroke" d="M1080 0C1300 170 1600 280 1920 305"/><path class="l18" pathLength="100" vector-effect="non-scaling-stroke" d="M1080 0C1300 170 1600 280 1920 305"/><path class="l19" pathLength="100" vector-effect="non-scaling-stroke" d="M1080 0C1300 170 1600 280 1920 305"/><path class="l20" pathLength="100" vector-effect="non-scaling-stroke" d="M1080 0C1300 170 1600 280 1920 305"/><path class="l21" pathLength="100" vector-effect="non-scaling-stroke" d="M1080 0C1300 170 1600 280 1920 305"/><path class="l22" pathLength="100" vector-effect="non-scaling-stroke" d="M1080 0C1300 170 1600 280 1920 305"/></g>
+  <g class="brilho b2"><path class="l1" pathLength="100" vector-effect="non-scaling-stroke" d="M0 770C300 650 560 625 720 620"/><path class="l2" pathLength="100" vector-effect="non-scaling-stroke" d="M0 770C300 650 560 625 720 620"/><path class="l3" pathLength="100" vector-effect="non-scaling-stroke" d="M0 770C300 650 560 625 720 620"/><path class="l4" pathLength="100" vector-effect="non-scaling-stroke" d="M0 770C300 650 560 625 720 620"/><path class="l5" pathLength="100" vector-effect="non-scaling-stroke" d="M0 770C300 650 560 625 720 620"/><path class="l6" pathLength="100" vector-effect="non-scaling-stroke" d="M0 770C300 650 560 625 720 620"/><path class="l7" pathLength="100" vector-effect="non-scaling-stroke" d="M0 770C300 650 560 625 720 620"/><path class="l8" pathLength="100" vector-effect="non-scaling-stroke" d="M0 770C300 650 560 625 720 620"/><path class="l9" pathLength="100" vector-effect="non-scaling-stroke" d="M0 770C300 650 560 625 720 620"/><path class="l10" pathLength="100" vector-effect="non-scaling-stroke" d="M0 770C300 650 560 625 720 620"/><path class="l11" pathLength="100" vector-effect="non-scaling-stroke" d="M0 770C300 650 560 625 720 620"/><path class="l12" pathLength="100" vector-effect="non-scaling-stroke" d="M0 770C300 650 560 625 720 620"/><path class="l13" pathLength="100" vector-effect="non-scaling-stroke" d="M0 770C300 650 560 625 720 620"/><path class="l14" pathLength="100" vector-effect="non-scaling-stroke" d="M0 770C300 650 560 625 720 620"/><path class="l15" pathLength="100" vector-effect="non-scaling-stroke" d="M0 770C300 650 560 625 720 620"/><path class="l16" pathLength="100" vector-effect="non-scaling-stroke" d="M0 770C300 650 560 625 720 620"/><path class="l17" pathLength="100" vector-effect="non-scaling-stroke" d="M0 770C300 650 560 625 720 620"/><path class="l18" pathLength="100" vector-effect="non-scaling-stroke" d="M0 770C300 650 560 625 720 620"/><path class="l19" pathLength="100" vector-effect="non-scaling-stroke" d="M0 770C300 650 560 625 720 620"/><path class="l20" pathLength="100" vector-effect="non-scaling-stroke" d="M0 770C300 650 560 625 720 620"/><path class="l21" pathLength="100" vector-effect="non-scaling-stroke" d="M0 770C300 650 560 625 720 620"/><path class="l22" pathLength="100" vector-effect="non-scaling-stroke" d="M0 770C300 650 560 625 720 620"/></g>
+  <g class="brilho b3"><path class="l1" pathLength="100" vector-effect="non-scaling-stroke" d="M1200 660C1500 700 1700 790 1920 860"/><path class="l2" pathLength="100" vector-effect="non-scaling-stroke" d="M1200 660C1500 700 1700 790 1920 860"/><path class="l3" pathLength="100" vector-effect="non-scaling-stroke" d="M1200 660C1500 700 1700 790 1920 860"/><path class="l4" pathLength="100" vector-effect="non-scaling-stroke" d="M1200 660C1500 700 1700 790 1920 860"/><path class="l5" pathLength="100" vector-effect="non-scaling-stroke" d="M1200 660C1500 700 1700 790 1920 860"/><path class="l6" pathLength="100" vector-effect="non-scaling-stroke" d="M1200 660C1500 700 1700 790 1920 860"/><path class="l7" pathLength="100" vector-effect="non-scaling-stroke" d="M1200 660C1500 700 1700 790 1920 860"/><path class="l8" pathLength="100" vector-effect="non-scaling-stroke" d="M1200 660C1500 700 1700 790 1920 860"/><path class="l9" pathLength="100" vector-effect="non-scaling-stroke" d="M1200 660C1500 700 1700 790 1920 860"/><path class="l10" pathLength="100" vector-effect="non-scaling-stroke" d="M1200 660C1500 700 1700 790 1920 860"/><path class="l11" pathLength="100" vector-effect="non-scaling-stroke" d="M1200 660C1500 700 1700 790 1920 860"/><path class="l12" pathLength="100" vector-effect="non-scaling-stroke" d="M1200 660C1500 700 1700 790 1920 860"/><path class="l13" pathLength="100" vector-effect="non-scaling-stroke" d="M1200 660C1500 700 1700 790 1920 860"/><path class="l14" pathLength="100" vector-effect="non-scaling-stroke" d="M1200 660C1500 700 1700 790 1920 860"/><path class="l15" pathLength="100" vector-effect="non-scaling-stroke" d="M1200 660C1500 700 1700 790 1920 860"/><path class="l16" pathLength="100" vector-effect="non-scaling-stroke" d="M1200 660C1500 700 1700 790 1920 860"/><path class="l17" pathLength="100" vector-effect="non-scaling-stroke" d="M1200 660C1500 700 1700 790 1920 860"/><path class="l18" pathLength="100" vector-effect="non-scaling-stroke" d="M1200 660C1500 700 1700 790 1920 860"/><path class="l19" pathLength="100" vector-effect="non-scaling-stroke" d="M1200 660C1500 700 1700 790 1920 860"/><path class="l20" pathLength="100" vector-effect="non-scaling-stroke" d="M1200 660C1500 700 1700 790 1920 860"/><path class="l21" pathLength="100" vector-effect="non-scaling-stroke" d="M1200 660C1500 700 1700 790 1920 860"/><path class="l22" pathLength="100" vector-effect="non-scaling-stroke" d="M1200 660C1500 700 1700 790 1920 860"/></g>
+    </svg>
+
+    <div class="wrap hero__grid">
+      <div class="hero__visual">
+        <!-- Faixas cruzadas atrás da foto, correndo, como as da Black -->
+        <div class="xfaixas" aria-hidden="true">
+          <div class="xf xf--1"><div class="xf__trilho"><div class="xf__g"><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i></div><div class="xf__g"><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i></div></div></div>
+          <div class="xf xf--2"><div class="xf__trilho"><div class="xf__g"><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i></div><div class="xf__g"><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i></div></div></div>
+          <span class="xluz"></span>
+        </div>
+        <img class="hero__foto" src="assets/img/ana-produtos.webp" alt="Ana Martha segurando o curso Método Mãos Lucrativas e os materiais" width="733" height="840" fetchpriority="high" decoding="async" />
+      </div>
+
+      <div class="hero__marca">
+        <img class="hero__logo" src="assets/img/logo-mml.webp" alt="Método Mãos Lucrativas" width="350" height="117" fetchpriority="high" />
+      </div>
+
+      <div class="hero__texto">
         <p class="hero__abre">Imagina dizer, pela primeira vez:</p>
-        <p class="hero__frase"><span class="ouro">“Esse dinheiro eu ganhei com as&nbsp;minhas&nbsp;mãos.”</span></p>
-        <h1 class="hero__h1" id="h-hero">Passo a passo completo para transformar as&nbsp;suas&nbsp;mãos numa&nbsp;profissão</h1>
+        <h1 id="h-hero">“Esse dinheiro eu ganhei com as&nbsp;<span class="ouro">minhas mãos.</span>”</h1>
+        <p class="hero__linha">Passo a passo completo para transformar as&nbsp;suas mãos numa&nbsp;profissão</p>
+        <p class="hero__sub">O&nbsp;Método Mãos Lucrativas, mais duas assistentes no&nbsp;seu WhatsApp por 6&nbsp;meses. <b>Por menos de 1&nbsp;real por&nbsp;dia.</b></p>
       </div>
-      <div class="hero__media">
-        <picture>
-          <source media="(min-width: 900px)" srcset="assets/img/oferta-mockup.webp" width="1400" height="799" />
-          <img src="assets/img/oferta-mockup-movel.webp" alt="O curso Método Mãos Lucrativas no celular, no computador e nos materiais" width="900" height="514" fetchpriority="high" />
-        </picture>
-      </div>
-      <div class="hero__oferta">
-        <p class="hero__linha">O Método Mãos Lucrativas, mais duas assistentes no&nbsp;seu WhatsApp por 6&nbsp;meses. <span class="ouro">Por menos de 1&nbsp;real por&nbsp;dia.</span></p>
-        <a class="cta" href="#preco" data-checkout><span data-depois="Quero entrar no Método Mãos Lucrativas!">Quero entrar com os 3 presentes!</span><svg class="cta__seta"><use href="#i-seta"/></svg></a>
+
+      <div class="hero__cta">
+        <a class="cta" href="#preco" data-checkout><span class="cta__ico"><svg class="ico"><use href="#i-presente"/></svg></span><span data-depois="Quero entrar no Método Mãos Lucrativas!">Quero entrar com os 3 presentes!</span><svg class="cta__seta"><use href="#i-seta"/></svg></a>
         <p class="cta__nota">12x de R$&nbsp;28,94 ou R$&nbsp;297 no Pix &middot; Garantia de 15&nbsp;dias</p>
       </div>
     </div>
@@ -112,7 +129,9 @@
   <!-- ========================================================== prova -->
   <section class="sec sec--clara prova" aria-labelledby="h-prova">
     <div class="wrap wrap--estreito">
-      <h2 class="titulo" id="h-prova" data-rv>Com uma cliente só, <span class="ouro">a Goiamar pagou o curso completo.</span></h2>
+      <header class="cab" data-rv>
+        <h2 class="titulo" id="h-prova">Com uma cliente só, <span class="ouro">a Goiamar pagou o curso completo.</span></h2>
+      </header>
       <figure class="prova__print" data-rv>
         <img src="assets/img/print-7.webp" alt="Comentário de @goiamarluana7889: eu fiz o curso Mãos Lucrativas, é maravilhoso. Com uma cliente eu fechei no valor de 400 reais, Pix na minha conta na hora, paguei o curso Mãos Lucrativas." width="541" height="226" loading="lazy" decoding="async" />
       </figure>
@@ -120,7 +139,7 @@
         <p><strong>Ela fechou R$&nbsp;400 com uma cliente e&nbsp;recebeu no Pix na&nbsp;hora.</strong></p>
         <p class="prova__eu"><strong>É isso que eu quero para você, mulher.</strong></p>
       </div>
-      <a class="cta" href="#preco" data-checkout data-rv><span>Eu quero ter uma profissão</span><svg class="cta__seta"><use href="#i-seta"/></svg></a>
+      <a class="cta" href="#preco" data-checkout data-rv><span class="cta__ico"><svg class="ico"><use href="#i-estrela"/></svg></span><span>Eu quero ter uma profissão</span><svg class="cta__seta"><use href="#i-seta"/></svg></a>
     </div>
   </section>
 
@@ -159,19 +178,21 @@
           </div>
         </div>
       </div>
-      <a class="cta cta--centro" href="#preco" data-checkout data-rv><span data-depois="Quero entrar no Método Mãos Lucrativas!">Quero entrar com os 3 presentes!</span><svg class="cta__seta"><use href="#i-seta"/></svg></a>
+      <a class="cta cta--centro" href="#preco" data-checkout data-rv><span class="cta__ico"><svg class="ico"><use href="#i-presente"/></svg></span><span data-depois="Quero entrar no Método Mãos Lucrativas!">Quero entrar com os 3 presentes!</span><svg class="cta__seta"><use href="#i-seta"/></svg></a>
     </div>
   </section>
 
   <!-- ============================================================ pilares -->
   <section class="sec sec--clara pilares" aria-labelledby="h-pilares">
     <div class="wrap">
-      <h2 class="titulo" id="h-pilares" data-rv>Os 3 pilares para você <span class="ouro">atender, encantar e&nbsp;ter agenda cheia</span></h2>
+      <header class="cab" data-rv>
+        <h2 class="titulo" id="h-pilares">Os 3 pilares para você <span class="ouro">atender, encantar e&nbsp;ter agenda cheia</span></h2>
+      </header>
 
       <!-- Pilar 1 -->
       <article class="pilar" data-rv>
         <header class="pilar__cab">
-          <span class="pilar__n">1</span>
+          <span class="pilar__n">Pilar 1</span>
           <h3 class="pilar__nome">Trilogia Holística</h3>
         </header>
         <p class="pilar__lead"><b>Atenda sem maca, sem espaço e sem força:</b> as 3 técnicas que você viu na aula, completas, com cada manobra explicada e a câmera pertinho de cada movimento.</p>
@@ -210,7 +231,7 @@
         <div class="pilar__media"><img src="assets/img/passo1-ambiencia.webp" alt="Ambiente de massagem com toalha, vela e luz baixa" width="300" height="200" loading="lazy" decoding="async" /></div>
         <div class="pilar__corpo">
           <header class="pilar__cab">
-            <span class="pilar__n">2</span>
+            <span class="pilar__n">Pilar 2</span>
             <h3 class="pilar__nome">Experiência de SPA</h3>
           </header>
           <p class="pilar__lead"><b>Faça a cliente sentir que valeu muito mais do que ela pagou:</b> com uma toalha, uma vela, uma gota de óleo essencial e uma música, você transforma qualquer cômodo num spa, gastando menos de 5&nbsp;reais.</p>
@@ -223,7 +244,7 @@
         <div class="pilar__media"><img src="assets/img/passo3-agenda.webp" alt="Massoterapeuta organizando a agenda no celular" width="300" height="202" loading="lazy" decoding="async" /></div>
         <div class="pilar__corpo">
           <header class="pilar__cab">
-            <span class="pilar__n">3</span>
+            <span class="pilar__n">Pilar 3</span>
             <h3 class="pilar__nome">Agenda Magnética</h3>
           </header>
           <p class="pilar__lead"><b>Pare de depender da sorte para ter cliente:</b> mais de 4 estratégias para trazer cliente nova, sem anúncio pago e sem precisar ser boa em rede social.</p>
@@ -234,14 +255,16 @@
         </div>
       </article>
 
-      <a class="cta cta--centro" href="#preco" data-checkout data-rv><span data-depois="Quero entrar no Método Mãos Lucrativas!">Quero entrar com os 3 presentes!</span><svg class="cta__seta"><use href="#i-seta"/></svg></a>
+      <a class="cta cta--centro" href="#preco" data-checkout data-rv><span class="cta__ico"><svg class="ico"><use href="#i-presente"/></svg></span><span data-depois="Quero entrar no Método Mãos Lucrativas!">Quero entrar com os 3 presentes!</span><svg class="cta__seta"><use href="#i-seta"/></svg></a>
     </div>
   </section>
 
   <!-- ========================================================== presentes -->
   <section class="sec presentes" id="presentes" aria-labelledby="h-presentes">
     <div class="wrap">
-      <h2 class="titulo" id="h-presentes" data-rv><span class="ouro" data-depois="2 presentes">3 presentes</span> <span data-depois="para você começar acompanhada">para quem entrar até 23h59 de&nbsp;hoje!</span></h2>
+      <header class="cab" data-rv>
+        <h2 class="titulo" id="h-presentes"><span class="ouro" data-depois="2 presentes">3 presentes</span> <span data-depois="para você começar acompanhada">para quem entrar até 23h59 de&nbsp;hoje!</span></h2>
+      </header>
 
       <!-- Presente 1 -->
       <article class="presente presente--mock" data-rv>
@@ -350,7 +373,9 @@
   <!-- ====================================================== tudo que vem -->
   <section class="sec sec--clara junto" aria-labelledby="h-junto">
     <div class="wrap">
-      <h2 class="titulo" id="h-junto" data-rv>Eu não vou te deixar começar sozinha: <span class="ouro">tudo o que vem junto para atender a&nbsp;sua primeira cliente</span></h2>
+      <header class="cab" data-rv>
+        <h2 class="titulo" id="h-junto">Eu não vou te deixar começar sozinha: <span class="ouro">tudo o que vem junto para atender a&nbsp;sua primeira cliente</span></h2>
+      </header>
       <div class="junto__grade">
         <figure class="junto__cert" data-rv>
           <img src="assets/img/certificado-mockup.webp" alt="Certificado do Método Mãos Lucrativas" width="1186" height="834" loading="lazy" decoding="async" />
@@ -368,14 +393,16 @@
           </ul>
         </div>
       </div>
-      <a class="cta cta--centro" href="#preco" data-checkout data-rv><span data-depois="Quero entrar no Método Mãos Lucrativas!">Quero entrar com os 3 presentes!</span><svg class="cta__seta"><use href="#i-seta"/></svg></a>
+      <a class="cta cta--centro" href="#preco" data-checkout data-rv><span class="cta__ico"><svg class="ico"><use href="#i-presente"/></svg></span><span data-depois="Quero entrar no Método Mãos Lucrativas!">Quero entrar com os 3 presentes!</span><svg class="cta__seta"><use href="#i-seta"/></svg></a>
     </div>
   </section>
 
   <!-- ============================================================= preço -->
   <section class="sec preco" id="preco" aria-labelledby="h-preco">
     <div class="wrap wrap--estreito">
-      <h2 class="titulo" id="h-preco" data-rv>Quanto custa <span class="ouro">ter tudo isso?</span></h2>
+      <header class="cab" data-rv>
+        <h2 class="titulo" id="h-preco">Quanto custa <span class="ouro">ter tudo isso?</span></h2>
+      </header>
 
       <p class="preco__faixa" data-rv data-ate-prazo><svg class="ico"><use href="#i-relogio"/></svg><span>Leve junto o curso TopBronzeadora de presente, somente até as 23h59 de&nbsp;hoje!</span></p>
 
@@ -403,7 +430,7 @@
           <p class="preco__pix">ou <b>R$&nbsp;297 à vista no Pix</b></p>
         </div>
 
-        <a class="cta cta--grande" href="#preco" data-checkout data-principal><span>Quero ganhar R$&nbsp;100 por hora!</span><svg class="cta__seta"><use href="#i-seta"/></svg></a>
+        <a class="cta cta--grande" href="#preco" data-checkout data-principal><span class="cta__ico"><svg class="ico"><use href="#i-estrela"/></svg></span><span>Quero ganhar R$&nbsp;100 por hora!</span><svg class="cta__seta"><use href="#i-seta"/></svg></a>
         <p class="preco__seguro"><svg class="ico"><use href="#i-escudo"/></svg>Compra segura &middot; acesso no seu e-mail assim que o pagamento é aprovado</p>
       </div>
 
@@ -417,7 +444,9 @@
   <!-- ========================================================== garantia -->
   <section class="sec sec--clara garantia" aria-labelledby="h-garantia">
     <div class="wrap wrap--estreito">
-      <h2 class="titulo" id="h-garantia" data-rv>O risco é <span class="ouro">todo meu</span></h2>
+      <header class="cab" data-rv>
+        <h2 class="titulo" id="h-garantia">O risco é <span class="ouro">todo meu</span></h2>
+      </header>
       <div class="garantia__caixa" data-rv>
         <img class="garantia__selo" src="assets/img/selo-garantia.webp" alt="Selo de garantia de 15 dias" width="426" height="426" loading="lazy" decoding="async" />
         <h3 class="garantia__nome">Garantia Mulher Satisfeita de&nbsp;15&nbsp;dias</h3>
@@ -431,21 +460,25 @@
   <!-- ============================================================ escolha -->
   <section class="sec escolha" aria-labelledby="h-escolha">
     <div class="wrap wrap--estreito">
-      <h2 class="titulo" id="h-escolha" data-rv>A escolha é sua, <span class="ouro">mulher:</span></h2>
+      <header class="cab" data-rv>
+        <h2 class="titulo" id="h-escolha">A escolha é sua, <span class="ouro">mulher:</span></h2>
+      </header>
       <ol class="escolha__opcoes">
         <li class="opcao" data-rv><span class="opcao__n">1</span><p>Fechar esta página, voltar para a mesma rotina e, daqui a um mês, continuar sem uma renda que é só sua.</p></li>
         <li class="opcao opcao--boa" data-rv><span class="opcao__n">2</span><p>Ou tomar a decisão inteligente <b>agora</b>, aprender o <b>passo a passo completo</b> e começar a ser <b>bem paga</b> para aliviar a dor das pessoas com as suas mãos.</p></li>
       </ol>
       <p class="escolha__seja" data-rv>Seja a mulher que age e transforma a sua vida!</p>
       <p class="escolha__toque" data-rv>Toque no botão abaixo e comece a estudar hoje</p>
-      <a class="cta cta--centro" href="#preco" data-checkout data-rv><span>Quero aprender o Método Mãos Lucrativas!</span><svg class="cta__seta"><use href="#i-seta"/></svg></a>
+      <a class="cta cta--centro" href="#preco" data-checkout data-rv><span class="cta__ico"><svg class="ico"><use href="#i-estrela"/></svg></span><span>Quero aprender o Método Mãos Lucrativas!</span><svg class="cta__seta"><use href="#i-seta"/></svg></a>
     </div>
   </section>
 
   <!-- =============================================================== FAQ -->
   <section class="sec sec--clara faq" aria-labelledby="h-faq">
     <div class="wrap wrap--estreito">
-      <h2 class="titulo" id="h-faq" data-rv>Perguntas <span class="ouro">frequentes</span></h2>
+      <header class="cab" data-rv>
+        <h2 class="titulo" id="h-faq">Perguntas <span class="ouro">frequentes</span></h2>
+      </header>
       <div class="faq__lista" data-rv>
         <details class="faq__item"><summary><span>Eu já tinha visto o Mãos Lucrativas. O que muda?</span><svg class="faq__ico"><use href="#i-mais"/></svg></summary><div class="faq__resp"><p>O que você viu era só o curso. Aqui você leva o curso completo e mais o Clube Agenda Cheia, a Caixa de Ferramentas da Massoterapeuta<span data-ate-prazo> e a TopBronzeadora</span>. <span data-depois="Esses presentes são só para quem entra pela aula.">Esses presentes são só para quem entra pela aula, até as 23h59 de hoje.</span></p></div></details>
         <details class="faq__item"><summary><span>Quais são as formas de pagamento?</span><svg class="faq__ico"><use href="#i-mais"/></svg></summary><div class="faq__resp"><p>Você pode pagar no Pix, R$&nbsp;297 à vista, ou no cartão de crédito, em 12x de R$&nbsp;28,94.</p></div></details>
