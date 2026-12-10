@@ -248,26 +248,15 @@ b, strong { font-weight: 800; color: #fff; }
 .hero__grid { display: grid; gap: clamp(12px, 2.2svh, 26px); grid-template-areas: "foto" "marca" "titulo" "cta"; justify-items: center; }
 .hero__visual { grid-area: foto; position: relative; width: clamp(230px, 74vw, 360px); margin-block: 4px 8px; }
 @media (min-width: 900px) { .hero__visual { width: clamp(280px, calc((100svh - 470px) * .82), 420px); } }
-/* A foto do MML vem com fundo (a da Black é recortada): as bordas somem
-   num esfumado vertical e outro horizontal, cruzados, e uma luz verde
-   atrás dela faz a ponte com o fundo da página. */
-.hero__visual::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  inset: 4% -6% 10%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(13, 84, 50, .9), rgba(13, 84, 50, .35) 60%, transparent 100%);
-  filter: blur(20px);
-}
+/* A foto é recortada (fundo tirado em 10/12/2026), como a da Black: só o
+   pé do vestido some num esmaecido, para não terminar num corte reto. */
 .hero__foto {
   position: relative;
   z-index: 1;
   width: 100%;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 20%, #000 76%, transparent 100%), linear-gradient(90deg, transparent 0%, #000 13%, #000 87%, transparent 100%);
-  -webkit-mask-composite: source-in;
-          mask-image: linear-gradient(180deg, transparent 0%, #000 20%, #000 76%, transparent 100%), linear-gradient(90deg, transparent 0%, #000 13%, #000 87%, transparent 100%);
-          mask-composite: intersect;
+  filter: drop-shadow(0 24px 40px rgba(0, 0, 0, .45));
+  -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
+          mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
 }
 
 /* faixas cruzadas atrás da foto, correndo em sentidos opostos */
