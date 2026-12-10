@@ -147,3 +147,10 @@
 # buscadores, como as /lt-*.
 /webinario/*
   X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+
+# A página de vendas do webinário (10/12/2026): a oferta de quem assistiu
+# à aula. Fora dos buscadores pelo mesmo motivo.
+/mml-webinario
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+/mml-webinario/*
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet

@@ -1,0 +1,186 @@
+/* =========================================================================
+   Página de vendas do webinário · Método Mãos Lucrativas
+
+     1. botões de compra ([data-checkout])
+     2. prazo dos presentes (data-prazo no <html>) e contagens ([data-cont])
+     3. entradas suaves ao rolar ([data-rv])
+     4. barra fixa: aparece quando nenhum botão de compra está na tela
+     5. carrossel das técnicas, que passa sozinho no celular
+     6. perguntas: abrir uma fecha as outras
+
+   O celular do Clube Agenda Cheia tem o próprio arquivo (agenda-mock.js).
+   Carregar com defer.
+   ========================================================================= */
+(function () {
+  "use strict";
+
+  /* =======================================================================
+     1. DESTINO DA COMPRA
+
+     PENDENTE: o link do checkout desta oferta (o doc diz só "Link para o
+     checkout"). Enquanto estiver vazio, todos os botões rolam até o preço.
+     Preenchido, todos vão para ele, levando junto os parâmetros de
+     campanha com que a pessoa chegou (utm_*, src, sck, xcod).
+     ======================================================================= */
+  var CHECKOUT_URL = "";
+  var LEVAR = /^(utm_[a-z]+|src|sck|xcod)$/;
+
+  var reduzido = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var temIO = "IntersectionObserver" in window;
+
+  function destinoComCampanha(url) {
+    try {
+      var destino = new URL(url, location.href);
+      new URLSearchParams(location.search).forEach(function (v, k) {
+        if (LEVAR.test(k) && !destino.searchParams.has(k)) destino.searchParams.set(k, v);
+      });
+      return destino.toString();
+    } catch (e) {
+      return url;
+    }
+  }
+
+  var botoes = [].slice.call(document.querySelectorAll("[data-checkout]"));
+  if (CHECKOUT_URL) {
+    var destino = destinoComCampanha(CHECKOUT_URL);
+    botoes.forEach(function (a) { a.href = destino; });
+  } else if (window.console) {
+    console.warn("[mml-webinario] CHECKOUT_URL vazia: os botões rolam até o preço.");
+  }
+  botoes.forEach(function (a) {
+    a.addEventListener("click", function () {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: CHECKOUT_URL ? "clique_checkout" : "clique_oferta",
+        pagina: "mml-webinario",
+        rotulo: (a.textContent || "").replace(/\s+/g, " ").trim()
+      });
+    });
+  });
+
+  /* =======================================================================
+     2. PRAZO DOS PRESENTES
+
+     A data fica no <html data-prazo="...">. Até ela, as contagens andam;
+     passou, a página troca de estado sem recarregar: some tudo o que tem
+     [data-ate-prazo] (CSS, pela classe prazo-acabou) e os textos com
+     data-depois trocam para a versão de depois.
+     ======================================================================= */
+  var raiz = document.documentElement;
+  var prazo = Date.parse(raiz.getAttribute("data-prazo") || "");
+  var contadores = [].slice.call(document.querySelectorAll("[data-cont]"));
+  var p2 = function (n) { return (n < 10 ? "0" : "") + n; };
+
+  function acabou() {
+    raiz.classList.add("prazo-acabou");
+    [].slice.call(document.querySelectorAll("[data-depois]")).forEach(function (el) {
+      el.textContent = el.getAttribute("data-depois");
+    });
+  }
+
+  function tique() {
+    var falta = prazo - Date.now();
+    if (falta <= 0) { acabou(); return false; }
+    var s = Math.floor(falta / 1000);
+    // horas corridas (passa de 24 se o prazo for de outro dia)
+    var v = { h: p2(Math.floor(s / 3600)), m: p2(Math.floor(s / 60) % 60), s: p2(s % 60) };
+    contadores.forEach(function (el) { el.textContent = v[el.getAttribute("data-cont")]; });
+    return true;
+  }
+
+  if (!prazo) {
+    acabou(); // sem data válida, nada de contagem nem de presente com prazo
+  } else if (tique()) {
+    var relogio = setInterval(function () { if (!tique()) clearInterval(relogio); }, 1000);
+  }
+
+  /* =======================================================================
+     3. ENTRADAS SUAVES
+     ======================================================================= */
+  var alvos = [].slice.call(document.querySelectorAll("[data-rv]"));
+  if (!temIO || reduzido) {
+    alvos.forEach(function (el) { el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    alvos.forEach(function (el) { io.observe(el); });
+  }
+
+  /* =======================================================================
+     4. BARRA FIXA
+
+     Some enquanto algum botão de compra, a caixa do preço ou o rodapé está
+     na tela, e também no alto da página (o botão do topo já está ali).
+     ======================================================================= */
+  var barra = document.querySelector("[data-barra]");
+  if (barra && temIO) {
+    var vistos = new Set();
+    var hero = document.querySelector(".hero");
+    var atualiza = function () { barra.classList.toggle("is-on", vistos.size === 0); };
+    var io2 = new IntersectionObserver(function (en) {
+      en.forEach(function (e) { if (e.isIntersecting) vistos.add(e.target); else vistos.delete(e.target); });
+      atualiza();
+    });
+    [].slice.call(document.querySelectorAll("main [data-checkout], .preco__caixa, .rodape")).forEach(function (el) { io2.observe(el); });
+    if (hero) io2.observe(hero);
+  }
+
+  /* =======================================================================
+     5. CARROSSEL DAS TÉCNICAS (celular)
+
+     A faixa rola de lado com o dedo (scroll-snap). Sozinha, ela avança um
+     cartão a cada 5 s enquanto está na tela; um toque pausa por 8 s. No
+     computador os três cartões ficam lado a lado e nada disso roda.
+     ======================================================================= */
+  [].slice.call(document.querySelectorAll("[data-carrossel]")).forEach(function (car) {
+    var faixa = car.querySelector("[data-carrossel-faixa]");
+    var pontos = car.querySelector("[data-carrossel-pontos]");
+    if (!faixa) return;
+    var cartoes = [].slice.call(faixa.children);
+    var marcas = cartoes.map(function () {
+      var s = document.createElement("span");
+      pontos && pontos.appendChild(s);
+      return s;
+    });
+
+    var atual = 0;
+    function marca() {
+      var centro = faixa.scrollLeft + faixa.clientWidth / 2;
+      var melhor = 0, dist = Infinity;
+      cartoes.forEach(function (c, i) {
+        var d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - centro);
+        if (d < dist) { dist = d; melhor = i; }
+      });
+      atual = melhor;
+      marcas.forEach(function (m, i) { m.classList.toggle("is-on", i === atual); });
+    }
+    faixa.addEventListener("scroll", function () { window.requestAnimationFrame(marca); }, { passive: true });
+    marca();
+
+    if (reduzido) return;
+    var visivel = false, pausaAte = 0;
+    var rolavel = function () { return faixa.scrollWidth > faixa.clientWidth + 4; };
+    function pausa() { pausaAte = Date.now() + 8000; }
+    faixa.addEventListener("touchstart", pausa, { passive: true });
+    faixa.addEventListener("pointerdown", pausa);
+    if (temIO) new IntersectionObserver(function (en) { visivel = en[0].isIntersecting; }, { threshold: 0.5 }).observe(faixa);
+    setInterval(function () {
+      if (!visivel || !rolavel() || Date.now() < pausaAte || document.hidden) return;
+      var prox = cartoes[(atual + 1) % cartoes.length];
+      faixa.scrollTo({ left: prox.offsetLeft - (faixa.clientWidth - prox.offsetWidth) / 2, behavior: "smooth" });
+    }, 5000);
+  });
+
+  /* =======================================================================
+     6. PERGUNTAS
+     ======================================================================= */
+  var itens = [].slice.call(document.querySelectorAll(".faq__item"));
+  itens.forEach(function (d) {
+    d.addEventListener("toggle", function () {
+      if (d.open) itens.forEach(function (o) { if (o !== d) o.open = false; });
+    });
+  });
+})();

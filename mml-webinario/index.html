@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<!--
+  PRAZO DOS PRESENTES (data-prazo, logo abaixo): o fim do dia da live, no
+  horário de Brasília. Até lá aparecem a faixa do topo com a contagem, a
+  contagem da barra de baixo e o presente TopBronzeadora. Passou o prazo,
+  a TopBronzeadora sai da página sozinha (bloco, linha da tabela, faixa do
+  preço) e os textos marcados com data-depois trocam para a versão sem ela.
+  Nada recomeça no dia seguinte: a contagem é de verdade.
+  PENDENTE: a data da próxima live. Está com 10/12/2026 só para a prévia.
+-->
+<html lang="pt-BR" data-prazo="2026-12-10T23:59:59-03:00">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#01140B" />
+  <meta name="description" content="O passo a passo completo para transformar as suas mãos numa profissão: o Método Mãos Lucrativas, mais duas assistentes no seu WhatsApp por 6 meses." />
+
+  <!-- Página de vendas do webinário (doc "[EXP] Página de Vendas MML -
+       Webinário"), com a estrutura e os movimentos da página da Black
+       (org.topcorpus.com.br/revisao-webnario/) e as cores do MML.
+       Fora dos buscadores: é a oferta de quem assistiu à aula. O _headers
+       da raiz reforça com X-Robots-Tag. -->
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+  <meta name="googlebot" content="noindex, nofollow" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+  <meta property="og:title" content="Método Mãos Lucrativas: o passo a passo para transformar as suas mãos numa profissão" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+  <title>Método Mãos Lucrativas — oferta da aula</title>
+
+  <link rel="preconnect" href="https://pcm.topcorpus.com.br" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="https://pcm.topcorpus.com.br/assets/shared/fonts/Manrope-700.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="https://pcm.topcorpus.com.br/assets/shared/fonts/Manrope-800.woff2" crossorigin />
+  <link rel="preload" as="image" href="assets/img/oferta-mockup-movel.webp" media="(max-width: 899px)" />
+  <link rel="preload" as="image" href="assets/img/oferta-mockup.webp" media="(min-width: 900px)" />
+
+  <!-- dataLayer antes do env-config, como nas outras páginas do repo -->
+  <script>window.dataLayer = window.dataLayer || [];</script>
+  <script src="assets/js/env-config.js"></script>
+  <script src="assets/js/gtm-loader.js"></script>
+
+  <link rel="stylesheet" href="assets/css/mml-webinario.css?v=1" />
+  <link rel="stylesheet" href="assets/css/agenda-mock.css?v=1" />
+  <!-- Antes de pintar: se o prazo já passou, a página nasce sem a
+       TopBronzeadora (sem piscar). O resto da troca está no mml-webinario.js. -->
+  <script>
+    (function () {
+      var h = document.documentElement;
+      h.classList.add("js");
+      var p = Date.parse(h.getAttribute("data-prazo") || "");
+      if (!p || Date.now() >= p) h.classList.add("prazo-acabou");
+    })();
+  </script>
+  <script src="assets/js/agenda-mock.js?v=1" defer></script>
+  <script src="assets/js/mml-webinario.js?v=1" defer></script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".16"/><path d="M7.5 12.4l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".14"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-presente" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8S10.5 3.5 8 4.2C5.8 4.8 7 8 12 8zM12 8s1.5-4.5 4-3.8C18.2 4.8 17 8 12 8z"/></g></symbol>
+  <symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-relogio" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></g></symbol>
+  <symbol id="i-neve" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9 4l3 2 3-2M9 20l3-2 3 2M4 10.5l3.5-.3L6 7M20 13.5l-3.5.3L18 17M4 13.5l3.5.3L6 17M20 10.5l-3.5-.3L18 7"/></g></symbol>
+  <symbol id="i-sol" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></symbol>
+  <symbol id="i-escudo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></g></symbol>
+</svg>
+
+<!-- ======================================================= faixa do topo -->
+<div class="topo" data-ate-prazo>
+  <p class="topo__txt"><strong>Só até 23h59 de hoje:</strong> o curso TopBronzeadora de presente. Depois, ele sai da página.</p>
+  <p class="topo__cont" role="timer" aria-live="off" aria-label="Tempo até o presente sair da página">
+    <span class="topo__un"><b data-cont="h">00</b><small>horas</small></span>
+    <span class="topo__un"><b data-cont="m">00</b><small>min</small></span>
+    <span class="topo__un"><b data-cont="s">00</b><small>seg</small></span>
+  </p>
+</div>
+
+<main>
+
+  <!-- ================================================================ hero -->
+  <section class="hero" aria-labelledby="h-hero">
+    <div class="hero__luz" aria-hidden="true"></div>
+    <div class="wrap hero__in">
+      <div class="hero__txt">
+        <img class="hero__logo" src="assets/img/logo-mml.webp" alt="Método Mãos Lucrativas" width="350" height="117" />
+        <p class="hero__abre">Imagina dizer, pela primeira vez:</p>
+        <p class="hero__frase"><span class="ouro">“Esse dinheiro eu ganhei com as&nbsp;minhas&nbsp;mãos.”</span></p>
+        <h1 class="hero__h1" id="h-hero">Passo a passo completo para transformar as&nbsp;suas&nbsp;mãos numa&nbsp;profissão</h1>
+      </div>
+      <div class="hero__media">
+        <picture>
+          <source media="(min-width: 900px)" srcset="assets/img/oferta-mockup.webp" width="1400" height="799" />
+          <img src="assets/img/oferta-mockup-movel.webp" alt="O curso Método Mãos Lucrativas no celular, no computador e nos materiais" width="900" height="514" fetchpriority="high" />
+        </picture>
+      </div>
+      <div class="hero__oferta">
+        <p class="hero__linha">O Método Mãos Lucrativas, mais duas assistentes no&nbsp;seu WhatsApp por 6&nbsp;meses. <span class="ouro">Por menos de 1&nbsp;real por&nbsp;dia.</span></p>
+        <a class="cta" href="#preco" data-checkout><span data-depois="Quero entrar no Método Mãos Lucrativas!">Quero entrar com os 3 presentes!</span><svg class="cta__seta"><use href="#i-seta"/></svg></a>
+        <p class="cta__nota">12x de R$&nbsp;28,94 ou R$&nbsp;297 no Pix &middot; Garantia de 15&nbsp;dias</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================== prova -->
+  <section class="sec prova" aria-labelledby="h-prova">
+    <div class="wrap wrap--estreito">
+      <h2 class="titulo" id="h-prova" data-rv>Com uma cliente só, <span class="ouro">a Goiamar pagou o curso completo.</span></h2>
+      <figure class="prova__print" data-rv>
+        <img src="assets/img/print-7.webp" alt="Comentário de @goiamarluana7889: eu fiz o curso Mãos Lucrativas, é maravilhoso. Com uma cliente eu fechei no valor de 400 reais, Pix na minha conta na hora, paguei o curso Mãos Lucrativas." width="541" height="226" loading="lazy" decoding="async" />
+      </figure>
+      <div class="prova__fecho" data-rv>
+        <p><strong>Ela fechou R$&nbsp;400 com uma cliente e&nbsp;recebeu no Pix na&nbsp;hora.</strong></p>
+        <p class="prova__eu"><strong>É isso que eu quero para você, mulher.</strong></p>
+      </div>
+      <a class="cta" href="#preco" data-checkout data-rv><span>Eu quero ter uma profissão</span><svg class="cta__seta"><use href="#i-seta"/></svg></a>
+    </div>
+  </section>
+
+  <!-- ========================================================= para quem -->
+  <section class="sec quem" aria-labelledby="h-quem">
+    <div class="wrap">
+      <div class="quem__grade">
+        <figure class="quem__ana" data-rv>
+          <img src="assets/img/bio-ana.webp" alt="Ana Martha, fisioterapeuta dermatofuncional e criadora do Método Mãos Lucrativas" width="596" height="751" loading="lazy" decoding="async" />
+          <figcaption><strong>Ana Martha</strong>Fisioterapeuta dermatofuncional, com quase 20&nbsp;anos atuando com massagem</figcaption>
+        </figure>
+
+        <div class="quem__listas">
+          <div class="cartao cartao--sim" data-rv>
+            <h2 class="cartao__titulo" id="h-quem">Para quem é:</h2>
+            <ul class="lista">
+              <li><svg class="ico ico--sim"><use href="#i-check"/></svg><span><b>Comprou o Manual Ilustrado</b> e quer transformar o que aprendeu numa profissão.</span></li>
+              <li><svg class="ico ico--sim"><use href="#i-check"/></svg><span><b>Está começando do zero</b> e quer um passo a passo simples, sem precisar de maca, de espaço ou de faculdade.</span></li>
+              <li><svg class="ico ico--sim"><use href="#i-check"/></svg><span><b>Trabalha ou cuida da casa</b> e quer aprender no seu ritmo, assistindo quando der, pelo celular.</span></li>
+              <li><svg class="ico ico--sim"><use href="#i-check"/></svg><span><b>Já faz massagem na família e nas amigas</b> e quer começar a cobrar, sem ficar sem graça na hora de falar o preço.</span></li>
+              <li><svg class="ico ico--sim"><use href="#i-check"/></svg><span><b>Tem medo de machucar</b> e quer técnicas seguras, que aliviam a dor sem força.</span></li>
+              <li><svg class="ico ico--sim"><use href="#i-check"/></svg><span><b>Já tentou outras rendas</b>, como doce, marmita ou revenda, e quer algo que seja seu de verdade.</span></li>
+              <li><svg class="ico ico--sim"><use href="#i-check"/></svg><span><b>Busca agenda cheia</b> e quer estratégias simples para atrair cliente, sem perder tempo nas redes sociais.</span></li>
+              <li><svg class="ico ico--sim"><use href="#i-check"/></svg><span><b>Quer ser lembrada</b> como a mulher que alivia a dor das pessoas do bairro.</span></li>
+            </ul>
+          </div>
+
+          <div class="cartao cartao--nao" data-rv>
+            <h2 class="cartao__titulo">Para quem não é:</h2>
+            <ul class="lista">
+              <li><svg class="ico ico--nao"><use href="#i-x"/></svg><span>Acha que massagem <b>boa é a que dói.</b></span></li>
+              <li><svg class="ico ico--nao"><use href="#i-x"/></svg><span><b>Procura “atalhos mágicos”</b> e não quer treinar na mãe, no marido ou numa vizinha.</span></li>
+              <li><svg class="ico ico--nao"><use href="#i-x"/></svg><span>Prefere continuar esperando o <b>momento perfeito</b> para começar.</span></li>
+              <li><svg class="ico ico--nao"><use href="#i-x"/></svg><span>Prefere <b>depender da sorte</b> para ter cliente.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <a class="cta cta--centro" href="#preco" data-checkout data-rv><span data-depois="Quero entrar no Método Mãos Lucrativas!">Quero entrar com os 3 presentes!</span><svg class="cta__seta"><use href="#i-seta"/></svg></a>
+    </div>
+  </section>
+
+  <!-- ============================================================ pilares -->
+  <section class="sec pilares" aria-labelledby="h-pilares">
+    <div class="wrap">
+      <h2 class="titulo" id="h-pilares" data-rv>Os 3 pilares para você <span class="ouro">atender, encantar e&nbsp;ter agenda cheia</span></h2>
+
+      <!-- Pilar 1 -->
+      <article class="pilar" data-rv>
+        <header class="pilar__cab">
+          <span class="pilar__n">1</span>
+          <h3 class="pilar__nome">Trilogia Holística</h3>
+        </header>
+        <p class="pilar__lead"><b>Atenda sem maca, sem espaço e sem força:</b> as 3 técnicas que você viu na aula, completas, com cada manobra explicada e a câmera pertinho de cada movimento.</p>
+        <p>Nenhuma delas precisa de força, de maca ou de anos de faculdade. Você só precisa de um creme baratinho e das suas mãos.</p>
+
+        <div class="tecnicas" data-carrossel>
+          <ul class="tecnicas__faixa" data-carrossel-faixa>
+            <li class="tecnica">
+              <img src="assets/img/passo2-topface.webp" alt="Drenagem facial terapêutica TopFace" width="300" height="201" loading="lazy" decoding="async" />
+              <div class="tecnica__txt">
+                <h4><span>1</span> TopFace</h4>
+                <p>A drenagem facial terapêutica que ameniza olheiras, papada e rugas e alivia a dor de cabeça e a tensão de quem range os dentes. Só com ela você já pode cobrar até R$&nbsp;150 por sessão.</p>
+              </div>
+            </li>
+            <li class="tecnica">
+              <img src="assets/img/passo2-topreflexo.webp" alt="Reflexologia nos pés TopReflexo" width="300" height="201" loading="lazy" decoding="async" />
+              <div class="tecnica__txt">
+                <h4><span>2</span> TopReflexo</h4>
+                <p>A reflexologia nos pés. Você aperta um pontinho no pé e alivia a dor no ciático. Dá para fazer no sofá da cliente, com uma toalha no colo, e ela ainda dorme melhor naquela noite.</p>
+              </div>
+            </li>
+            <li class="tecnica">
+              <img src="assets/img/passo2-miotop.webp" alt="Liberação MioTop nas costas" width="300" height="201" loading="lazy" decoding="async" />
+              <div class="tecnica__txt">
+                <h4><span>3</span> Liberação MioTop</h4>
+                <p>Atua direto na fáscia muscular para aliviar as dores nas costas. Dá para fazer na cadeira, na cama e até por cima da roupa. Com ela você atende pessoas idosas e quem tem fibromialgia ou hérnia de disco, que não aguentam ficar numa posição só.</p>
+              </div>
+            </li>
+          </ul>
+          <div class="tecnicas__pontos" data-carrossel-pontos aria-hidden="true"></div>
+        </div>
+      </article>
+
+      <!-- Pilar 2 -->
+      <article class="pilar pilar--lado" data-rv>
+        <div class="pilar__media"><img src="assets/img/passo1-ambiencia.webp" alt="Ambiente de massagem com toalha, vela e luz baixa" width="300" height="200" loading="lazy" decoding="async" /></div>
+        <div class="pilar__corpo">
+          <header class="pilar__cab">
+            <span class="pilar__n">2</span>
+            <h3 class="pilar__nome">Experiência de SPA</h3>
+          </header>
+          <p class="pilar__lead"><b>Faça a cliente sentir que valeu muito mais do que ela pagou:</b> com uma toalha, uma vela, uma gota de óleo essencial e uma música, você transforma qualquer cômodo num spa, gastando menos de 5&nbsp;reais.</p>
+          <p>Você aprende onde atender (na sua casa, na casa da cliente, numa sala alugada por hora ou trabalhando para alguém), como encantar a cliente e como cobrar o valor certo.</p>
+        </div>
+      </article>
+
+      <!-- Pilar 3 -->
+      <article class="pilar pilar--lado pilar--inv" data-rv>
+        <div class="pilar__media"><img src="assets/img/passo3-agenda.webp" alt="Massoterapeuta organizando a agenda no celular" width="300" height="202" loading="lazy" decoding="async" /></div>
+        <div class="pilar__corpo">
+          <header class="pilar__cab">
+            <span class="pilar__n">3</span>
+            <h3 class="pilar__nome">Agenda Magnética</h3>
+          </header>
+          <p class="pilar__lead"><b>Pare de depender da sorte para ter cliente:</b> mais de 4 estratégias para trazer cliente nova, sem anúncio pago e sem precisar ser boa em rede social.</p>
+          <div class="neve">
+            <svg class="neve__ico"><use href="#i-neve"/></svg>
+            <p>Uma delas é a <b>Bola de Neve</b>, que você viu na aula: a cliente que indica ganha um presente, e quanto mais ela indica, mais presentes ela ganha. Assim, cada cliente que você atende te traz outras clientes.</p>
+          </div>
+        </div>
+      </article>
+
+      <a class="cta cta--centro" href="#preco" data-checkout data-rv><span data-depois="Quero entrar no Método Mãos Lucrativas!">Quero entrar com os 3 presentes!</span><svg class="cta__seta"><use href="#i-seta"/></svg></a>
+    </div>
+  </section>
+
+  <!-- ========================================================== presentes -->
+  <section class="sec presentes" id="presentes" aria-labelledby="h-presentes">
+    <div class="wrap">
+      <h2 class="titulo" id="h-presentes" data-rv><span class="ouro" data-depois="2 presentes">3 presentes</span> <span data-depois="para você começar acompanhada">para quem entrar até 23h59 de&nbsp;hoje!</span></h2>
+
+      <!-- Presente 1 -->
+      <article class="presente presente--mock" data-rv>
+        <div class="presente__txt">
+          <p class="presente__tag"><svg class="ico"><use href="#i-presente"/></svg>Presente 1 &middot; vale R$&nbsp;1.000</p>
+          <h3 class="presente__nome">Clube Agenda Cheia <span class="ouro">(6&nbsp;meses)</span></h3>
+          <p>O meu time faz a divulgação com você. São duas assistentes no seu WhatsApp, e você fala com elas por mensagem ou por áudio, do jeitinho que fala com uma amiga.</p>
+          <p><b>A assistente de divulgação</b> cria o seu post e a legenda e faz um ensaio fotográfico profissional a partir de uma selfie sua.</p>
+          <p><b>A assistente comercial</b> te entrega a mensagem pronta para você enviar para a cliente que sumiu querer voltar. E a resposta certa para quem pergunta o preço.</p>
+          <p class="destaque">Se você fosse contratar alguém para cuidar da sua divulgação e das suas vendas, mais um ensaio fotográfico, <b>pagaria quase R$&nbsp;8 mil em 6&nbsp;meses. Aqui, é de&nbsp;presente.</b></p>
+        </div>
+        <div class="presente__mock">
+          <div class="gp-stage" data-mock>
+            <div class="gp-stage__glow" aria-hidden="true"></div>
+            <div class="gp-phone">
+              <div class="gp-phone__screen">
+                <div class="wa" aria-hidden="true">
+                  <div class="wa__status">
+                    <span class="wa__time" data-wa-clock>&nbsp;</span>
+                    <span class="wa__sys">
+                      <svg viewBox="0 0 18 12" width="1.5em" height="1em"><path d="M1 9h2v2H1zM5 7h2v4H5zM9 4.5h2V11H9zM13 1h2v10h-2z" fill="currentColor"/></svg>
+                      <svg viewBox="0 0 16 12" width="1.3em" height="1em"><path d="M8 3.2c2 0 3.8.8 5.1 2.1l1-1A8.6 8.6 0 0 0 8 1.8 8.6 8.6 0 0 0 1.9 4.3l1 1A7.2 7.2 0 0 1 8 3.2Zm0 3.1c1.2 0 2.2.5 3 1.2l1-1A6 6 0 0 0 8 4.9a6 6 0 0 0-4 1.6l1 1c.8-.7 1.8-1.2 3-1.2Zm0 3.1c-.5 0-1 .2-1.4.5L8 11.3l1.4-1.4c-.4-.3-.9-.5-1.4-.5Z" fill="currentColor"/></svg>
+                      <svg viewBox="0 0 26 12" width="2.1em" height="1em"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2" fill="currentColor"/><rect x="23.5" y="4" width="2" height="4" rx="1" fill="currentColor" opacity=".4"/></svg>
+                    </span>
+                  </div>
+                  <div class="wa__head">
+                    <svg class="wa__back" viewBox="0 0 24 24" width="1.6em" height="1.6em" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+                    <img class="wa__avatar" src="assets/img/agenda/avatar-ana.webp?v=1" alt="" width="160" height="160" loading="lazy" decoding="async" />
+                    <span class="wa__who">
+                      <strong>Ana Martha - TopCorpus</strong>
+                      <small data-wa-status>online</small>
+                    </span>
+                    <span class="wa__acts">
+                      <svg viewBox="0 0 24 24" width="1.45em" height="1.45em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="M16 10.5l5-3v9l-5-3"/></svg>
+                      <svg viewBox="0 0 24 24" width="1.4em" height="1.4em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+                    </span>
+                  </div>
+                  <div class="wa__chat" data-wa-chat>
+                    <div class="wa__msgs" data-wa-msgs></div>
+                  </div>
+                  <div class="wa__bar">
+                    <svg class="wa__plus" viewBox="0 0 24 24" width="1.7em" height="1.7em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                    <div class="wa__input"><span data-wa-input></span><i class="wa__caret"></i><span class="wa__ph" data-wa-ph>Mensagem</span></div>
+                    <svg class="wa__cam" data-wa-cam viewBox="0 0 24 24" width="1.6em" height="1.6em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>
+                    <span class="wa__send" data-wa-send>
+                      <svg viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="#fff"><path d="M3 20.5l18-8.5L3 3.5l.1 6.6L14 12 3.1 13.9z"/></svg>
+                    </span>
+                  </div>
+                  <span class="wa__home"></span>
+                  <div class="wa__toast" data-wa-toast>
+                    <svg viewBox="0 0 24 24" width="1.3em" height="1.3em" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                    Imagem salva na galeria
+                  </div>
+                </div>
+              </div>
+              <img class="gp-phone__frame" src="assets/img/agenda/frameiphone.webp?v=1" alt="" width="357" height="724" loading="lazy" decoding="async" />
+            </div>
+          </div>
+          <p class="presente__legenda">A assistente de divulgação criando um post de exemplo</p>
+        </div>
+      </article>
+
+      <!-- Presente 2 -->
+      <article class="presente presente--caixa" data-rv>
+        <div class="presente__media leque" aria-hidden="true">
+          <img src="assets/img/bonus-anamnese.webp" alt="" width="840" height="917" loading="lazy" decoding="async" />
+          <img src="assets/img/bonus-ebook.webp" alt="" width="840" height="993" loading="lazy" decoding="async" />
+          <img src="assets/img/bonus-divulgacao.webp" alt="" width="840" height="1133" loading="lazy" decoding="async" />
+        </div>
+        <div class="presente__txt">
+          <p class="presente__tag"><svg class="ico"><use href="#i-presente"/></svg>Presente 2 &middot; vale R$&nbsp;197</p>
+          <h3 class="presente__nome">Caixa de Ferramentas <span class="ouro">da Massoterapeuta</span></h3>
+          <p>Materiais prontos para você atender com segurança desde a primeira cliente:</p>
+          <ul class="lista lista--curta">
+            <li><svg class="ico ico--sim"><use href="#i-check"/></svg><span>O guia de contraindicações, para saber em segundos se pode atender aquela cliente com varizes ou aquela grávida;</span></li>
+            <li><svg class="ico ico--sim"><use href="#i-check"/></svg><span>A ficha de anamnese pronta, para descobrir onde dói antes de encostar a mão;</span></li>
+            <li><svg class="ico ico--sim"><use href="#i-check"/></svg><span>A apostila com todo o conteúdo do curso;</span></li>
+            <li><svg class="ico ico--sim"><use href="#i-check"/></svg><span>A ferramenta para colocar o preço na sua massagem;</span></li>
+            <li><svg class="ico ico--sim"><use href="#i-check"/></svg><span>E materiais de divulgação.</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Presente 3: só até o prazo -->
+      <article class="presente presente--bronze" data-rv data-ate-prazo>
+        <!-- PENDENTE: imagem do curso TopBronzeadora (não há no repositório).
+             Até chegar, entra este cartão desenhado. -->
+        <div class="presente__media bronze" aria-hidden="true">
+          <svg class="bronze__sol"><use href="#i-sol"/></svg>
+          <span class="bronze__nome">Top<br />Bronzeadora</span>
+          <span class="bronze__sub">3 em 1 &middot; bronzeia, drena e relaxa</span>
+        </div>
+        <div class="presente__txt">
+          <p class="presente__tag"><svg class="ico"><use href="#i-presente"/></svg>Presente 3 &middot; vale R$&nbsp;300</p>
+          <h3 class="presente__nome">Curso <span class="ouro">TopBronzeadora</span></h3>
+          <p class="presente__prazo"><svg class="ico"><use href="#i-relogio"/></svg>Sai da página em <b><span data-cont="h">00</span>:<span data-cont="m">00</span>:<span data-cont="s">00</span></b></p>
+          <p>Uma técnica de massagem 3 em 1, que bronzeia, drena e relaxa ao mesmo tempo.</p>
+          <p>O bronze natural dura de 7 a 12 dias, não sai no sol nem na roupa e não fica amarelado nem alaranjado.</p>
+          <p>O produto para aplicar custa em média R$&nbsp;10, e você pode cobrar em torno de R$&nbsp;180 pela sessão.</p>
+          <p>E como o bronze vai saindo aos poucos, a cliente volta para manter.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ====================================================== tudo que vem -->
+  <section class="sec junto" aria-labelledby="h-junto">
+    <div class="wrap">
+      <h2 class="titulo" id="h-junto" data-rv>Eu não vou te deixar começar sozinha: <span class="ouro">tudo o que vem junto para atender a&nbsp;sua primeira cliente</span></h2>
+      <div class="junto__grade">
+        <figure class="junto__cert" data-rv>
+          <img src="assets/img/certificado-mockup.webp" alt="Certificado do Método Mãos Lucrativas" width="1186" height="834" loading="lazy" decoding="async" />
+        </figure>
+        <div class="cartao cartao--sim" data-rv>
+          <ul class="lista">
+            <li><svg class="ico ico--sim"><use href="#i-check"/></svg><span><b>12 meses de acesso</b> às aulas gravadas por mim, para assistir no celular ou no computador e rever quantas vezes quiser;</span></li>
+            <li><svg class="ico ico--sim"><use href="#i-check"/></svg><span><b>Certificado do Método Mãos Lucrativas</b>, para pendurar na parede;</span></li>
+            <li><svg class="ico ico--sim"><use href="#i-check"/></svg><span><b>+ Bônus</b> Massagem TopTerapêutica;</span></li>
+            <li><svg class="ico ico--sim"><use href="#i-check"/></svg><span><b>+ Bônus</b> Pacote de Divulgação da Trilogia Holística;</span></li>
+            <li><svg class="ico ico--sim"><use href="#i-check"/></svg><span><b>+ Bônus</b> Material com Direcionamento de Divulgação;</span></li>
+            <li><svg class="ico ico--sim"><use href="#i-check"/></svg><span><b>+ Bônus</b> Caderno de Anamnese;</span></li>
+            <li><svg class="ico ico--sim"><use href="#i-check"/></svg><span><b>+ Bônus</b> E-book de Apoio;</span></li>
+            <li><svg class="ico ico--sim"><use href="#i-check"/></svg><span><b>Suporte da minha equipe.</b></span></li>
+          </ul>
+        </div>
+      </div>
+      <a class="cta cta--centro" href="#preco" data-checkout data-rv><span data-depois="Quero entrar no Método Mãos Lucrativas!">Quero entrar com os 3 presentes!</span><svg class="cta__seta"><use href="#i-seta"/></svg></a>
+    </div>
+  </section>
+
+  <!-- ============================================================= preço -->
+  <section class="sec preco" id="preco" aria-labelledby="h-preco">
+    <div class="wrap wrap--estreito">
+      <h2 class="titulo" id="h-preco" data-rv>Quanto custa <span class="ouro">ter tudo isso?</span></h2>
+
+      <p class="preco__faixa" data-rv data-ate-prazo><svg class="ico"><use href="#i-relogio"/></svg><span>Leve junto o curso TopBronzeadora de presente, somente até as 23h59 de&nbsp;hoje!</span></p>
+
+      <div class="preco__caixa" data-rv>
+        <p class="preco__sep">Se você comprasse cada parte separada, pagaria:</p>
+        <table class="preco__tabela">
+          <tbody>
+            <tr><th scope="row">Método Mãos Lucrativas</th><td><s>R$&nbsp;1.300,00</s></td></tr>
+            <tr><th scope="row">Clube Agenda Cheia (6 meses)</th><td><s>R$&nbsp;1.000,00</s></td></tr>
+            <tr><th scope="row">Caixa de Ferramentas da Massoterapeuta</th><td><s>R$&nbsp;197,00</s></td></tr>
+            <tr data-ate-prazo><th scope="row">Curso TopBronzeadora</th><td><s>R$&nbsp;300,00</s></td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th scope="row">De:</th><td><s data-depois="R$ 2.497,00">R$&nbsp;2.797,00</s></td></tr>
+          </tfoot>
+        </table>
+
+        <div class="preco__por">
+          <p class="preco__apenas">Por apenas:</p>
+          <p class="preco__parc"><span class="preco__x">12x de</span> <span class="preco__valor">R$&nbsp;28,94</span> <span class="preco__x">no cartão</span></p>
+          <p class="preco__pix">ou <b>R$&nbsp;297 à vista no Pix</b></p>
+        </div>
+
+        <a class="cta cta--grande" href="#preco" data-checkout data-principal><span>Quero ganhar R$&nbsp;100 por hora!</span><svg class="cta__seta"><use href="#i-seta"/></svg></a>
+        <p class="preco__seguro"><svg class="ico"><use href="#i-escudo"/></svg>Compra segura &middot; acesso no seu e-mail assim que o pagamento é aprovado</p>
+      </div>
+
+      <div class="preco__conta" data-rv>
+        <p>3 massagens de R$&nbsp;100 já pagam o curso inteiro. Daí para frente, cada cliente que você atende é mais dinheiro entrando no seu bolso. O curso está pago e o conhecimento fica com você para sempre.</p>
+        <p>Se eu fosse vender cada técnica da Trilogia Holística separada, cada uma já valeria mais de R$&nbsp;200. Somando as 3 técnicas, a Experiência de SPA, a Agenda Magnética e os bônus, passa fácil de R$&nbsp;1.300.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================== garantia -->
+  <section class="sec garantia" aria-labelledby="h-garantia">
+    <div class="wrap wrap--estreito">
+      <h2 class="titulo" id="h-garantia" data-rv>O risco é <span class="ouro">todo meu</span></h2>
+      <div class="garantia__caixa" data-rv>
+        <img class="garantia__selo" src="assets/img/selo-garantia.webp" alt="Selo de garantia de 15 dias" width="426" height="426" loading="lazy" decoding="async" />
+        <h3 class="garantia__nome">Garantia Mulher Satisfeita de&nbsp;15&nbsp;dias</h3>
+        <p>Você se inscreve, assiste às aulas e usa os materiais por 15 dias.</p>
+        <p>Se, por <b>qualquer motivo</b>, achar que não é para você, é só mandar uma mensagem para o nosso suporte em até 15 dias da compra e <b>devolvemos 100% do seu dinheiro.</b></p>
+        <p>Sem perguntas, sem burocracia. E a gente continua amigas!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ escolha -->
+  <section class="sec escolha" aria-labelledby="h-escolha">
+    <div class="wrap wrap--estreito">
+      <h2 class="titulo" id="h-escolha" data-rv>A escolha é sua, <span class="ouro">mulher:</span></h2>
+      <ol class="escolha__opcoes">
+        <li class="opcao" data-rv><span class="opcao__n">1</span><p>Fechar esta página, voltar para a mesma rotina e, daqui a um mês, continuar sem uma renda que é só sua.</p></li>
+        <li class="opcao opcao--boa" data-rv><span class="opcao__n">2</span><p>Ou tomar a decisão inteligente <b>agora</b>, aprender o <b>passo a passo completo</b> e começar a ser <b>bem paga</b> para aliviar a dor das pessoas com as suas mãos.</p></li>
+      </ol>
+      <p class="escolha__seja" data-rv>Seja a mulher que age e transforma a sua vida!</p>
+      <p class="escolha__toque" data-rv>Toque no botão abaixo e comece a estudar hoje</p>
+      <a class="cta cta--centro" href="#preco" data-checkout data-rv><span>Quero aprender o Método Mãos Lucrativas!</span><svg class="cta__seta"><use href="#i-seta"/></svg></a>
+    </div>
+  </section>
+
+  <!-- =============================================================== FAQ -->
+  <section class="sec faq" aria-labelledby="h-faq">
+    <div class="wrap wrap--estreito">
+      <h2 class="titulo" id="h-faq" data-rv>Perguntas <span class="ouro">frequentes</span></h2>
+      <div class="faq__lista" data-rv>
+        <details class="faq__item"><summary><span>Eu já tinha visto o Mãos Lucrativas. O que muda?</span><svg class="faq__ico"><use href="#i-mais"/></svg></summary><div class="faq__resp"><p>O que você viu era só o curso. Aqui você leva o curso completo e mais o Clube Agenda Cheia, a Caixa de Ferramentas da Massoterapeuta<span data-ate-prazo> e a TopBronzeadora</span>. <span data-depois="Esses presentes são só para quem entra pela aula.">Esses presentes são só para quem entra pela aula, até as 23h59 de hoje.</span></p></div></details>
+        <details class="faq__item"><summary><span>Quais são as formas de pagamento?</span><svg class="faq__ico"><use href="#i-mais"/></svg></summary><div class="faq__resp"><p>Você pode pagar no Pix, R$&nbsp;297 à vista, ou no cartão de crédito, em 12x de R$&nbsp;28,94.</p></div></details>
+        <details class="faq__item"><summary><span>Como eu recebo o acesso?</span><svg class="faq__ico"><use href="#i-mais"/></svg></summary><div class="faq__resp"><p>Assim que o pagamento é aprovado, o acesso chega no seu e-mail e você já pode começar no mesmo dia.</p></div></details>
+        <details class="faq__item"><summary><span>Por quanto tempo eu tenho acesso?</span><svg class="faq__ico"><use href="#i-mais"/></svg></summary><div class="faq__resp"><p>São 12 meses de acesso para assistir e rever as aulas quantas vezes quiser. O Clube Agenda Cheia é por 6 meses.</p></div></details>
+        <details class="faq__item"><summary><span>As aulas são online? Posso assistir pelo celular?</span><svg class="faq__ico"><use href="#i-mais"/></svg></summary><div class="faq__resp"><p>Sim. As aulas são gravadas: você assiste quando e onde quiser, quantas vezes quiser, pelo celular ou pelo computador.</p></div></details>
+        <details class="faq__item"><summary><span>Serve para quem nunca fez massagem?</span><svg class="faq__ico"><use href="#i-mais"/></svg></summary><div class="faq__resp"><p>Serve, sim. Eu criei as 3 técnicas pensando em quem está começando agora. Nenhuma precisa de força, de maca ou de faculdade, e você revê cada aula no seu ritmo até se sentir segura.</p></div></details>
+        <details class="faq__item"><summary><span>Já fiz curso online e nunca consegui colocar em prática. Esse é diferente?</span><svg class="faq__ico"><use href="#i-mais"/></svg></summary><div class="faq__resp"><p>É, mulher. Eu não criei um monte de aula solta, eu criei um passo a passo: primeiro você aprende a atender, depois a encantar e a cobrar, e depois a trazer cliente. Se você seguir, chega nas suas primeiras clientes.</p></div></details>
+        <details class="faq__item"><summary><span>Trabalho o dia todo e ainda cuido da casa. Vou ter tempo?</span><svg class="faq__ico"><use href="#i-mais"/></svg></summary><div class="faq__resp"><p>Vai. O curso é online e você assiste quando der: na hora do almoço, no ônibus, depois que as crianças dormem. E você não precisa largar nada para começar. Treina na sua mãe, no seu marido, numa vizinha, e vai pegando confiança aos poucos.</p></div></details>
+        <details class="faq__item"><summary><span>Preciso ter um espaço montado para começar?</span><svg class="faq__ico"><use href="#i-mais"/></svg></summary><div class="faq__resp"><p>Não, mulher. Você pode atender na sua casa, na casa da cliente, numa sala alugada por hora ou trabalhando para alguém. As técnicas dão para fazer com a pessoa sentada numa cadeira.</p></div></details>
+        <details class="faq__item"><summary><span>E se eu fizer errado e prejudicar a cliente?</span><svg class="faq__ico"><use href="#i-mais"/></svg></summary><div class="faq__resp"><p>Esse cuidado é o que vai fazer de você uma boa profissional, mulher. Dentro do curso você aprende a fazer a anamnese, para descobrir onde dói antes de encostar a mão, e as contraindicações, para saber quando pode e quando não pode atender. E ainda recebe o Caderno de Anamnese pronto.</p></div></details>
+        <details class="faq__item"><summary><span>Quanto eu vou cobrar? Será que alguém vai me pagar?</span><svg class="faq__ico"><use href="#i-mais"/></svg></summary><div class="faq__resp"><p>Vai, mulher. Só com a TopFace você já pode cobrar até R$&nbsp;150 numa sessão. Na Experiência de SPA eu te ensino a cobrar o valor certo.</p></div></details>
+        <details class="faq__item"><summary><span>Em quanto tempo eu começo a ganhar dinheiro?</span><svg class="faq__ico"><use href="#i-mais"/></svg></summary><div class="faq__resp"><p>Isso depende de quanto você se dedicar. Mas faz a conta comigo: o curso custa R$&nbsp;297. Com 3 massagens de R$&nbsp;100, ele já está pago.</p></div></details>
+        <details class="faq__item"><summary><span>Tem certificado?</span><svg class="faq__ico"><use href="#i-mais"/></svg></summary><div class="faq__resp"><p>Tem, sim. Você recebe o certificado do Método Mãos Lucrativas quando terminar o curso.</p></div></details>
+        <details class="faq__item"><summary><span>Como funciona o suporte?</span><svg class="faq__ico"><use href="#i-mais"/></svg></summary><div class="faq__resp"><p>Você tem o suporte da minha equipe para tirar as suas dúvidas sobre o curso.</p></div></details>
+        <details class="faq__item"><summary><span>Como funciona a garantia?</span><svg class="faq__ico"><use href="#i-mais"/></svg></summary><div class="faq__resp"><p>Você tem 15 dias de garantia a partir da compra. Se por qualquer motivo achar que não é para você, é só mandar uma mensagem para o nosso suporte e você recebe todo o seu dinheiro de volta, sem justificativa.</p></div></details>
+        <details class="faq__item"><summary><span>É seguro comprar por aqui?</span><svg class="faq__ico"><use href="#i-mais"/></svg></summary><div class="faq__resp"><p>É, sim. A sua compra é 100% segura e os seus dados ficam protegidos.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <img class="rodape__logo" src="assets/img/logo-mml.webp" alt="Método Mãos Lucrativas" width="350" height="117" loading="lazy" decoding="async" />
+    <p class="rodape__marca">Todos os direitos reservados &ndash; TOPCORPUS&reg; &ndash; 2026</p>
+    <p>ANA MARTHA CURSOS ONLINE LTDA &middot; CNPJ 41.219.310/0001-89</p>
+    <p class="rodape__legal"><b>Aviso Legal:</b> Os resultados podem variar de pessoa para pessoa. Este método tem caráter educacional e de desenvolvimento pessoal, não garantindo ganhos financeiros imediatos ou específicos. O sucesso depende da aplicação prática de cada participante. Este site não é afiliado, endossado ou patrocinado pelo Google ou Meta.</p>
+  </div>
+</footer>
+
+<!-- ======================================================== barra fixa
+     Aparece quando nenhum botão de compra está na tela. -->
+<aside class="barra" aria-label="Oferta" data-barra>
+  <div class="barra__in">
+    <div class="barra__txt">
+      <p class="barra__t" data-ate-prazo>TopBronzeadora sai da página em <b><span data-cont="h">00</span>:<span data-cont="m">00</span>:<span data-cont="s">00</span></b></p>
+      <p class="barra__t barra__t--depois">12x de R$&nbsp;28,94 ou R$&nbsp;297 no Pix</p>
+    </div>
+    <a class="barra__btn" href="#preco" data-checkout><span>Quero entrar</span><svg class="cta__seta"><use href="#i-seta"/></svg></a>
+  </div>
+</aside>
+
+</body>
+</html>
