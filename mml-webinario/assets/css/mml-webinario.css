@@ -333,10 +333,10 @@ b, strong { font-weight: 800; color: #fff; }
 .prova .cta { margin-top: 28px; }
 
 /* ============================================================= para quem */
-/* os dois quadros lado a lado no computador (o "é" tem o dobro de itens,
-   por isso a coluna dele é mais larga); no celular, um embaixo do outro */
+/* os dois quadros lado a lado no computador, com a mesma largura e a
+   mesma altura; no celular, um embaixo do outro */
 .quem__listas { display: grid; gap: 16px; }
-@media (min-width: 900px) { .quem__listas { grid-template-columns: 1.35fr 1fr; gap: 20px; align-items: stretch; } }
+@media (min-width: 900px) { .quem__listas { grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch; } }
 
 .cartao {
   padding: clamp(22px, 4vw, 36px);
