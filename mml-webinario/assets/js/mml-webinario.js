@@ -184,6 +184,29 @@
   });
 
   /* =======================================================================
+     5b. LINHAS DOS FUNDOS CLAROS
+
+     Uma linha a cada ~110 px em cada seção clara. Cada uma recebe uma
+     duração (9 a 18 s) e um começo (fase) sorteados, então o brilho
+     dourado desce por elas em momentos diferentes, sem padrão.
+     ======================================================================= */
+  [].slice.call(document.querySelectorAll(".sec--clara")).forEach(function (sec) {
+    var caixa = document.createElement("div");
+    caixa.className = "linhas";
+    caixa.setAttribute("aria-hidden", "true");
+    var n = Math.max(4, Math.round(sec.clientWidth / 110));
+    for (var i = 0; i < n; i++) {
+      var linha = document.createElement("span");
+      var dur = 9 + Math.random() * 9;
+      linha.style.left = ((i + 0.5) * 100 / n).toFixed(3) + "%";
+      linha.style.setProperty("--dur", dur.toFixed(2) + "s");
+      linha.style.setProperty("--atraso", (-Math.random() * dur).toFixed(2) + "s");
+      caixa.appendChild(linha);
+    }
+    sec.insertBefore(caixa, sec.firstChild);
+  });
+
+  /* =======================================================================
      6. PERGUNTAS
      ======================================================================= */
   var itens = [].slice.call(document.querySelectorAll(".faq__item"));
