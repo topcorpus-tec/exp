@@ -723,8 +723,22 @@ b, strong { font-weight: 800; color: #fff; }
 /* =================================================================== FAQ */
 /* duas colunas no computador; cada coluna anda sozinha (abrir uma
    pergunta não empurra a outra coluna). No celular, uma coluna só. */
-.faq__lista { max-width: 1160px; margin-inline: auto; }
-@media (min-width: 900px) { .faq__lista { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; align-items: start; } }
+/* Cada pergunta cabe numa linha só no computador. Para isso a seção é
+   mais larga que as outras (até 1320 px) e, com duas colunas (de 1280 px
+   de tela para cima), a letra encolhe o necessário para a pergunta mais
+   longa (564 px em 16 px) caber na coluna, com uma folga. Entre 900 e
+   1279 px, uma coluna só, onde todas cabem em 16 px. No celular, quebram
+   normalmente. */
+.faq .wrap { width: min(1320px, 100% - var(--gutter) * 2); }
+.faq__lista { max-width: 1320px; margin-inline: auto; }
+@media (min-width: 900px) and (max-width: 1279.98px) { .faq__lista { max-width: 860px; } }
+@media (min-width: 900px) {
+  .faq__lista .faq__item summary > span { flex: 1 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+}
+@media (min-width: 1280px) {
+  .faq__lista { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 20px; align-items: start; }
+  .faq__lista .faq__item summary { font-size: min(16px, calc(((min(1320px, 100vw - 80px) - 20px) / 2 - 76px) * .0272)); }
+}
 .faq__item { margin-bottom: 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--card-flat); transition: border-color .2s ease, background .2s ease; }
 .faq__item[open] { border-color: var(--line-ouro); }
 .faq__item summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px; font-size: 16px; font-weight: 700; line-height: 1.45; color: #fff; cursor: pointer; list-style: none; }
