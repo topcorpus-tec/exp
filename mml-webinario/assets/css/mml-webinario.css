@@ -852,13 +852,13 @@ b, strong { font-weight: 800; color: #fff; }
 .sec--clara .faq__resp { color: var(--tinta-2); }
 
 /* =================================== faixa animada na divisa das seções
-   Entre a prova (marfim) e o "para quem" (escuro): uma faixa dourada,
-   levemente inclinada, montada na emenda, com o texto correndo (o mesmo
+   Entre a prova (marfim) e o "para quem" (escuro): uma faixa dourada
+   reta, montada na emenda, com o texto correndo (o mesmo
    trilho das faixas do topo). */
 .divisa { position: relative; z-index: 4; height: 0; }
 .divisa__faixa {
   position: absolute;
-  left: -4%; right: -4%;
+  left: 0; right: 0;
   top: 0;
   display: flex;
   align-items: center;
@@ -866,7 +866,7 @@ b, strong { font-weight: 800; color: #fff; }
   overflow: hidden;
   background: linear-gradient(180deg, #F8E2B8 0%, #E9B872 55%, #C98F45 100%);
   box-shadow: 0 14px 40px -12px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .55);
-  transform: translateY(-50%) rotate(-2deg);
+  transform: translateY(-50%);
 }
 .divisa .xf__trilho { animation-duration: 45s; }
 .divisa .xf__g span { font-size: clamp(13px, 1.9vw, 19px); color: #0A2A18; }
