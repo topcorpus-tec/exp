@@ -1,14 +1,18 @@
 <!DOCTYPE html>
 <!--
-  PRAZO DOS PRESENTES (data-prazo, logo abaixo): o fim do dia da live, no
-  horário de Brasília. Até lá aparecem a faixa do topo com a contagem, a
-  contagem da barra de baixo e o presente TopBronzeadora. Passou o prazo,
-  a TopBronzeadora sai da página sozinha (bloco, linha da tabela, faixa do
-  preço) e os textos marcados com data-depois trocam para a versão sem ela.
-  Nada recomeça no dia seguinte: a contagem é de verdade.
-  PENDENTE: a data da próxima live. Está com 10/12/2026 só para a prévia.
+  PRAZO DOS PRESENTES: a aula é toda segunda-feira às 20h (horário de
+  Brasília). Os presentes com prazo valem da hora da aula até 23h59 dessa
+  segunda: nesse intervalo aparecem a faixa do topo com a contagem, a
+  contagem da barra de baixo e o presente TopBronzeadora. Fora dele, a
+  TopBronzeadora sai da página sozinha (bloco, linha da tabela, faixa do
+  preço) e os textos marcados com data-depois trocam para a versão sem ela,
+  até a segunda seguinte às 20h. O cálculo está no script logo abaixo, no
+  <head>, e grava o resultado em data-prazo para o mml-webinario.js.
+
+  Para ver a página com os presentes em outro dia (conferir, gravar tela):
+  ?previa-presentes=1 no fim do endereço (o prazo vira 23h59 de hoje).
 -->
-<html lang="pt-BR" data-prazo="2026-12-10T23:59:59-03:00">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -45,14 +49,23 @@
 
   <link rel="stylesheet" href="assets/css/mml-webinario.css?v=31" />
   <link rel="stylesheet" href="assets/css/agenda-mock.css?v=1" />
-  <!-- Antes de pintar: se o prazo já passou, a página nasce sem a
-       TopBronzeadora (sem piscar). O resto da troca está no mml-webinario.js. -->
+  <!-- Antes de pintar: calcula o prazo da semana (ver o comentário do topo)
+       e, fora dele, a página já nasce sem a TopBronzeadora (sem piscar).
+       O resto da troca está no mml-webinario.js. -->
   <script>
     (function () {
       var h = document.documentElement;
       h.classList.add("js");
-      var p = Date.parse(h.getAttribute("data-prazo") || "");
-      if (!p || Date.now() >= p) h.classList.add("prazo-acabou");
+      var FUSO = -3 * 3600e3;   // Brasília (UTC-3, sem horário de verão)
+      var agora = Date.now();
+      var b = new Date(agora + FUSO); // campos UTC = relógio de Brasília
+      var dia = function (hora, min, seg) { return Date.UTC(b.getUTCFullYear(), b.getUTCMonth(), b.getUTCDate(), hora, min, seg) - FUSO; };
+      var inicio = dia(20, 0, 0), fim = dia(23, 59, 59);
+      var segunda = b.getUTCDay() === 1;
+      var prazo = segunda && agora >= inicio && agora <= fim ? fim : 0;
+      if (/[?&]previa-presentes=1\b/.test(location.search)) prazo = fim;
+      h.setAttribute("data-prazo", prazo ? new Date(prazo).toISOString() : "");
+      if (!prazo || agora >= prazo) h.classList.add("prazo-acabou");
     })();
   </script>
   <script src="assets/js/agenda-mock.js?v=1" defer></script>
