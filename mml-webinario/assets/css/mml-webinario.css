@@ -618,63 +618,39 @@ b, strong { font-weight: 800; color: #fff; }
 /* O certificado cresce para a esquerda: no celular encosta na borda da
    tela; no computador avança sobre a margem da página (--sai), até 30% da
    coluna, sem passar da borda da janela. */
-.junto { overflow-x: clip; }
-.junto__grade { position: relative; }
-.junto__grade > :not(.junto__capas) { position: relative; z-index: 1; }
-.junto__cert { margin: 0; }
-.junto__cert-img { position: relative; width: calc(100% + var(--gutter)); max-width: none; margin-left: calc(-1 * var(--gutter)); filter: drop-shadow(0 28px 40px rgba(19, 40, 28, .3)); animation: flutua 8s ease-in-out infinite; }
+.junto__cert { position: relative; isolation: isolate; margin: 0; }
+.junto__cert-img { position: relative; z-index: 1; width: calc(100% + var(--gutter)); max-width: none; margin-left: calc(-1 * var(--gutter)); filter: drop-shadow(0 28px 40px rgba(19, 40, 28, .3)); animation: flutua 8s ease-in-out infinite; }
 @keyframes flutua { 50% { transform: translateY(-8px); } }
-/* Atrás do certificado e da lista, as capas dos materiais em 4 fileiras
-   de ponta a ponta da tela, cada uma correndo para um lado (o mesmo trilho
-   da faixa da Ana), sumindo nas bordas. No celular ficam só atrás do
-   certificado (que lá ocupa a largura toda): a altura é a dele,
-   (100vw - gutter) x 834/1186. No computador ocupam a altura da grade.
-   As capas dividem a altura da parede entre as 4 fileiras (cqh). */
+/* Atrás do certificado, as capas dos materiais em 3 fileiras, cada uma
+   correndo para um lado (o mesmo trilho da faixa da Ana). Ocupam a mesma
+   largura do certificado e somem nas bordas. */
 .junto__capas {
-  --fila-gap: clamp(8px, 1.1vw, 16px);
-  --h-cert: calc((100vw - var(--gutter)) * 834 / 1186);
+  --capa-h: clamp(74px, 10.5vw, 158px);
   position: absolute;
   z-index: 0;
-  top: calc(var(--h-cert) * -.06);
-  height: calc(var(--h-cert) * 1.12);
-  left: calc(50% - 50vw); right: calc(50% - 50vw);
-  container-type: size;
+  top: -4%; bottom: -4%;
+  left: calc(-1 * var(--gutter)); right: calc(-1 * var(--gutter));
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: var(--fila-gap);
+  gap: clamp(10px, 1.2vw, 16px);
   overflow: hidden;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent), linear-gradient(180deg, transparent, #000 9%, #000 91%, transparent);
   -webkit-mask-composite: source-in;
-          mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent), linear-gradient(180deg, transparent, #000 9%, #000 91%, transparent);
           mask-composite: intersect;
 }
 .junto__trilho { display: flex; width: max-content; animation: ana-corre 60s linear infinite; }
-.junto__fila:nth-child(even) .junto__trilho { animation-direction: reverse; }
-.junto__fila:nth-child(2) .junto__trilho { animation-duration: 52s; }
+.junto__fila:nth-child(2) .junto__trilho { animation-duration: 52s; animation-direction: reverse; }
 .junto__fila:nth-child(3) .junto__trilho { animation-duration: 68s; animation-delay: -20s; }
-.junto__fila:nth-child(4) .junto__trilho { animation-duration: 58s; animation-delay: -35s; }
 .junto__g { display: flex; flex: none; }
-.junto__g img {
-  flex: none;
-  display: block;
-  height: clamp(56px, 15vw, 150px);
-  height: calc((100cqh - 3 * var(--fila-gap)) / 4);
-  width: auto;
-  aspect-ratio: 4 / 5;
-  margin-right: var(--fila-gap);
-  border-radius: 6px;
-  box-shadow: 0 10px 22px -12px rgba(19, 40, 28, .45);
-}
+.junto__g img { flex: none; display: block; height: var(--capa-h); width: auto; aspect-ratio: 4 / 5; margin-right: clamp(10px, 1.2vw, 16px); border-radius: 6px; box-shadow: 0 10px 22px -12px rgba(19, 40, 28, .45); }
 @media (min-width: 900px) {
   .junto__grade { grid-template-columns: 1.15fr 1fr; gap: 48px; }
   .junto__cert { --sai: min(30%, max(0px, (100vw - 1160px) / 2)); }
   .junto__cert-img { width: calc(100% + var(--sai)); margin-left: calc(-1 * var(--sai)); }
-  .junto__capas { top: -5%; bottom: -5%; height: auto; }
-  /* em telas médias a lista fica alta e as capas cresceriam demais: no
-     máximo 12vw, com as fileiras juntas no meio */
-  .junto__g img { height: clamp(56px, 10vw, 170px); height: min(calc((100cqh - 3 * var(--fila-gap)) / 4), 12vw); }
+  .junto__capas { left: calc(-1 * var(--sai)); right: 0; }
 }
 
 /* ================================================================= preço */
