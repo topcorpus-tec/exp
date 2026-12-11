@@ -248,6 +248,17 @@ b, strong { font-weight: 800; color: #fff; }
 .topo__un { display: flex; align-items: baseline; gap: 3px; padding: 4px 8px; border: 1px solid var(--line-ouro); border-radius: 6px; background: rgba(233, 184, 114, .06); }
 .topo__un b { font-size: 15px; font-weight: 800; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
 .topo__un small { font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--mut); }
+/* No celular a faixa fica numa linha só (texto à esquerda, contagem à
+   direita, número em cima da unidade), para o botão do topo continuar
+   aparecendo na primeira tela. */
+@media (max-width: 699.98px) {
+  .topo { flex-wrap: nowrap; justify-content: space-between; gap: 10px; padding: 7px 12px; text-align: left; }
+  .topo__txt { font-size: 10px; line-height: 1.35; letter-spacing: .04em; }
+  .topo__cont { gap: 4px; }
+  .topo__un { flex-direction: column; align-items: center; gap: 2px; min-width: 38px; padding: 4px 5px; }
+  .topo__un b { font-size: 14px; }
+  .topo__un small { font-size: 8px; letter-spacing: .06em; }
+}
 
 /* ================================================================== hero */
 .hero {
@@ -399,8 +410,17 @@ b, strong { font-weight: 800; color: #fff; }
 @media (max-width: 699.98px) {
   .hero h1 { max-width: none; font-size: min(calc((100vw - 2 * var(--gutter)) / 13.4), 46px); }
   .hero__linha { max-width: none; font-size: min(calc((100vw - 2 * var(--gutter)) / 26), 18px); letter-spacing: .03em; }
-  /* o resto do topo mede ~285px + 30vw (o texto cresce com a largura) */
-  .hero__visual { width: clamp(150px, min(74vw, (100svh - 285px - 30vw) * .897), 360px); }
+  /* o resto do topo mede ~285px + 30vw (o texto cresce com a largura),
+     mais ~56px da faixa da contagem, que agora aparece em todos os dias */
+  .hero__visual { width: clamp(145px, min(74vw, (100svh - 341px - 30vw) * .897), 360px); }
+}
+/* telas bem baixas (iPhone SE no Safari): aperta os respiros do topo */
+@media (max-width: 699.98px) and (max-height: 600px) {
+  .hero__grid { gap: 8px; }
+  .hero__logo { width: 150px; }
+  .hero__abre { margin-bottom: 4px; }
+  .hero__linha { margin-top: 6px; }
+  .hero__sub { margin-top: 6px; line-height: 1.4; }
 }
 @media (min-width: 700px) { .quebra-m { display: none; } }
 
@@ -479,6 +499,31 @@ b, strong { font-weight: 800; color: #fff; }
   .pilar--lado { display: grid; grid-template-columns: 1fr 1.25fr; gap: 44px; align-items: center; }
   .pilar--lado .pilar__media { margin: 0; }
   .pilar--inv .pilar__media { order: 2; }
+}
+
+/* prints das alunas embaixo de cada pilar */
+.pilar__provas { display: grid; gap: 16px; justify-items: center; margin-top: 26px; }
+.pilar--lado .pilar__provas { grid-column: 1 / -1; order: 3; margin-top: 22px; }
+/* no celular os prints avançam sobre o respiro do cartão (letra maior) */
+@media (max-width: 599.98px) {
+  .pilar__provas { margin-inline: calc(-1 * clamp(22px, 4vw, 40px) + 8px); }
+  .depo { padding: 5px; }
+}
+.depo {
+  width: 100%;
+  max-width: 540px;
+  margin: 0;
+  padding: 8px;
+  border: 1px solid var(--line-clara);
+  border-radius: var(--r-card);
+  background: #fff;
+  box-shadow: 0 26px 50px -34px rgba(19, 40, 28, .5);
+}
+.depo img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.depo--alto { max-width: 340px; }
+@media (min-width: 900px) {
+  .pilar--lado .pilar__provas { margin-top: 0; }
+  .pilar__provas--2 { grid-template-columns: minmax(0, 540px) minmax(0, 340px); justify-content: center; align-items: center; gap: 24px; }
 }
 
 .neve {
@@ -692,6 +737,76 @@ b, strong { font-weight: 800; color: #fff; }
 .presente__legenda { color: #6B7D70; }
 .presente .gp-stage__glow { background: radial-gradient(closest-side, rgba(124, 229, 138, .32), rgba(124, 229, 138, .1) 55%, transparent 75%); }
 .presente .caixa__img { filter: drop-shadow(0 22px 30px rgba(19, 40, 28, .3)); }
+
+/* Presente 3 (TopBronzeadora): o destaque da noite. Enquanto os outros dois
+   são marfim, ele é escuro, com a borda dourada girando, o selo de
+   "exclusivo" por cima, um brilho passando no cartão do curso e a contagem
+   grande, em tom de alerta. */
+@property --giro { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.presente--bronze {
+  margin-top: 46px;
+  border: 2px solid transparent;
+  background:
+    radial-gradient(90% 70% at 85% 0%, rgba(233, 184, 114, .2), transparent 62%) padding-box,
+    linear-gradient(160deg, #22150A 0%, #140C05 55%, #0B0602 100%) padding-box,
+    conic-gradient(from var(--giro), #6E3B13, #F6D6A1 12%, #B9762F 25%, #FFF1D6 37%, #6E3B13 50%, #E9B872 62%, #8A5220 75%, #FFF1D6 87%, #6E3B13) border-box;
+  box-shadow: 0 0 60px -10px rgba(233, 184, 114, .4), 0 40px 90px -40px rgba(0, 0, 0, .95);
+  color: #E8D7BC;
+  animation: bronze-borda 6s linear infinite;
+}
+@keyframes bronze-borda { to { --giro: 360deg; } }
+.presente--bronze b,
+.presente--bronze strong,
+.presente--bronze .presente__nome { color: #FFF8EA; }
+.presente--bronze .ouro { background-image: linear-gradient(95deg, #FBE7C2 0%, #E9B872 50%, #C98F45 100%); }
+.presente--bronze .presente__tag { border-color: rgba(233, 184, 114, .5); background: rgba(233, 184, 114, .12); color: var(--ouro-2); }
+.presente--bronze .presente__prazo {
+  display: flex;
+  flex-wrap: wrap;
+  width: fit-content;
+  padding: 9px 16px;
+  border-color: rgba(255, 138, 112, .55);
+  background: linear-gradient(180deg, rgba(232, 96, 86, .24), rgba(232, 96, 86, .1));
+  font-size: 15px;
+  color: #FFD5CB;
+}
+.presente--bronze .presente__prazo .ico { animation: bronze-pulsa 1s ease-in-out infinite alternate; }
+.presente--bronze .presente__prazo b { font-size: 20px; letter-spacing: .04em; color: #fff; }
+@keyframes bronze-pulsa { from { opacity: .45; } to { opacity: 1; } }
+.presente__selo {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #F8E2B8 0%, #E9B872 55%, #C98F45 100%);
+  box-shadow: 0 12px 30px -8px rgba(233, 184, 114, .75), inset 0 1px 0 rgba(255, 255, 255, .6);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #2A1606;
+  transform: translate(-50%, -50%);
+}
+.presente__selo .ico { width: 16px; height: 16px; }
+@media (max-width: 420px) { .presente__selo { padding: 8px 14px; font-size: 11px; letter-spacing: .08em; } }
+/* o brilho que passa no cartão do curso */
+.presente--bronze .bronze::after {
+  content: "";
+  position: absolute;
+  inset: -20% -60%;
+  background: linear-gradient(105deg, transparent 42%, rgba(255, 248, 230, .5) 50%, transparent 58%);
+  transform: translateX(-70%);
+  animation: bronze-brilho 5s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes bronze-brilho { 0%, 50% { transform: translateX(-70%); } 100% { transform: translateX(70%); } }
 
 /* ======================================================== tudo que vem */
 .junto__grade { display: grid; gap: 24px; align-items: center; }
@@ -1018,6 +1133,7 @@ b, strong { font-weight: 800; color: #fff; }
 
 /* ============================================= depois do prazo dos presentes */
 .prazo-acabou [data-ate-prazo] { display: none !important; }
+html:not(.prazo-acabou) [data-depois-prazo] { display: none !important; }
 .prazo-acabou .barra__t--depois { display: block; }
 
 /* =================================================== entradas suaves */

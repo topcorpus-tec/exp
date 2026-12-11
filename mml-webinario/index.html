@@ -1,13 +1,16 @@
 <!DOCTYPE html>
 <!--
   PRAZO DOS PRESENTES: a aula é toda segunda-feira às 20h (horário de
-  Brasília). Os presentes com prazo valem da hora da aula até 23h59 dessa
-  segunda: nesse intervalo aparecem a faixa do topo com a contagem, a
-  contagem da barra de baixo e o presente TopBronzeadora. Fora dele, a
-  TopBronzeadora sai da página sozinha (bloco, linha da tabela, faixa do
-  preço) e os textos marcados com data-depois trocam para a versão sem ela,
-  até a segunda seguinte às 20h. O cálculo está no script logo abaixo, no
-  <head>, e grava o resultado em data-prazo para o mml-webinario.js.
+  Brasília). Os 3 presentes valem da hora da aula até 23h59 dessa segunda:
+  nesse intervalo aparecem a faixa do topo com a contagem, a contagem da
+  barra de baixo e o presente TopBronzeadora. Fora dele, a TopBronzeadora
+  sai da página sozinha (bloco, linha da tabela, faixa do preço), os textos
+  marcados com data-depois trocam para a versão dos 2 bônus exclusivos e
+  entra a faixa [data-depois-prazo], que conta (dias, horas e minutos) até
+  quarta-feira 23h59, quando encerram as matrículas com os 2 bônus. Passada
+  a quarta, a contagem vai para a quarta seguinte. O cálculo está no script
+  logo abaixo, no <head>, e grava data-prazo e data-quarta para o
+  mml-webinario.js.
 
   Para ver a página com os presentes em outro dia (conferir, gravar tela):
   ?previa-presentes=1 no fim do endereço (o prazo vira 23h59 de hoje).
@@ -47,7 +50,7 @@
   <script src="assets/js/env-config.js"></script>
   <script src="assets/js/gtm-loader.js"></script>
 
-  <link rel="stylesheet" href="assets/css/mml-webinario.css?v=41" />
+  <link rel="stylesheet" href="assets/css/mml-webinario.css?v=42" />
   <link rel="stylesheet" href="assets/css/agenda-mock.css?v=1" />
   <!-- Antes de pintar: calcula o prazo da semana (ver o comentário do topo)
        e, fora dele, a página já nasce sem a TopBronzeadora (sem piscar).
@@ -65,11 +68,14 @@
       var prazo = segunda && agora >= inicio && agora <= fim ? fim : 0;
       if (/[?&]previa-presentes=1\b/.test(location.search)) prazo = fim;
       h.setAttribute("data-prazo", prazo ? new Date(prazo).toISOString() : "");
+      // próxima quarta 23h59:59 (hoje, se hoje for quarta)
+      var quarta = Date.UTC(b.getUTCFullYear(), b.getUTCMonth(), b.getUTCDate() + (10 - b.getUTCDay()) % 7, 23, 59, 59) - FUSO;
+      h.setAttribute("data-quarta", new Date(quarta).toISOString());
       if (!prazo || agora >= prazo) h.classList.add("prazo-acabou");
     })();
   </script>
   <script src="assets/js/agenda-mock.js?v=1" defer></script>
-  <script src="assets/js/mml-webinario.js?v=3" defer></script>
+  <script src="assets/js/mml-webinario.js?v=4" defer></script>
 </head>
 <body>
 
@@ -93,6 +99,15 @@
     <span class="topo__un"><b data-cont="h">00</b><small>horas</small></span>
     <span class="topo__un"><b data-cont="m">00</b><small>min</small></span>
     <span class="topo__un"><b data-cont="s">00</b><small>seg</small></span>
+  </p>
+</div>
+<!-- depois de segunda 23h59: as matrículas com os 2 bônus encerram quarta 23h59 -->
+<div class="topo" data-depois-prazo>
+  <p class="topo__txt">As matrículas com <strong>2 bônus exclusivos</strong> encerram em</p>
+  <p class="topo__cont" role="timer" aria-live="off" aria-label="Tempo até as matrículas com os 2 bônus encerrarem">
+    <span class="topo__un"><b data-cq="d">0</b><small data-cq="rot">dias</small></span>
+    <span class="topo__un"><b data-cq="h">00</b><small>horas</small></span>
+    <span class="topo__un"><b data-cq="m">00</b><small>min</small></span>
   </p>
 </div>
 
@@ -133,7 +148,7 @@
       </div>
 
       <div class="hero__cta">
-        <a class="cta" href="#preco" data-checkout><span class="cta__ico"><svg class="ico"><use href="#i-presente"/></svg></span><span data-depois="Quero entrar no Método Mãos Lucrativas!">Quero entrar com os 3 presentes!</span><svg class="cta__seta"><use href="#i-seta"/></svg></a>
+        <a class="cta" href="#preco" data-checkout><span class="cta__ico"><svg class="ico"><use href="#i-presente"/></svg></span><span data-depois="Quero entrar com os 2 bônus exclusivos!">Quero entrar com os 3 presentes!</span><svg class="cta__seta"><use href="#i-seta"/></svg></a>
         <p class="cta__nota">12x de R$&nbsp;28,94 ou R$&nbsp;297 no Pix &middot; Garantia de 15&nbsp;dias</p>
       </div>
     </div>
@@ -146,7 +161,7 @@
         <h2 class="titulo" id="h-prova">Com uma cliente só, <span class="ouro">a Goiamar pagou o curso completo.</span></h2>
       </header>
       <figure class="prova__print" data-rv>
-        <img src="assets/img/print-7.webp" alt="Comentário de @goiamarluana7889: eu fiz o curso Mãos Lucrativas, é maravilhoso. Com uma cliente eu fechei no valor de 400 reais, Pix na minha conta na hora, paguei o curso Mãos Lucrativas." width="541" height="226" loading="lazy" decoding="async" />
+        <img src="assets/img/print-7.webp?v=2" alt="Comentário de @goiamarluana7889: Boa noite. Eu fiz o curso Mãos Lucrativas, é maravilhoso! Com uma cliente eu fechei mensalidade no valor de 400 reais. Pix na minha conta na hora, paguei um curso Mãos Lucrativas!" width="541" height="226" loading="lazy" decoding="async" />
       </figure>
       <div class="prova__fecho" data-rv>
         <p><strong>Ela fechou R$&nbsp;400 com uma cliente e&nbsp;recebeu no Pix na&nbsp;hora.</strong></p>
@@ -199,7 +214,7 @@
           </div>
         </div>
       </div>
-      <a class="cta cta--centro" href="#preco" data-checkout data-rv><span class="cta__ico"><svg class="ico"><use href="#i-presente"/></svg></span><span data-depois="Quero entrar no Método Mãos Lucrativas!">Quero entrar com os 3 presentes!</span><svg class="cta__seta"><use href="#i-seta"/></svg></a>
+      <a class="cta cta--centro" href="#preco" data-checkout data-rv><span class="cta__ico"><svg class="ico"><use href="#i-presente"/></svg></span><span data-depois="Quero entrar com os 2 bônus exclusivos!">Quero entrar com os 3 presentes!</span><svg class="cta__seta"><use href="#i-seta"/></svg></a>
     </div>
   </section>
 
@@ -246,6 +261,9 @@
           </ul>
           <div class="tecnicas__pontos" data-carrossel-pontos aria-hidden="true"></div>
         </div>
+        <div class="pilar__provas">
+          <figure class="depo"><img src="assets/img/depo-estetica.webp" alt="Comentário de @esteticamaoperfeita: Já estou com uma paciente com bruxismo, e ela já está se sentindo super relaxada e com mais saúde e paga 100 reais a sessão." width="500" height="83" loading="lazy" decoding="async" /></figure>
+        </div>
       </article>
 
       <!-- Pilar 2 -->
@@ -258,6 +276,9 @@
           </header>
           <p class="pilar__lead"><b>Faça a cliente sentir que valeu muito mais do que ela pagou:</b> com uma toalha, uma vela, uma gota de óleo essencial e uma música, você transforma qualquer cômodo num spa, gastando menos de 5&nbsp;reais.</p>
           <p>Você aprende onde atender (na sua casa, na casa da cliente, numa sala alugada por hora ou trabalhando para alguém), como encantar a cliente e como cobrar o valor certo.</p>
+        </div>
+        <div class="pilar__provas">
+          <figure class="depo"><img src="assets/img/depo-mariajose.webp" alt="Comentário de Maria Jose Vieira: eu fiz o curso das Mãos Lucrativas, sábado dia 13 fiz 5 massagens, as clientes amaram, marcaram tudo de novo." width="541" height="106" loading="lazy" decoding="async" /></figure>
         </div>
       </article>
 
@@ -275,9 +296,13 @@
             <p>Uma delas é a <b>Bola de Neve</b>, que você viu na aula: a cliente que indica ganha um presente, e quanto mais ela indica, mais presentes ela ganha. Assim, cada cliente que você atende te traz outras clientes.</p>
           </div>
         </div>
+        <div class="pilar__provas pilar__provas--2">
+          <figure class="depo"><img src="assets/img/depo-dulce.webp" alt="Comentário de Dulce Fernandes: eu sou aluna Mãos Lucrativas há um mês e já estou atendendo 6 pessoas por semana, estou muito grata à Ana Martha por ser a minha luz nesta minha nova jornada." width="541" height="180" loading="lazy" decoding="async" /></figure>
+          <figure class="depo depo--alto"><img src="assets/img/depo-fatima.webp" alt="Mensagem de Fátima Souza para a Ana Martha: terminei Mãos Lucrativas e já tenho minha primeira cliente, fechei um plano de 360 por mês, é o que ela pode pagar. Estou muito feliz." width="760" height="714" loading="lazy" decoding="async" /></figure>
+        </div>
       </article>
 
-      <a class="cta cta--centro" href="#preco" data-checkout data-rv><span class="cta__ico"><svg class="ico"><use href="#i-presente"/></svg></span><span data-depois="Quero entrar no Método Mãos Lucrativas!">Quero entrar com os 3 presentes!</span><svg class="cta__seta"><use href="#i-seta"/></svg></a>
+      <a class="cta cta--centro" href="#preco" data-checkout data-rv><span class="cta__ico"><svg class="ico"><use href="#i-presente"/></svg></span><span data-depois="Quero entrar com os 2 bônus exclusivos!">Quero entrar com os 3 presentes!</span><svg class="cta__seta"><use href="#i-seta"/></svg></a>
     </div>
   </section>
 
@@ -290,7 +315,7 @@
         <img class="pres-ana__foto" src="assets/img/ana-presentes.webp?v=2" alt="Ana Martha segurando dois presentes" width="1120" height="1181" loading="lazy" decoding="async" />
       </figure>
       <header class="cab" data-rv>
-        <h2 class="titulo" id="h-presentes"><span class="ouro" data-depois="2 presentes">3 presentes</span> <span data-depois="para você começar acompanhada">para quem entrar <span class="ouro">até 23h59 de&nbsp;hoje!</span></span></h2>
+        <h2 class="titulo" id="h-presentes"><span class="ouro" data-depois="2 bônus exclusivos">3 presentes</span> <span data-depois="para te ajudar a conquistar clientes">para quem entrar <span class="ouro">até 23h59 de&nbsp;hoje!</span></span></h2>
       </header>
 
       <!-- Presente 1 -->
@@ -376,8 +401,10 @@
         </div>
       </article>
 
-      <!-- Presente 3: só até o prazo -->
+      <!-- Presente 3: só até o prazo. Em destaque sobre os outros dois
+           (escuro com borda dourada girando): premium, exclusivo, escasso. -->
       <article class="presente presente--bronze" data-rv data-ate-prazo>
+        <p class="presente__selo"><svg class="ico"><use href="#i-estrela"/></svg>Exclusivo da aula de hoje</p>
         <!-- PENDENTE: imagem do curso TopBronzeadora (não há no repositório).
              Até chegar, entra este cartão desenhado. -->
         <div class="presente__media bronze" aria-hidden="true">
@@ -428,7 +455,7 @@
           </ul>
         </div>
       </div>
-      <a class="cta cta--centro" href="#preco" data-checkout data-rv><span class="cta__ico"><svg class="ico"><use href="#i-presente"/></svg></span><span data-depois="Quero entrar no Método Mãos Lucrativas!">Quero entrar com os 3 presentes!</span><svg class="cta__seta"><use href="#i-seta"/></svg></a>
+      <a class="cta cta--centro" href="#preco" data-checkout data-rv><span class="cta__ico"><svg class="ico"><use href="#i-presente"/></svg></span><span data-depois="Quero entrar com os 2 bônus exclusivos!">Quero entrar com os 3 presentes!</span><svg class="cta__seta"><use href="#i-seta"/></svg></a>
     </div>
   </section>
 
@@ -519,7 +546,7 @@
       </header>
       <div class="faq__lista" data-rv>
           <div class="faq__col">
-            <details class="faq__item"><summary><span>Eu já tinha visto o Mãos Lucrativas. O que muda?</span><svg class="faq__ico"><use href="#i-mais"/></svg></summary><div class="faq__resp"><p>O que você viu era só o curso. Aqui você leva o curso completo e mais o Clube Agenda Cheia, a Caixa de Ferramentas da Massoterapeuta<span data-ate-prazo> e a TopBronzeadora</span>. <span data-depois="Esses presentes são só para quem entra pela aula.">Esses presentes são só para quem entra pela aula, até as 23h59 de hoje.</span></p></div></details>
+            <details class="faq__item"><summary><span>Eu já tinha visto o Mãos Lucrativas. O que muda?</span><svg class="faq__ico"><use href="#i-mais"/></svg></summary><div class="faq__resp"><p data-depois="O que você viu era só o curso. Aqui você leva o curso completo e mais o Clube Agenda Cheia e a Caixa de Ferramentas da Massoterapeuta. Esses presentes são só para quem entrar até quarta-feira, às 23h59.">O que você viu era só o curso. Aqui você leva o curso completo e mais o Clube Agenda Cheia, a Caixa de Ferramentas da Massoterapeuta e a TopBronzeadora. Esses presentes são só para quem entra pela aula, até as 23h59 de hoje.</p></div></details>
             <details class="faq__item"><summary><span>Quais são as formas de pagamento?</span><svg class="faq__ico"><use href="#i-mais"/></svg></summary><div class="faq__resp"><p>Você pode pagar no Pix, R$&nbsp;297 à vista, ou no cartão de crédito, em 12x de R$&nbsp;28,94.</p></div></details>
             <details class="faq__item"><summary><span>Como eu recebo o acesso?</span><svg class="faq__ico"><use href="#i-mais"/></svg></summary><div class="faq__resp"><p>Assim que o pagamento é aprovado, o acesso chega no seu e-mail e você já pode começar no mesmo dia.</p></div></details>
             <details class="faq__item"><summary><span>Por quanto tempo eu tenho acesso?</span><svg class="faq__ico"><use href="#i-mais"/></svg></summary><div class="faq__resp"><p>São 12 meses de acesso para assistir e rever as aulas quantas vezes quiser. O Clube Agenda Cheia é por 6 meses.</p></div></details>
@@ -559,7 +586,7 @@
   <div class="barra__in">
     <div class="barra__txt">
       <p class="barra__t" data-ate-prazo>TopBronzeadora sai da página em <b><span data-cont="h">00</span>:<span data-cont="m">00</span>:<span data-cont="s">00</span></b></p>
-      <p class="barra__t barra__t--depois">12x de R$&nbsp;28,94 ou R$&nbsp;297 no Pix</p>
+      <p class="barra__t barra__t--depois">Matrículas com 2 bônus encerram em <b data-cq="txt">0d 00h 00m</b></p>
     </div>
     <a class="barra__btn" href="#preco" data-checkout><span>Quero entrar</span><svg class="cta__seta"><use href="#i-seta"/></svg></a>
   </div>

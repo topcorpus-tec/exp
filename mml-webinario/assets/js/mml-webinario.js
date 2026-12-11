@@ -2,7 +2,8 @@
    Página de vendas do webinário · Método Mãos Lucrativas
 
      1. botões de compra ([data-checkout])
-     2. prazo dos presentes (data-prazo no <html>) e contagens ([data-cont])
+     2. prazo dos presentes (data-prazo no <html>) e contagens ([data-cont]);
+        depois dele, a contagem até quarta 23h59 (data-quarta, [data-cq])
      3. entradas suaves ao rolar ([data-rv])
      4. barra fixa: aparece quando nenhum botão de compra está na tela
      5. carrossel das técnicas, que passa sozinho no celular
@@ -63,19 +64,42 @@
 
      A data fica no <html data-prazo="...">. Até ela, as contagens andam;
      passou, a página troca de estado sem recarregar: some tudo o que tem
-     [data-ate-prazo] (CSS, pela classe prazo-acabou) e os textos com
-     data-depois trocam para a versão de depois.
+     [data-ate-prazo] (CSS, pela classe prazo-acabou), aparece o que tem
+     [data-depois-prazo], os textos com data-depois trocam para a versão
+     dos 2 bônus exclusivos e começa a contagem até quarta 23h59 (data-quarta
+     no <html>), em dias, horas e minutos. Se a quarta passar com a página
+     aberta, a contagem segue para a quarta seguinte.
      ======================================================================= */
   var raiz = document.documentElement;
   var prazo = Date.parse(raiz.getAttribute("data-prazo") || "");
   var contadores = [].slice.call(document.querySelectorAll("[data-cont]"));
   var p2 = function (n) { return (n < 10 ? "0" : "") + n; };
 
+  var quarta = Date.parse(raiz.getAttribute("data-quarta") || "");
+  var contQuarta = [].slice.call(document.querySelectorAll("[data-cq]"));
+  var relogioQuarta = 0;
+
+  function tiqueQuarta() {
+    var agora = Date.now();
+    while (quarta - agora <= 0) quarta += 7 * 864e5;
+    var s = Math.floor((quarta - agora) / 1000);
+    var d = Math.floor(s / 86400), h = p2(Math.floor(s / 3600) % 24), m = p2(Math.floor(s / 60) % 60);
+    contQuarta.forEach(function (el) {
+      var k = el.getAttribute("data-cq");
+      el.textContent = k === "d" ? d : k === "h" ? h : k === "m" ? m :
+        k === "rot" ? (d === 1 ? "dia" : "dias") : (d ? d + "d " : "") + h + "h " + m + "m";
+    });
+  }
+
   function acabou() {
     raiz.classList.add("prazo-acabou");
     [].slice.call(document.querySelectorAll("[data-depois]")).forEach(function (el) {
       el.textContent = el.getAttribute("data-depois");
     });
+    if (quarta && !relogioQuarta) {
+      tiqueQuarta();
+      relogioQuarta = setInterval(tiqueQuarta, 1000);
+    }
   }
 
   function tique() {
