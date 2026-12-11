@@ -679,6 +679,9 @@ b, strong { font-weight: 800; color: #fff; }
   color: var(--mut);
 }
 .opcao p { margin: 0; }
+/* opção 1 (fechar a página): vermelha, espelhando a 2 (que é verde) */
+.opcao--ruim { border: 1px solid rgba(232, 96, 86, .6); background: linear-gradient(160deg, #5C1E19 0%, #3A1411 100%); box-shadow: 0 30px 70px -40px rgba(200, 60, 50, .7); color: #F3D9D5; }
+.opcao--ruim .opcao__n { border: 0; background: #E8605A; color: #fff; }
 .opcao__n { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid rgba(255, 255, 255, .3); border-radius: 50%; font-size: 15px; font-weight: 800; color: #fff; }
 .opcao--boa {
   border: 1px solid rgba(124, 229, 138, .55);
