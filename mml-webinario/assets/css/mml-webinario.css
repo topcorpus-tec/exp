@@ -872,31 +872,6 @@ b, strong { font-weight: 800; color: #fff; }
 .divisa .xf__g span { font-size: clamp(13px, 1.9vw, 19px); color: #0A2A18; }
 .divisa .xf__g i { color: #0E5A36; }
 
-/* ================================================ os 3 pilares (templo)
-   Templo grego em SVG: o frontão com "MÉTODO MÃOS LUCRATIVAS" no friso,
-   sustentado por três colunas jônicas (I, II e III). Quando o bloco entra
-   na tela, as colunas sobem uma de cada vez e o frontão desce por último.
-   Os nomes dos pilares ficam em texto, embaixo de cada coluna. */
-.templo { max-width: 600px; margin: 0 auto clamp(12px, 3vw, 28px); }
-.templo__svg { display: block; width: 100%; height: auto; overflow: visible; }
-.templo__pedra,
-.templo__fuste { fill: url(#marmore); stroke: #B8913F; stroke-width: 1.2; }
-.templo__canelura line { stroke: rgba(169, 126, 51, .4); stroke-width: 1; }
-.templo__voluta { fill: #B8913F; }
-.templo__frontao { fill: url(#ouro-templo); stroke: #A97E33; stroke-width: 1.5; stroke-linejoin: round; }
-.templo__frontao-in { fill: none; stroke: rgba(255, 255, 255, .65); stroke-width: 1.2; stroke-linejoin: round; }
-.templo__friso { fill: #0E5A36; }
-.templo__nome { fill: #F6D6A1; font: 800 11px "Manrope", sans-serif; letter-spacing: .3em; text-anchor: middle; }
-.templo__num { fill: #0E5A36; font: 700 20px Georgia, "Times New Roman", serif; text-anchor: middle; }
-.js .templo .templo__col { opacity: 0; transform: translateY(28px); transition: opacity .7s ease var(--atraso), transform .9s var(--ease) var(--atraso); }
-.js .templo .templo__teto { opacity: 0; transform: translateY(-18px); transition: opacity .7s ease .8s, transform .9s var(--ease) .8s; }
-.templo.in .templo__col,
-.templo.in .templo__teto { opacity: 1; transform: none; }
-/* os nomes alinhados com as colunas (que ficam a 25%, 50% e 75%) */
-.templo__nomes { display: grid; grid-template-columns: repeat(3, 1fr); margin: 12px 0 0; padding: 0 12.5%; list-style: none; text-align: center; }
-.templo__nomes li { padding: 0 4px; font-size: clamp(12px, 1.7vw, 15px); font-weight: 800; line-height: 1.25; color: var(--tinta); text-wrap: balance; }
-.templo__nomes b { display: block; margin-bottom: 2px; font: 700 18px/1.1 Georgia, "Times New Roman", serif; color: var(--ouro-escuro); }
-
 /* ============================================= depois do prazo dos presentes */
 .prazo-acabou [data-ate-prazo] { display: none !important; }
 .prazo-acabou .barra__t--depois { display: block; }
@@ -910,5 +885,4 @@ b, strong { font-weight: 800; color: #fff; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js [data-rv] { opacity: 1; transform: none; }
   .brilho { display: none; }
-  .templo__col, .templo__teto { opacity: 1 !important; transform: none !important; }
 }
