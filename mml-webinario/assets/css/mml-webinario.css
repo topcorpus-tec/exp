@@ -435,6 +435,12 @@ b, strong { font-weight: 800; color: #fff; }
   box-shadow: 0 30px 60px -34px rgba(19, 40, 28, .55);
 }
 .prova__print img { border-radius: 6px; }
+/* print da Goiamar com foto: a moldura dourada e a sombra já vêm na imagem,
+   então o cartão da página sai; no celular ela usa a tela toda (a sombra
+   da imagem faz a margem) */
+.prova__print--solto { max-width: 680px; margin-bottom: 12px; padding: 0; border: 0; background: none; box-shadow: none; }
+.prova__print--solto img { border-radius: 0; }
+@media (max-width: 699.98px) { .prova__print--solto { margin-inline: calc(-1 * var(--gutter) + 2px); } }
 .prova__fecho { text-align: center; font-size: clamp(17px, 2vw, 20px); line-height: 1.5; }
 .prova__eu { margin: 6px 0 0; }
 .prova__eu strong { font-size: clamp(20px, 2.6vw, 26px); }
