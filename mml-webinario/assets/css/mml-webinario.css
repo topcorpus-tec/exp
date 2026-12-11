@@ -390,6 +390,19 @@ b, strong { font-weight: 800; color: #fff; }
 .hero__sub { margin: 10px auto 0; max-width: 36em; font-size: clamp(13px, 1.6vw, 16px); font-weight: 600; line-height: 1.6; letter-spacing: .06em; text-transform: uppercase; color: var(--mut); text-wrap: balance; }
 .hero__sub b { color: var(--txt); font-weight: 800; }
 .hero__cta { grid-area: cta; width: 100%; }
+/* Celular: título e linha dourada em 2 linhas cada (quebra fixa no <br
+   class="quebra-m">), com a fonte do tamanho que faz a linha mais longa
+   caber na largura. Medido na Manrope: "“ESSE DINHEIRO EU GANHEI" tem
+   12,99em e "PASSO A PASSO COMPLETO PARA TRANSFORMAR" tem 25,29em com
+   .03em de espaço entre letras (+3% de folga). A foto encolhe em telas
+   baixas para o botão aparecer já na primeira tela. */
+@media (max-width: 699.98px) {
+  .hero h1 { max-width: none; font-size: min(calc((100vw - 2 * var(--gutter)) / 13.4), 46px); }
+  .hero__linha { max-width: none; font-size: min(calc((100vw - 2 * var(--gutter)) / 26), 18px); letter-spacing: .03em; }
+  /* o resto do topo mede ~285px + 30vw (o texto cresce com a largura) */
+  .hero__visual { width: clamp(150px, min(74vw, (100svh - 285px - 30vw) * .897), 360px); }
+}
+@media (min-width: 700px) { .quebra-m { display: none; } }
 
 /* ================================================================= prova */
 .prova__print {
