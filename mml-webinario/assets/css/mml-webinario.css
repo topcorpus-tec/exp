@@ -784,6 +784,29 @@ b, strong { font-weight: 800; color: #fff; }
    o degradê do destaque vai do verde-escuro ao verde e os cartões são
    brancos. */
 .sec--clara { background: var(--marfim); color: var(--tinta-2); }
+/* Linhas verticais finas, bem sutis, com um brilho dourado descendo por
+   elas devagar. O brilho é diagonal, então cada linha acende num momento.
+   As duas camadas ficam atrás do conteúdo (isolation + z-index -1); a
+   máscara deixa a cor aparecer só nas linhas, de 96 em 96 px. */
+.sec--clara { isolation: isolate; }
+.sec--clara::before,
+.sec--clara::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 1px, transparent 1px 96px);
+          mask-image: repeating-linear-gradient(90deg, #000 0 1px, transparent 1px 96px);
+  -webkit-mask-position: 50% 0;
+          mask-position: 50% 0;
+}
+.sec--clara::before { background: rgba(19, 40, 28, .05); }
+.sec--clara::after {
+  background: linear-gradient(168deg, transparent 0%, rgba(201, 154, 72, .45) 50%, transparent 100%) 0 0 / 100% 55% no-repeat;
+  animation: linhas-desce 11s linear infinite;
+}
+@keyframes linhas-desce { from { background-position: 0 -80%; } to { background-position: 0 180%; } }
 .sec--clara b,
 .sec--clara strong,
 .sec--clara .titulo { color: var(--tinta); }
