@@ -8,9 +8,10 @@
   marcados com data-depois trocam para a versão dos 2 bônus exclusivos e
   entra a faixa [data-depois-prazo], que conta (dias, horas e minutos) até
   quarta-feira 23h59, quando encerram as matrículas com os 2 bônus. Passada
-  a quarta, a contagem vai para a quarta seguinte. O cálculo está no script
-  logo abaixo, no <head>, e grava data-prazo e data-quarta para o
-  mml-webinario.js.
+  a quarta, a contagem vai para a quarta seguinte. Se a página estiver
+  aberta quando chegar segunda 20h, ela recarrega sozinha e entra com os 3
+  presentes. O cálculo está no script logo abaixo, no <head>, e grava
+  data-prazo, data-quarta e data-volta para o mml-webinario.js.
 
   Para ver a página com os presentes em outro dia (conferir, gravar tela):
   ?previa-presentes=1 no fim do endereço (o prazo vira 23h59 de hoje).
@@ -71,11 +72,15 @@
       // próxima quarta 23h59:59 (hoje, se hoje for quarta)
       var quarta = Date.UTC(b.getUTCFullYear(), b.getUTCMonth(), b.getUTCDate() + (10 - b.getUTCDay()) % 7, 23, 59, 59) - FUSO;
       h.setAttribute("data-quarta", new Date(quarta).toISOString());
+      // próxima segunda 20h (quando os 3 presentes voltam)
+      var volta = Date.UTC(b.getUTCFullYear(), b.getUTCMonth(), b.getUTCDate() + (8 - b.getUTCDay()) % 7, 20, 0, 0) - FUSO;
+      if (volta <= agora) volta += 7 * 864e5;
+      h.setAttribute("data-volta", new Date(volta).toISOString());
       if (!prazo || agora >= prazo) h.classList.add("prazo-acabou");
     })();
   </script>
   <script src="assets/js/agenda-mock.js?v=1" defer></script>
-  <script src="assets/js/mml-webinario.js?v=6" defer></script>
+  <script src="assets/js/mml-webinario.js?v=7" defer></script>
 </head>
 <body>
 

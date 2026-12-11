@@ -71,7 +71,9 @@
      [data-depois-prazo], os textos com data-depois trocam para a versão
      dos 2 bônus exclusivos e começa a contagem até quarta 23h59 (data-quarta
      no <html>), em dias, horas e minutos. Se a quarta passar com a página
-     aberta, a contagem segue para a quarta seguinte.
+     aberta, a contagem segue para a quarta seguinte. E se chegar segunda
+     20h (data-volta) com a página aberta, ela recarrega para entrar com os
+     3 presentes e o checkout de segunda.
      ======================================================================= */
   var raiz = document.documentElement;
   var prazo = Date.parse(raiz.getAttribute("data-prazo") || "");
@@ -81,9 +83,11 @@
   var quarta = Date.parse(raiz.getAttribute("data-quarta") || "");
   var contQuarta = [].slice.call(document.querySelectorAll("[data-cq]"));
   var relogioQuarta = 0;
+  var volta = Date.parse(raiz.getAttribute("data-volta") || "");
 
   function tiqueQuarta() {
     var agora = Date.now();
+    if (volta && agora >= volta) { clearInterval(relogioQuarta); location.reload(); return; }
     while (quarta - agora <= 0) quarta += 7 * 864e5;
     var s = Math.floor((quarta - agora) / 1000);
     var d = Math.floor(s / 86400), h = p2(Math.floor(s / 3600) % 24), m = p2(Math.floor(s / 60) % 60);
