@@ -102,18 +102,28 @@ b, strong { font-weight: 800; color: #fff; }
     radial-gradient(40% 30% at 50% 28%, rgba(124, 229, 138, .1), transparent 72%),
     linear-gradient(180deg, #0F5A36 0%, #0B4229 34%, #072A19 70%, var(--bg) 100%);
 }
-.ana { position: relative; height: 350px; margin: 0 0 clamp(28px, 4vw, 48px); isolation: isolate; }
-@media (min-width: 700px) { .ana { height: clamp(520px, 46vw, 640px); } }
+/* A Ana é maior que a figura: a foto sobe --sobe acima do começo da seção
+   e a cabeça passa por cima da faixa dourada da emenda, como na Black.
+   Por isso a figura fica acima da faixa (z-index 5 contra 4). */
+.ana {
+  --foto-h: 440px;
+  --sobe: 70px;
+  position: relative;
+  z-index: 5;
+  height: calc(var(--foto-h) - var(--sobe) - 16px);
+  margin: 0 0 clamp(28px, 4vw, 48px);
+  isolation: isolate;
+}
+@media (min-width: 700px) { .ana { --foto-h: clamp(560px, 54vw, 790px); --sobe: clamp(80px, 8.5vw, 125px); } }
 .ana__foto {
   position: absolute;
   z-index: 0;
-  left: 50%; top: 34px;
-  height: calc(100% - 26px);
+  left: 50%; bottom: -16px;
+  height: var(--foto-h);
   width: auto;
   max-width: none;
   translate: -50% 0;
 }
-@media (min-width: 700px) { .ana__foto { top: 46px; height: calc(100% - 30px); } }
 .js .ana__foto { opacity: 0; translate: -50% 48px; transition: opacity 1s ease-out, translate 1.2s cubic-bezier(.16, .8, .24, 1); }
 .js .ana.in .ana__foto { opacity: 1; translate: -50% 0; }
 /* a faixa das capas: corre devagar e some nas pontas */
@@ -396,6 +406,9 @@ b, strong { font-weight: 800; color: #fff; }
 .prova__eu { margin: 6px 0 0; }
 .prova__eu strong { font-size: clamp(20px, 2.6vw, 26px); }
 .prova .cta { margin-top: 28px; }
+/* mais respiro abaixo do botão: a cabeça da Ana sobe por cima da faixa
+   dourada e não pode encostar nele */
+.prova { padding-bottom: calc(var(--sec-y) + clamp(64px, 6vw, 90px)); }
 
 /* ============================================================= para quem */
 /* os dois quadros lado a lado no computador, com a mesma largura e a
