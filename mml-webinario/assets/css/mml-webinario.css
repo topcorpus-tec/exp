@@ -90,6 +90,32 @@ b, strong { font-weight: 800; color: #fff; }
 
 /* ================================================================ seções */
 .sec { position: relative; padding: var(--sec-y) 0; }
+/* Nas seções escuras, nada de verde chapado: uma luz bem sutil, em lugar
+   diferente em cada uma, para o fundo não ficar repetido. */
+.quem {
+  background:
+    radial-gradient(55% 45% at 12% 0%, rgba(3, 98, 69, .2), transparent 72%),
+    radial-gradient(40% 35% at 92% 100%, rgba(233, 184, 114, .045), transparent 70%),
+    var(--bg);
+}
+.presentes {
+  background:
+    radial-gradient(55% 40% at 88% 0%, rgba(3, 98, 69, .2), transparent 72%),
+    radial-gradient(40% 30% at 8% 62%, rgba(233, 184, 114, .04), transparent 70%),
+    var(--bg);
+}
+.preco {
+  background:
+    radial-gradient(60% 40% at 50% 0%, rgba(3, 98, 69, .18), transparent 72%),
+    radial-gradient(45% 35% at 50% 45%, rgba(233, 184, 114, .06), transparent 70%),
+    var(--bg);
+}
+.escolha {
+  background:
+    radial-gradient(60% 50% at 50% 100%, rgba(3, 98, 69, .2), transparent 72%),
+    radial-gradient(35% 30% at 10% 10%, rgba(233, 184, 114, .035), transparent 70%),
+    var(--bg);
+}
 .cab { max-width: 1000px; margin: 0 auto clamp(40px, 6vw, 72px); text-align: center; }
 .titulo {
   margin: 0;
