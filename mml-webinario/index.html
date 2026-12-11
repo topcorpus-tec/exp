@@ -43,7 +43,7 @@
   <script src="assets/js/env-config.js"></script>
   <script src="assets/js/gtm-loader.js"></script>
 
-  <link rel="stylesheet" href="assets/css/mml-webinario.css?v=30" />
+  <link rel="stylesheet" href="assets/css/mml-webinario.css?v=31" />
   <link rel="stylesheet" href="assets/css/agenda-mock.css?v=1" />
   <!-- Antes de pintar: se o prazo já passou, a página nasce sem a
        TopBronzeadora (sem piscar). O resto da troca está no mml-webinario.js. -->
@@ -331,28 +331,11 @@
 
       <!-- Presente 2 -->
       <article class="presente presente--caixa" data-rv>
-        <!-- Os cinco entregáveis da caixa, em leque. O guia de contraindicações
-             e a ferramenta de preço não têm mockup no repositório: entram
-             desenhados aqui (PENDENTE: trocar pelos mockups oficiais). -->
-        <div class="presente__media leque" aria-hidden="true">
-          <div class="leque__item leque__guia">
-            <svg class="leque__guia-ico"><use href="#i-escudo"/></svg>
-            <span class="leque__guia-de">Guia de</span>
-            <span class="leque__guia-nome">Contraindicações</span>
-            <span class="leque__guia-pe">Mãos Lucrativas</span>
-          </div>
-          <img class="leque__item" src="assets/img/bonus-anamnese.webp" alt="" width="840" height="917" loading="lazy" decoding="async" />
-          <img class="leque__item" src="assets/img/bonus-ebook.webp" alt="" width="840" height="993" loading="lazy" decoding="async" />
-          <img class="leque__item" src="assets/img/bonus-divulgacao.webp" alt="" width="840" height="1133" loading="lazy" decoding="async" />
-          <div class="leque__item leque__calc">
-            <div class="leque__tela">
-              <span class="leque__calc-t">Ferramenta de preço</span>
-              <span class="leque__calc-l">Sua massagem</span>
-              <span class="leque__calc-v">R$ 100</span>
-              <span class="leque__calc-l">por sessão</span>
-              <span class="leque__calc-b">Calcular</span>
-            </div>
-          </div>
+        <!-- Os materiais da caixa: um mockup só (guia, ficha de anamnese,
+             apostila, e-book, direcionamento de divulgação e o simulador
+             no celular). A lista ao lado descreve cada um. -->
+        <div class="presente__media caixa">
+          <img class="caixa__img" src="assets/img/caixa-ferramentas.webp?v=1" alt="Os materiais da Caixa de Ferramentas: o guia de indicações e contraindicações, a ficha de anamnese, a apostila TopCorpus, o e-book Método Mãos Lucrativas, o direcionamento de divulgação e o simulador de faturamento no celular" width="1000" height="970" loading="lazy" decoding="async" />
         </div>
         <div class="presente__txt">
           <p class="presente__tag"><svg class="ico"><use href="#i-presente"/></svg>Presente 2 &middot; vale R$&nbsp;197</p>
