@@ -104,12 +104,19 @@ b, strong { font-weight: 800; color: #fff; }
     radial-gradient(40% 30% at 8% 62%, rgba(233, 184, 114, .04), transparent 70%),
     var(--bg);
 }
+/* Seção da oferta (preço) em dourado: degradê com uma luz clara em cima
+   e um tom mais quente embaixo. Por cima dele, o título e os textos ficam
+   em verde-escuro e marrom, e a faixa da TopBronzeadora vira verde-escura. */
 .preco {
   background:
-    radial-gradient(60% 40% at 50% 0%, rgba(3, 98, 69, .18), transparent 72%),
-    radial-gradient(45% 35% at 50% 45%, rgba(233, 184, 114, .06), transparent 70%),
-    var(--bg);
+    radial-gradient(60% 45% at 50% 0%, rgba(255, 246, 222, .6), transparent 70%),
+    radial-gradient(50% 40% at 88% 100%, rgba(150, 95, 30, .22), transparent 70%),
+    radial-gradient(45% 35% at 8% 70%, rgba(255, 240, 205, .25), transparent 70%),
+    linear-gradient(180deg, #F2DAA6 0%, #E6C07A 48%, #D3A158 100%);
+  color: #4A3714;
 }
+.preco .titulo { color: #0A2A18; }
+.preco .ouro { background-image: linear-gradient(95deg, #0B4D2E 0%, #128A48 100%); }
 .escolha {
   background:
     radial-gradient(60% 50% at 50% 100%, rgba(3, 98, 69, .2), transparent 72%),
@@ -636,9 +643,9 @@ b, strong { font-weight: 800; color: #fff; }
   margin: 0 0 16px;
   padding: 14px 18px;
   border-radius: var(--r);
-  background: var(--grad-ouro);
-  box-shadow: 0 14px 34px -16px rgba(233, 184, 114, .55);
-  color: #2C2004;
+  background: #0A2A18;
+  box-shadow: 0 14px 30px -16px rgba(60, 35, 5, .6);
+  color: var(--ouro-2);
   font-size: 14px;
   font-weight: 800;
   line-height: 1.4;
@@ -652,7 +659,7 @@ b, strong { font-weight: 800; color: #fff; }
   padding: clamp(24px, 5vw, 44px) clamp(18px, 4.4vw, 44px);
   border-radius: var(--r-card);
   background: #FFFDF7;
-  box-shadow: 0 0 0 1px rgba(233, 184, 114, .6), 0 40px 90px -40px rgba(233, 184, 114, .45), 0 30px 60px -30px rgba(0, 0, 0, .9);
+  box-shadow: 0 0 0 1px rgba(150, 100, 30, .45), 0 40px 80px -40px rgba(90, 55, 10, .55), 0 24px 50px -30px rgba(60, 35, 5, .5);
   color: var(--tinta);
 }
 .preco__caixa b { color: var(--tinta); }
@@ -677,7 +684,7 @@ b, strong { font-weight: 800; color: #fff; }
 .preco .cta { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 14px 34px -12px rgba(0, 0, 0, .45); }
 .preco__seguro { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 14px 0 0; font-size: 13px; font-weight: 600; color: var(--tinta-2); text-align: center; }
 .preco__seguro .ico { color: var(--verde-escuro); }
-.preco__conta { max-width: 680px; margin: 32px auto 0; font-size: 16px; color: var(--mut); text-align: center; }
+.preco__conta { max-width: 680px; margin: 32px auto 0; font-size: 16px; color: #4A3714; text-align: center; }
 
 /* ============================================================== garantia */
 .garantia__caixa {
