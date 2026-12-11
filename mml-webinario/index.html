@@ -47,7 +47,7 @@
   <script src="assets/js/env-config.js"></script>
   <script src="assets/js/gtm-loader.js"></script>
 
-  <link rel="stylesheet" href="assets/css/mml-webinario.css?v=33" />
+  <link rel="stylesheet" href="assets/css/mml-webinario.css?v=34" />
   <link rel="stylesheet" href="assets/css/agenda-mock.css?v=1" />
   <!-- Antes de pintar: calcula o prazo da semana (ver o comentário do topo)
        e, fora dele, a página já nasce sem a TopBronzeadora (sem piscar).
@@ -429,7 +429,9 @@
 
       <p class="preco__faixa" data-rv data-ate-prazo><svg class="ico"><use href="#i-relogio"/></svg><span>Leve junto o curso TopBronzeadora de presente, somente até as 23h59 de&nbsp;hoje!</span></p>
 
-      <div class="preco__caixa" data-rv>
+      <!-- a moldura segura a luz volumétrica atrás da caixa -->
+      <div class="preco__palco" data-rv>
+      <div class="preco__caixa">
         <picture class="preco__mockup">
           <source media="(min-width: 900px)" srcset="assets/img/oferta-mockup.webp" width="1400" height="799" />
           <img src="assets/img/oferta-mockup-movel.webp" alt="Tudo o que você leva: o curso Método Mãos Lucrativas, os materiais e os presentes" width="900" height="514" loading="lazy" decoding="async" />
@@ -455,6 +457,7 @@
 
         <a class="cta cta--grande" href="#preco" data-checkout data-principal><span class="cta__ico"><svg class="ico"><use href="#i-estrela"/></svg></span><span>Quero ganhar R$&nbsp;100 por hora!</span><svg class="cta__seta"><use href="#i-seta"/></svg></a>
         <p class="preco__seguro"><svg class="ico"><use href="#i-escudo"/></svg>Compra segura &middot; acesso no seu e-mail assim que o pagamento é aprovado</p>
+      </div>
       </div>
 
       <div class="preco__conta" data-rv>

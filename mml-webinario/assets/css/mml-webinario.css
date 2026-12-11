@@ -656,6 +656,44 @@ b, strong { font-weight: 800; color: #fff; }
   color: var(--tinta);
 }
 .preco__caixa b { color: var(--tinta); }
+/* Luz volumétrica atrás da caixa: feixes claros saindo de trás do mockup,
+   girando bem devagar, sobre um halo que respira. A moldura (.preco__palco)
+   isola a luz para ela ficar sempre atrás da caixa, inclusive na entrada
+   suave; a seção corta o que passa das bordas. */
+.preco { overflow: hidden; overflow: clip; }
+.preco__palco { --luz-y: 16%; position: relative; isolation: isolate; }
+/* o título, a faixa e o texto de baixo ficam na frente da luz */
+.preco .wrap > :not(.preco__palco) { position: relative; z-index: 1; }
+@media (min-width: 700px) { .preco__palco { --luz-y: 28%; } }
+.preco__palco::before,
+.preco__palco::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: var(--luz-y);
+  translate: -50% -50%;
+  pointer-events: none;
+}
+.preco__palco::before {
+  z-index: -1;
+  width: min(1800px, 260vw);
+  aspect-ratio: 1;
+  background:
+    repeating-conic-gradient(from 0deg, rgba(255, 251, 236, 0) 0deg, rgba(255, 251, 236, .78) 4deg, rgba(255, 251, 236, 0) 8deg 19deg),
+    repeating-conic-gradient(from 7deg, rgba(255, 251, 236, 0) 0deg, rgba(255, 251, 236, .5) 5deg, rgba(255, 251, 236, 0) 10deg 29deg),
+    repeating-conic-gradient(from 13deg, rgba(255, 255, 255, 0) 0deg, rgba(255, 255, 255, .55) 1.5deg, rgba(255, 255, 255, 0) 3deg 37deg);
+  -webkit-mask-image: radial-gradient(closest-side, #000 14%, rgba(0, 0, 0, .68) 45%, transparent 86%);
+          mask-image: radial-gradient(closest-side, #000 14%, rgba(0, 0, 0, .68) 45%, transparent 86%);
+  animation: preco-raios 150s linear infinite;
+}
+.preco__palco::after {
+  z-index: -2;
+  width: min(1300px, 190vw);
+  aspect-ratio: 1.5;
+  background: radial-gradient(closest-side, rgba(255, 252, 240, .95), rgba(255, 246, 222, .5) 45%, rgba(255, 246, 222, 0) 100%);
+  animation: preco-halo 6s ease-in-out infinite alternate;
+}
+@keyframes preco-raios { to { rotate: 360deg; } }
+@keyframes preco-halo { from { opacity: .55; } to { opacity: 1; } }
 /* o mockup completo da oferta no alto da caixa, saindo um pouco por cima */
 .preco__mockup { display: block; max-width: 600px; margin: calc(-1 * var(--sobe)) auto 20px; }
 .preco__mockup img { width: 100%; filter: drop-shadow(0 26px 28px rgba(19, 40, 28, .3)); }
