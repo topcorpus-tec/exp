@@ -43,7 +43,7 @@
   <script src="assets/js/env-config.js"></script>
   <script src="assets/js/gtm-loader.js"></script>
 
-  <link rel="stylesheet" href="assets/css/mml-webinario.css?v=15" />
+  <link rel="stylesheet" href="assets/css/mml-webinario.css?v=19" />
   <link rel="stylesheet" href="assets/css/agenda-mock.css?v=1" />
   <!-- Antes de pintar: se o prazo já passou, a página nasce sem a
        TopBronzeadora (sem piscar). O resto da troca está no mml-webinario.js. -->
@@ -144,6 +144,11 @@
   </section>
 
   <!-- ========================================================= para quem -->
+  <!-- Faixa animada na emenda da prova (clara) com o "para quem" (escuro) -->
+  <div class="divisa" aria-hidden="true">
+    <div class="divisa__faixa"><div class="xf__trilho"><div class="xf__g"><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i></div><div class="xf__g"><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i><span>MÉTODO MÃOS LUCRATIVAS</span><i>✦</i><span>TOPCORPUS</span><i>✦</i></div></div></div>
+  </div>
+
   <section class="sec quem" aria-labelledby="h-quem">
     <div class="wrap">
       <div class="quem__grade">
@@ -184,6 +189,69 @@
       <header class="cab" data-rv>
         <h2 class="titulo" id="h-pilares">Os 3 pilares para você <span class="ouro">atender, encantar e&nbsp;ter agenda cheia</span></h2>
       </header>
+
+      <!-- Os 3 pilares desenhados como um templo grego: o método é o frontão,
+           sustentado pelas três colunas. As colunas sobem uma de cada vez
+           quando o bloco aparece; os nomes ficam em texto, embaixo. -->
+      <figure class="templo" data-rv>
+        <svg class="templo__svg" viewBox="0 0 600 340" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="marmore" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stop-color="#FFFBF0"/><stop offset=".55" stop-color="#F6E9C9"/><stop offset="1" stop-color="#DDBE7E"/>
+            </linearGradient>
+            <linearGradient id="ouro-templo" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stop-color="#F8E2B8"/><stop offset="1" stop-color="#D9A85C"/>
+            </linearGradient>
+          </defs>
+          <g class="templo__teto">
+            <path d="M44 94 L300 22 L556 94 Z" class="templo__frontao"/>
+            <path d="M92 86 L300 34 L508 86 Z" class="templo__frontao-in"/>
+            <rect x="36" y="94" width="528" height="10" rx="2" class="templo__pedra"/>
+            <rect x="52" y="104" width="496" height="22" class="templo__friso"/>
+            <text x="300" y="119.5" class="templo__nome">MÉTODO MÃOS LUCRATIVAS</text>
+          </g>
+          <g class="templo__col" style="--atraso:.15s">
+        <rect x="118" y="126" width="64" height="8" rx="1.5" class="templo__pedra"/>
+        <circle cx="124" cy="139" r="7" class="templo__pedra"/><circle cx="176" cy="139" r="7" class="templo__pedra"/>
+        <circle cx="124" cy="139" r="2.6" class="templo__voluta"/><circle cx="176" cy="139" r="2.6" class="templo__voluta"/>
+        <rect x="127" y="134" width="46" height="10" class="templo__pedra"/>
+        <rect x="130" y="144" width="40" height="154" class="templo__fuste"/>
+        <g class="templo__canelura"><line x1="135" y1="146" x2="135" y2="296"/><line x1="141" y1="146" x2="141" y2="296"/><line x1="147" y1="146" x2="147" y2="296"/><line x1="153" y1="146" x2="153" y2="296"/><line x1="159" y1="146" x2="159" y2="296"/><line x1="165" y1="146" x2="165" y2="296"/></g>
+        <text x="150" y="226" class="templo__num">I</text>
+        <rect x="124" y="298" width="52" height="7" rx="1.5" class="templo__pedra"/>
+        <rect x="120" y="305" width="60" height="7" rx="1.5" class="templo__pedra"/>
+      </g>
+          <g class="templo__col" style="--atraso:.35s">
+        <rect x="268" y="126" width="64" height="8" rx="1.5" class="templo__pedra"/>
+        <circle cx="274" cy="139" r="7" class="templo__pedra"/><circle cx="326" cy="139" r="7" class="templo__pedra"/>
+        <circle cx="274" cy="139" r="2.6" class="templo__voluta"/><circle cx="326" cy="139" r="2.6" class="templo__voluta"/>
+        <rect x="277" y="134" width="46" height="10" class="templo__pedra"/>
+        <rect x="280" y="144" width="40" height="154" class="templo__fuste"/>
+        <g class="templo__canelura"><line x1="285" y1="146" x2="285" y2="296"/><line x1="291" y1="146" x2="291" y2="296"/><line x1="297" y1="146" x2="297" y2="296"/><line x1="303" y1="146" x2="303" y2="296"/><line x1="309" y1="146" x2="309" y2="296"/><line x1="315" y1="146" x2="315" y2="296"/></g>
+        <text x="300" y="226" class="templo__num">II</text>
+        <rect x="274" y="298" width="52" height="7" rx="1.5" class="templo__pedra"/>
+        <rect x="270" y="305" width="60" height="7" rx="1.5" class="templo__pedra"/>
+      </g>
+          <g class="templo__col" style="--atraso:.55s">
+        <rect x="418" y="126" width="64" height="8" rx="1.5" class="templo__pedra"/>
+        <circle cx="424" cy="139" r="7" class="templo__pedra"/><circle cx="476" cy="139" r="7" class="templo__pedra"/>
+        <circle cx="424" cy="139" r="2.6" class="templo__voluta"/><circle cx="476" cy="139" r="2.6" class="templo__voluta"/>
+        <rect x="427" y="134" width="46" height="10" class="templo__pedra"/>
+        <rect x="430" y="144" width="40" height="154" class="templo__fuste"/>
+        <g class="templo__canelura"><line x1="435" y1="146" x2="435" y2="296"/><line x1="441" y1="146" x2="441" y2="296"/><line x1="447" y1="146" x2="447" y2="296"/><line x1="453" y1="146" x2="453" y2="296"/><line x1="459" y1="146" x2="459" y2="296"/><line x1="465" y1="146" x2="465" y2="296"/></g>
+        <text x="450" y="226" class="templo__num">III</text>
+        <rect x="424" y="298" width="52" height="7" rx="1.5" class="templo__pedra"/>
+        <rect x="420" y="305" width="60" height="7" rx="1.5" class="templo__pedra"/>
+      </g>
+          <rect x="62" y="312" width="476" height="10" rx="2" class="templo__pedra"/>
+          <rect x="40" y="322" width="520" height="12" rx="2" class="templo__pedra"/>
+        </svg>
+        <ol class="templo__nomes">
+          <li><b>I</b>Trilogia Holística</li>
+          <li><b>II</b>Experiência de SPA</li>
+          <li><b>III</b>Agenda Magnética</li>
+        </ol>
+      </figure>
 
       <!-- Pilar 1 -->
       <article class="pilar" data-rv>
@@ -259,7 +327,7 @@
   <section class="sec presentes" id="presentes" aria-labelledby="h-presentes">
     <div class="wrap">
       <header class="cab" data-rv>
-        <h2 class="titulo" id="h-presentes"><span class="ouro" data-depois="2 presentes">3 presentes</span> <span data-depois="para você começar acompanhada">para quem entrar até 23h59 de&nbsp;hoje!</span></h2>
+        <h2 class="titulo" id="h-presentes"><span class="ouro" data-depois="2 presentes">3 presentes</span> <span data-depois="para você começar acompanhada">para quem entrar <span class="ouro">até 23h59 de&nbsp;hoje!</span></span></h2>
       </header>
 
       <!-- Presente 1 -->
@@ -325,10 +393,28 @@
 
       <!-- Presente 2 -->
       <article class="presente presente--caixa" data-rv>
+        <!-- Os cinco entregáveis da caixa, em leque. O guia de contraindicações
+             e a ferramenta de preço não têm mockup no repositório: entram
+             desenhados aqui (PENDENTE: trocar pelos mockups oficiais). -->
         <div class="presente__media leque" aria-hidden="true">
-          <img src="assets/img/bonus-anamnese.webp" alt="" width="840" height="917" loading="lazy" decoding="async" />
-          <img src="assets/img/bonus-ebook.webp" alt="" width="840" height="993" loading="lazy" decoding="async" />
-          <img src="assets/img/bonus-divulgacao.webp" alt="" width="840" height="1133" loading="lazy" decoding="async" />
+          <div class="leque__item leque__guia">
+            <svg class="leque__guia-ico"><use href="#i-escudo"/></svg>
+            <span class="leque__guia-de">Guia de</span>
+            <span class="leque__guia-nome">Contraindicações</span>
+            <span class="leque__guia-pe">Mãos Lucrativas</span>
+          </div>
+          <img class="leque__item" src="assets/img/bonus-anamnese.webp" alt="" width="840" height="917" loading="lazy" decoding="async" />
+          <img class="leque__item" src="assets/img/bonus-ebook.webp" alt="" width="840" height="993" loading="lazy" decoding="async" />
+          <img class="leque__item" src="assets/img/bonus-divulgacao.webp" alt="" width="840" height="1133" loading="lazy" decoding="async" />
+          <div class="leque__item leque__calc">
+            <div class="leque__tela">
+              <span class="leque__calc-t">Ferramenta de preço</span>
+              <span class="leque__calc-l">Sua massagem</span>
+              <span class="leque__calc-v">R$ 100</span>
+              <span class="leque__calc-l">por sessão</span>
+              <span class="leque__calc-b">Calcular</span>
+            </div>
+          </div>
         </div>
         <div class="presente__txt">
           <p class="presente__tag"><svg class="ico"><use href="#i-presente"/></svg>Presente 2 &middot; vale R$&nbsp;197</p>

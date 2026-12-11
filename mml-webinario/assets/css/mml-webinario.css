@@ -479,22 +479,70 @@ b, strong { font-weight: 800; color: #fff; }
 .presente__mock { margin-top: 24px; }
 .presente__media { margin-bottom: 22px; }
 
-/* leque com três materiais da caixa: abre quando o bloco entra na tela */
-.leque { position: relative; height: clamp(240px, 62vw, 340px); }
-.leque img {
+/* Leque com os cinco entregáveis da caixa: começam empilhados e abrem
+   quando o bloco entra na tela. O do meio fica na frente. Os dois que não
+   têm mockup (guia e ferramenta de preço) são desenhados em CSS, com o
+   texto medido pela largura do leque (cqw). */
+.leque { position: relative; height: clamp(250px, 66vw, 340px); container-type: inline-size; }
+.leque__item {
   position: absolute;
-  left: 50%; bottom: 0;
-  width: 44%;
-  max-width: 205px;
-  border-radius: 6px;
-  filter: drop-shadow(0 20px 26px rgba(0, 0, 0, .6));
+  left: 50%; bottom: 4%;
+  width: 30%;
+  filter: drop-shadow(0 18px 22px rgba(0, 0, 0, .55));
   transform: translateX(-50%);
   transition: transform 1s var(--ease) .25s;
 }
-.leque img:nth-child(2) { z-index: 1; }
-.in .leque img:nth-child(1) { transform: translateX(-112%) rotate(-11deg); }
-.in .leque img:nth-child(2) { transform: translateX(-50%) translateY(-6%); }
-.in .leque img:nth-child(3) { transform: translateX(12%) rotate(11deg); }
+.leque__item:nth-child(1), .leque__item:nth-child(5) { z-index: 1; }
+.leque__item:nth-child(2), .leque__item:nth-child(4) { z-index: 2; }
+.leque__item:nth-child(3) { z-index: 3; width: 32%; }
+/* o guia e o celular são desenhados inteiros (as fotos têm folga em volta):
+   menores, para ficarem do tamanho dos outros */
+.leque__item.leque__guia { width: 24%; }
+.leque__item.leque__calc { width: 17%; }
+.in .leque__item:nth-child(1) { transform: translateX(-178%) translateY(-6%) rotate(-12deg); }
+.in .leque__item:nth-child(2) { transform: translateX(-108%) translateY(-9%) rotate(-6deg); }
+.in .leque__item:nth-child(3) { transform: translateX(-50%) translateY(-12%); }
+.in .leque__item:nth-child(4) { transform: translateX(8%) translateY(-9%) rotate(6deg); }
+.in .leque__item:nth-child(5) { transform: translateX(158%) translateY(-6%) rotate(12deg); }
+
+/* guia de contraindicações: capa verde com letras douradas */
+.leque__guia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2cqw;
+  aspect-ratio: 3 / 4;
+  padding: 3cqw 2cqw;
+  border-radius: 1cqw 1.8cqw 1.8cqw 1cqw;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, .35) 0 6%, transparent 6%),
+    linear-gradient(160deg, #126B42 0%, #0A3621 70%, #062817 100%);
+  box-shadow: inset 0 0 0 .6cqw rgba(233, 184, 114, .55);
+  text-align: center;
+}
+.leque__guia-ico { width: 5cqw; height: 5cqw; color: #F1C88C; }
+.leque__guia-de { font-size: 1.5cqw; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: #F6D6A1; }
+.leque__guia-nome { font-size: 1.7cqw; font-weight: 800; line-height: 1.1; letter-spacing: -.01em; color: #fff; }
+.leque__guia-pe { margin-top: 1.2cqw; font-size: 1.15cqw; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: rgba(246, 214, 161, .8); }
+
+/* ferramenta de preço: um celular com a calculadora na tela */
+.leque__calc { aspect-ratio: 9 / 18; padding: .9cqw; border-radius: 3.4cqw; background: #101512; box-shadow: inset 0 0 0 .4cqw #3A423D; }
+.leque__tela {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .8cqw;
+  height: 100%;
+  border-radius: 2.7cqw;
+  background: linear-gradient(180deg, #FFFDF7, #F3EEDC);
+  text-align: center;
+}
+.leque__calc-t { margin-bottom: 1.2cqw; padding: 0 1.2cqw; font-size: 1.35cqw; font-weight: 800; line-height: 1.2; color: #0E5A36; }
+.leque__calc-l { font-size: 1.15cqw; font-weight: 600; color: #4A5E50; }
+.leque__calc-v { font-size: 3.4cqw; font-weight: 800; line-height: 1; letter-spacing: -.03em; color: #0E5A36; }
+.leque__calc-b { margin-top: 1.5cqw; padding: .7cqw 2.4cqw; border-radius: .8cqw; background: linear-gradient(180deg, #3FD486, #137040); font-size: 1.2cqw; font-weight: 800; color: #fff; }
 
 /* TopBronzeadora: cartão desenhado até a foto do curso chegar */
 .bronze {
@@ -737,6 +785,52 @@ b, strong { font-weight: 800; color: #fff; }
 .sec--clara .faq__ico { color: var(--ouro-escuro); }
 .sec--clara .faq__resp { color: var(--tinta-2); }
 
+/* =================================== faixa animada na divisa das seções
+   Entre a prova (marfim) e o "para quem" (escuro): uma faixa dourada,
+   levemente inclinada, montada na emenda, com o texto correndo (o mesmo
+   trilho das faixas do topo). */
+.divisa { position: relative; z-index: 4; height: 0; }
+.divisa__faixa {
+  position: absolute;
+  left: -4%; right: -4%;
+  top: 0;
+  display: flex;
+  align-items: center;
+  height: clamp(40px, 5vw, 56px);
+  overflow: hidden;
+  background: linear-gradient(180deg, #F8E2B8 0%, #E9B872 55%, #C98F45 100%);
+  box-shadow: 0 14px 40px -12px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .55);
+  transform: translateY(-50%) rotate(-2deg);
+}
+.divisa .xf__trilho { animation-duration: 45s; }
+.divisa .xf__g span { font-size: clamp(13px, 1.9vw, 19px); color: #0A2A18; }
+.divisa .xf__g i { color: #0E5A36; }
+
+/* ================================================ os 3 pilares (templo)
+   Templo grego em SVG: o frontão com "MÉTODO MÃOS LUCRATIVAS" no friso,
+   sustentado por três colunas jônicas (I, II e III). Quando o bloco entra
+   na tela, as colunas sobem uma de cada vez e o frontão desce por último.
+   Os nomes dos pilares ficam em texto, embaixo de cada coluna. */
+.templo { max-width: 600px; margin: 0 auto clamp(12px, 3vw, 28px); }
+.templo__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.templo__pedra,
+.templo__fuste { fill: url(#marmore); stroke: #B8913F; stroke-width: 1.2; }
+.templo__canelura line { stroke: rgba(169, 126, 51, .4); stroke-width: 1; }
+.templo__voluta { fill: #B8913F; }
+.templo__frontao { fill: url(#ouro-templo); stroke: #A97E33; stroke-width: 1.5; stroke-linejoin: round; }
+.templo__frontao-in { fill: none; stroke: rgba(255, 255, 255, .65); stroke-width: 1.2; stroke-linejoin: round; }
+.templo__friso { fill: #0E5A36; }
+.templo__nome { fill: #F6D6A1; font: 800 11px "Manrope", sans-serif; letter-spacing: .3em; text-anchor: middle; }
+.templo__num { fill: #0E5A36; font: 700 20px Georgia, "Times New Roman", serif; text-anchor: middle; }
+.js .templo .templo__col { opacity: 0; transform: translateY(28px); transition: opacity .7s ease var(--atraso), transform .9s var(--ease) var(--atraso); }
+.js .templo .templo__teto { opacity: 0; transform: translateY(-18px); transition: opacity .7s ease .8s, transform .9s var(--ease) .8s; }
+.templo.in .templo__col,
+.templo.in .templo__teto { opacity: 1; transform: none; }
+/* os nomes alinhados com as colunas (que ficam a 25%, 50% e 75%) */
+.templo__nomes { display: grid; grid-template-columns: repeat(3, 1fr); margin: 12px 0 0; padding: 0 12.5%; list-style: none; text-align: center; }
+.templo__nomes li { padding: 0 4px; font-size: clamp(12px, 1.7vw, 15px); font-weight: 800; line-height: 1.25; color: var(--tinta); text-wrap: balance; }
+.templo__nomes b { display: block; margin-bottom: 2px; font: 700 18px/1.1 Georgia, "Times New Roman", serif; color: var(--ouro-escuro); }
+
 /* ============================================= depois do prazo dos presentes */
 .prazo-acabou [data-ate-prazo] { display: none !important; }
 .prazo-acabou .barra__t--depois { display: block; }
@@ -750,4 +844,5 @@ b, strong { font-weight: 800; color: #fff; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js [data-rv] { opacity: 1; transform: none; }
   .brilho { display: none; }
+  .templo__col, .templo__teto { opacity: 1 !important; transform: none !important; }
 }
