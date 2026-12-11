@@ -249,12 +249,12 @@ b, strong { font-weight: 800; color: #fff; }
 .hero__visual { grid-area: foto; position: relative; width: clamp(230px, 74vw, 360px); margin-block: 4px 8px; }
 @media (min-width: 900px) { .hero__visual { width: clamp(280px, calc((100svh - 470px) * .82), 420px); } }
 /* A foto é recortada (fundo tirado em 10/12/2026), como a da Black: só o
-   pé do vestido some num esmaecido, para não terminar num corte reto. */
+   pé do vestido some num esmaecido, para não terminar num corte reto. Sem
+   sombra projetada: ela escurecia o verde em volta do recorte. */
 .hero__foto {
   position: relative;
   z-index: 1;
   width: 100%;
-  filter: drop-shadow(0 24px 40px rgba(0, 0, 0, .45));
   -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
           mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
 }
