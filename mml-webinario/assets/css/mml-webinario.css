@@ -695,6 +695,10 @@ b, strong { font-weight: 800; color: #fff; }
 .escolha__toque { margin: 0; font-size: 15px; font-weight: 700; text-align: center; color: var(--ouro-2); }
 
 /* =================================================================== FAQ */
+/* duas colunas no computador; cada coluna anda sozinha (abrir uma
+   pergunta não empurra a outra coluna). No celular, uma coluna só. */
+.faq__lista { max-width: 1160px; margin-inline: auto; }
+@media (min-width: 900px) { .faq__lista { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; align-items: start; } }
 .faq__item { margin-bottom: 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--card-flat); transition: border-color .2s ease, background .2s ease; }
 .faq__item[open] { border-color: var(--line-ouro); }
 .faq__item summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px; font-size: 16px; font-weight: 700; line-height: 1.45; color: #fff; cursor: pointer; list-style: none; }
