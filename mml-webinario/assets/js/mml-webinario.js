@@ -18,42 +18,45 @@
   /* =======================================================================
      1. DESTINO DA COMPRA
 
-     PENDENTE: o link do checkout desta oferta (o doc diz só "Link para o
-     checkout"). Enquanto estiver vazio, todos os botões rolam até o preço.
-     Preenchido, todos vão para ele, levando junto os parâmetros de
-     campanha com que a pessoa chegou (utm_*, src, sck, xcod).
+     Duas ofertas na Hotmart, as duas de R$ 297:
+       - segunda das 20h às 23h59 (com os 3 presentes): ime7gde5
+       - fora disso (com os 2 bônus, até quarta 23h59): wso17iok
+     Os botões ([data-checkout]) vão para a oferta do momento. Como nas
+     outras páginas do repo, o link vai puro e o GTM cola nele os parâmetros
+     da visita (utm, sck...). Se a segunda acabar com a página aberta, os
+     botões trocam sozinhos para a oferta de quarta (poeDestino é chamada de
+     novo no item 2) e só o off muda, sem perder o que o GTM colou.
      ======================================================================= */
-  var CHECKOUT_URL = "";
-  var LEVAR = /^(utm_[a-z]+|src|sck|xcod)$/;
+  var CHECKOUT_SEGUNDA = "https://pay.hotmart.com/U95068016I?off=ime7gde5";
+  var CHECKOUT_QUARTA = "https://pay.hotmart.com/U95068016I?off=wso17iok";
 
   var reduzido = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var temIO = "IntersectionObserver" in window;
 
-  function destinoComCampanha(url) {
-    try {
-      var destino = new URL(url, location.href);
-      new URLSearchParams(location.search).forEach(function (v, k) {
-        if (LEVAR.test(k) && !destino.searchParams.has(k)) destino.searchParams.set(k, v);
-      });
-      return destino.toString();
-    } catch (e) {
-      return url;
-    }
-  }
-
   var botoes = [].slice.call(document.querySelectorAll("[data-checkout]"));
-  if (CHECKOUT_URL) {
-    var destino = destinoComCampanha(CHECKOUT_URL);
-    botoes.forEach(function (a) { a.href = destino; });
-  } else if (window.console) {
-    console.warn("[mml-webinario] CHECKOUT_URL vazia: os botões rolam até o preço.");
+  var oferta = "";
+  function poeDestino() {
+    var url = document.documentElement.classList.contains("prazo-acabou") ? CHECKOUT_QUARTA : CHECKOUT_SEGUNDA;
+    var base = url.split("?")[0];
+    oferta = url.split("off=")[1];
+    botoes.forEach(function (a) {
+      if (a.href.indexOf(base) === 0) {
+        var atual = new URL(a.href);
+        atual.searchParams.set("off", oferta);
+        a.href = atual.toString();
+      } else {
+        a.href = url;
+      }
+    });
   }
+  poeDestino();
   botoes.forEach(function (a) {
     a.addEventListener("click", function () {
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
-        event: CHECKOUT_URL ? "clique_checkout" : "clique_oferta",
+        event: "clique_checkout",
         pagina: "mml-webinario",
+        oferta: oferta,
         rotulo: (a.textContent || "").replace(/\s+/g, " ").trim()
       });
     });
@@ -93,6 +96,7 @@
 
   function acabou() {
     raiz.classList.add("prazo-acabou");
+    poeDestino();
     [].slice.call(document.querySelectorAll("[data-depois]")).forEach(function (el) {
       el.textContent = el.getAttribute("data-depois");
     });
