@@ -10,3 +10,10 @@
 # ficar aberta no site.
 /chat-servidor     /   302
 /chat-servidor/*   /   302
+
+# Revisão da versão de terça da /mml-webinario/ (2 bônus, contagem até
+# quarta), pedida em 14/12/2026. Não é cópia: o endereço serve os mesmos
+# arquivos da página (200), e o script do <head> vê o "-terca" e trava a
+# página nesse estado. Mudou a página, muda a revisão junto.
+/mml-webinario-terca     /mml-webinario-terca/    301
+/mml-webinario-terca/*   /mml-webinario/:splat    200

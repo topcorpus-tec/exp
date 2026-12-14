@@ -16,6 +16,9 @@
 
   Para ver a página com os presentes em outro dia (conferir, gravar tela):
   ?previa-presentes=1 no fim do endereço (o prazo vira 23h59 de hoje).
+  Para revisar a versão de terça (2 bônus, contagem até quarta) em qualquer
+  dia: /mml-webinario-terca/ (o _redirects da raiz serve este mesmo arquivo
+  nesse endereço) ou ?previa-terca=1.
 -->
 <html lang="pt-BR">
 <head>
@@ -69,6 +72,8 @@
       var segunda = b.getUTCDay() === 1;
       var prazo = segunda && agora >= inicio && agora <= fim ? fim : 0;
       if (/[?&]previa-presentes=1\b/.test(location.search)) prazo = fim;
+      // revisão da versão de terça: sempre com os 2 bônus
+      if (/^\/mml-webinario-terca\//.test(location.pathname) || /[?&]previa-terca=1\b/.test(location.search)) prazo = 0;
       h.setAttribute("data-prazo", prazo ? new Date(prazo).toISOString() : "");
       // próxima quarta 23h59:59 (hoje, se hoje for quarta)
       var quarta = Date.UTC(b.getUTCFullYear(), b.getUTCMonth(), b.getUTCDate() + (10 - b.getUTCDay()) % 7, 23, 59, 59) - FUSO;
