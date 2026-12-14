@@ -26,8 +26,10 @@
 export const SALA_PRINCIPAL = "webinario";
 export const NOME_ROTEIRO = "Equipe TopCorpus";
 
-// PENDENTE: o link de inscrição que a equipe manda no chat na hora da oferta.
-export const LINK = "";
+// O link de inscrição que a equipe manda no chat na hora da oferta. Na
+// página, o chat.js troca o exp-fb pelo subdomínio de quem está assistindo
+// (exp-fb, exp-gg ou exp-org) e leva junto os utm da visita.
+export const LINK = "https://exp-fb.topcorpus.com.br/mml-webinario/";
 
 export const ROTEIRO = [
   // ---------------------------------------------------- antes de começar

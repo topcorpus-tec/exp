@@ -703,3 +703,6 @@
   .chat__ponto, .chat__reacao--pulo, .chat__msg--nova, .chat__curtir--pulo svg { animation: none; }
   .chat__enq-op::before { transition: none; }
 }
+
+/* link da equipe (o link de inscrição do roteiro) */
+.chat__link { color: #F6D6A1; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; word-break: break-all; }

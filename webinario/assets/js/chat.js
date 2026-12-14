@@ -317,7 +317,7 @@
     linha.className = "chat__linha-msg";
     linha.appendChild(span("chat__nome", m.nome));
     if (m.equipe) linha.appendChild(selo());
-    linha.appendChild(span("chat__texto", m.texto));
+    linha.appendChild(textoMsg(m));
     corpo.appendChild(linha);
 
     if (m.id > 0) corpo.appendChild(acoes(m));
@@ -331,6 +331,47 @@
     if (!nova) return;
     if (grudado || minha) rolarParaOFim();
     else { naoLidas += 1; mostrarNovas(); }
+  }
+
+  // Só nas mensagens da equipe o link vira clicável (o servidor já barra
+  // link de quem não é da equipe). O link da página de vendas abre no
+  // mesmo subdomínio de quem está assistindo (exp-fb, exp-gg ou exp-org,
+  // para os leads continuarem separados) e leva junto os utm da visita.
+  function textoMsg(m) {
+    var s = document.createElement("span");
+    s.className = "chat__texto";
+    var t = String(m.texto || "");
+    if (!m.equipe) { s.textContent = t; return s; }
+    var re = /https?:\/\/[^\s]+/g, ultimo = 0, x;
+    while ((x = re.exec(t))) {
+      s.appendChild(document.createTextNode(t.slice(ultimo, x.index)));
+      var url = linkDaEquipe(x[0]);
+      var a = document.createElement("a");
+      a.className = "chat__link";
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = url.replace(/^https?:\/\//, "").replace(/\?.*$/, "");
+      a.addEventListener("click", function (ev) { ev.stopPropagation(); });
+      s.appendChild(a);
+      ultimo = x.index + x[0].length;
+    }
+    s.appendChild(document.createTextNode(t.slice(ultimo)));
+    return s;
+  }
+
+  function linkDaEquipe(u) {
+    try {
+      var url = new URL(u);
+      var exp = /^exp-(fb|gg|org)\.topcorpus\.com\.br$/;
+      if (exp.test(url.hostname) && exp.test(location.hostname)) url.hostname = location.hostname;
+      new URLSearchParams(location.search).forEach(function (v, k) {
+        if (/^(utm_[a-z]+|src|sck|xcod)$/.test(k) && !url.searchParams.has(k)) url.searchParams.set(k, v);
+      });
+      return url.toString();
+    } catch (e) {
+      return u;
+    }
   }
 
   function span(classe, texto) {
@@ -533,7 +574,7 @@
     linha.className = "chat__linha-msg";
     linha.appendChild(span("chat__nome", m.nome));
     if (m.equipe) linha.appendChild(selo());
-    linha.appendChild(span("chat__texto", m.texto));
+    linha.appendChild(textoMsg(m));
     corpo.appendChild(linha);
     elFixada.appendChild(alfinete);
     elFixada.appendChild(corpo);
