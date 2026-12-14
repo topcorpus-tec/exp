@@ -1,15 +1,16 @@
 <!DOCTYPE html>
 <!--
   PRAZO DOS PRESENTES: a aula é toda segunda-feira às 20h (horário de
-  Brasília). Os 3 presentes valem da hora da aula até 23h59 dessa segunda:
-  nesse intervalo aparecem a faixa do topo com a contagem, a contagem da
+  Brasília). Os 3 presentes valem a segunda inteira, de 00h00 até 23h59 (o
+  doc dizia a partir das 20h; o Daniel pediu a versão de segunda o dia todo
+  em 14/12): nesse intervalo aparecem a faixa do topo com a contagem, a contagem da
   barra de baixo e o presente TopBronzeadora. Fora dele, a TopBronzeadora
   sai da página sozinha (bloco, linha da tabela, faixa do preço), os textos
   marcados com data-depois trocam para a versão dos 2 bônus exclusivos e
   entra a faixa [data-depois-prazo], que conta (dias, horas e minutos) até
   quarta-feira 23h59, quando encerram as matrículas com os 2 bônus. Passada
   a quarta, a contagem vai para a quarta seguinte. Se a página estiver
-  aberta quando chegar segunda 20h, ela recarrega sozinha e entra com os 3
+  aberta quando chegar segunda 00h00, ela recarrega sozinha e entra com os 3
   presentes. O cálculo está no script logo abaixo, no <head>, e grava
   data-prazo, data-quarta e data-volta para o mml-webinario.js.
 
@@ -51,7 +52,7 @@
   <script src="assets/js/env-config.js"></script>
   <script src="assets/js/gtm-loader.js"></script>
 
-  <link rel="stylesheet" href="assets/css/mml-webinario.css?v=43" />
+  <link rel="stylesheet" href="assets/css/mml-webinario.css?v=44" />
   <link rel="stylesheet" href="assets/css/agenda-mock.css?v=1" />
   <!-- Antes de pintar: calcula o prazo da semana (ver o comentário do topo)
        e, fora dele, a página já nasce sem a TopBronzeadora (sem piscar).
@@ -64,7 +65,7 @@
       var agora = Date.now();
       var b = new Date(agora + FUSO); // campos UTC = relógio de Brasília
       var dia = function (hora, min, seg) { return Date.UTC(b.getUTCFullYear(), b.getUTCMonth(), b.getUTCDate(), hora, min, seg) - FUSO; };
-      var inicio = dia(20, 0, 0), fim = dia(23, 59, 59);
+      var inicio = dia(0, 0, 0), fim = dia(23, 59, 59);
       var segunda = b.getUTCDay() === 1;
       var prazo = segunda && agora >= inicio && agora <= fim ? fim : 0;
       if (/[?&]previa-presentes=1\b/.test(location.search)) prazo = fim;
@@ -72,15 +73,15 @@
       // próxima quarta 23h59:59 (hoje, se hoje for quarta)
       var quarta = Date.UTC(b.getUTCFullYear(), b.getUTCMonth(), b.getUTCDate() + (10 - b.getUTCDay()) % 7, 23, 59, 59) - FUSO;
       h.setAttribute("data-quarta", new Date(quarta).toISOString());
-      // próxima segunda 20h (quando os 3 presentes voltam)
-      var volta = Date.UTC(b.getUTCFullYear(), b.getUTCMonth(), b.getUTCDate() + (8 - b.getUTCDay()) % 7, 20, 0, 0) - FUSO;
+      // próxima segunda 00h00 (quando os 3 presentes voltam)
+      var volta = Date.UTC(b.getUTCFullYear(), b.getUTCMonth(), b.getUTCDate() + (8 - b.getUTCDay()) % 7, 0, 0, 0) - FUSO;
       if (volta <= agora) volta += 7 * 864e5;
       h.setAttribute("data-volta", new Date(volta).toISOString());
       if (!prazo || agora >= prazo) h.classList.add("prazo-acabou");
     })();
   </script>
   <script src="assets/js/agenda-mock.js?v=1" defer></script>
-  <script src="assets/js/mml-webinario.js?v=7" defer></script>
+  <script src="assets/js/mml-webinario.js?v=8" defer></script>
 </head>
 <body>
 
@@ -148,7 +149,7 @@
       <div class="hero__texto">
         <p class="hero__abre">Imagina dizer, pela primeira vez:</p>
         <h1 id="h-hero">“Esse dinheiro eu ganhei<br class="quebra-m"> com as&nbsp;<span class="ouro">minhas mãos.</span>”</h1>
-        <p class="hero__linha">Passo a passo completo para transformar<br class="quebra-m"> as&nbsp;suas mãos numa&nbsp;profissão</p>
+        <p class="hero__linha">O passo a passo completo para<br class="quebra-m"> transformar as&nbsp;suas mãos numa&nbsp;profissão</p>
         <p class="hero__sub">O&nbsp;Método Mãos Lucrativas, mais duas assistentes no&nbsp;seu WhatsApp por 6&nbsp;meses. <b>Por menos de 1&nbsp;real por&nbsp;dia.</b></p>
       </div>
 

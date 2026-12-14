@@ -236,28 +236,28 @@ b, strong { font-weight: 800; color: #fff; }
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 8px 18px;
-  padding: 10px 16px;
-  border-bottom: 1px solid var(--line-ouro);
-  background: var(--bg-deep);
+  gap: 10px 22px;
+  padding: 16px 20px;
+  background: linear-gradient(180deg, #D9262F 0%, #A8121B 100%);
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .25), 0 8px 24px -10px rgba(168, 18, 27, .7);
   text-align: center;
 }
-.topo__txt { margin: 0; font-size: 12px; font-weight: 700; line-height: 1.45; letter-spacing: .08em; text-transform: uppercase; color: var(--ouro-2); }
-.topo__txt strong { color: #fff; }
-.topo__cont { display: flex; gap: 6px; margin: 0; }
-.topo__un { display: flex; align-items: baseline; gap: 3px; padding: 4px 8px; border: 1px solid var(--line-ouro); border-radius: 6px; background: rgba(233, 184, 114, .06); }
-.topo__un b { font-size: 15px; font-weight: 800; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
-.topo__un small { font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--mut); }
+.topo__txt { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.4; letter-spacing: .06em; text-transform: uppercase; color: #FFE1DD; }
+.topo__txt strong { color: #fff; font-weight: 800; }
+.topo__cont { display: flex; gap: 8px; margin: 0; }
+.topo__un { display: flex; align-items: baseline; gap: 4px; padding: 6px 10px; border: 1px solid rgba(255, 255, 255, .35); border-radius: 8px; background: rgba(0, 0, 0, .2); }
+.topo__un b { font-size: 20px; font-weight: 800; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
+.topo__un small { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #FFD3CE; }
 /* No celular a faixa fica numa linha só (texto à esquerda, contagem à
    direita, número em cima da unidade), para o botão do topo continuar
    aparecendo na primeira tela. */
 @media (max-width: 699.98px) {
-  .topo { flex-wrap: nowrap; justify-content: space-between; gap: 10px; padding: 7px 12px; text-align: left; }
-  .topo__txt { font-size: 10px; line-height: 1.35; letter-spacing: .04em; }
-  .topo__cont { gap: 4px; }
-  .topo__un { flex-direction: column; align-items: center; gap: 2px; min-width: 38px; padding: 4px 5px; }
-  .topo__un b { font-size: 14px; }
-  .topo__un small { font-size: 8px; letter-spacing: .06em; }
+  .topo { flex-wrap: nowrap; justify-content: space-between; gap: 10px; padding: 11px 12px; text-align: left; }
+  .topo__txt { font-size: 11.5px; line-height: 1.35; letter-spacing: .03em; }
+  .topo__cont { gap: 5px; }
+  .topo__un { flex-direction: column; align-items: center; gap: 2px; min-width: 44px; padding: 5px 6px; }
+  .topo__un b { font-size: 17px; }
+  .topo__un small { font-size: 8.5px; letter-spacing: .06em; }
 }
 
 /* ================================================================== hero */
@@ -411,9 +411,13 @@ b, strong { font-weight: 800; color: #fff; }
   .hero h1 { max-width: none; font-size: min(calc((100vw - 2 * var(--gutter)) / 13.4), 46px); }
   .hero__linha { max-width: none; font-size: min(calc((100vw - 2 * var(--gutter)) / 26), 18px); letter-spacing: .03em; }
   /* o resto do topo mede ~285px + 30vw (o texto cresce com a largura),
-     mais ~56px da faixa da contagem, que agora aparece em todos os dias */
-  .hero__visual { width: clamp(145px, min(74vw, (100svh - 341px - 30vw) * .897), 360px); }
+     mais a faixa vermelha da contagem (--topo-h), que aparece todos os dias:
+     ~68px, ou ~84px nos celulares estreitos no dia da aula, quando o texto
+     dela é mais longo e quebra em 4 linhas */
+  :root { --topo-h: 68px; }
+  .hero__visual { width: clamp(120px, min(74vw, (100svh - 285px - 30vw - var(--topo-h)) * .897), 360px); }
 }
+@media (max-width: 379.98px) { html:not(.prazo-acabou) { --topo-h: 84px; } }
 /* telas bem baixas (iPhone SE no Safari): aperta os respiros do topo */
 @media (max-width: 699.98px) and (max-height: 600px) {
   .hero__grid { gap: 8px; }

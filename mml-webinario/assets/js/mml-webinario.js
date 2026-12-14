@@ -19,7 +19,7 @@
      1. DESTINO DA COMPRA
 
      Duas ofertas na Hotmart, as duas de R$ 297:
-       - segunda das 20h às 23h59 (com os 3 presentes): ime7gde5
+       - segunda o dia todo, até 23h59 (com os 3 presentes): ime7gde5
        - fora disso (com os 2 bônus, até quarta 23h59): wso17iok
      Os botões ([data-checkout]) vão para a oferta do momento. Como nas
      outras páginas do repo, o link vai puro e o GTM cola nele os parâmetros
@@ -72,7 +72,7 @@
      dos 2 bônus exclusivos e começa a contagem até quarta 23h59 (data-quarta
      no <html>), em dias, horas e minutos. Se a quarta passar com a página
      aberta, a contagem segue para a quarta seguinte. E se chegar segunda
-     20h (data-volta) com a página aberta, ela recarrega para entrar com os
+     00h00 (data-volta) com a página aberta, ela recarrega para entrar com os
      3 presentes e o checkout de segunda.
      ======================================================================= */
   var raiz = document.documentElement;
