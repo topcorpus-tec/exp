@@ -27,8 +27,10 @@
      botões trocam sozinhos para a oferta de quarta (poeDestino é chamada de
      novo no item 2) e só o off muda, sem perder o que o GTM colou.
      ======================================================================= */
-  var CHECKOUT_SEGUNDA = "https://pay.hotmart.com/U95068016I?off=ime7gde5";
-  var CHECKOUT_QUARTA = "https://pay.hotmart.com/U95068016I?off=wso17iok";
+  // links com a aparência da página de pagamento (checkoutMode=10), a pedido
+  // do Daniel em 14/12
+  var CHECKOUT_SEGUNDA = "https://pay.hotmart.com/U95068016I?off=ime7gde5&checkoutMode=10";
+  var CHECKOUT_QUARTA = "https://pay.hotmart.com/U95068016I?off=wso17iok&checkoutMode=10";
 
   var reduzido = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var temIO = "IntersectionObserver" in window;
@@ -38,11 +40,12 @@
   function poeDestino() {
     var url = document.documentElement.classList.contains("prazo-acabou") ? CHECKOUT_QUARTA : CHECKOUT_SEGUNDA;
     var base = url.split("?")[0];
-    oferta = url.split("off=")[1];
+    oferta = /[?&]off=([^&]+)/.exec(url)[1];
     botoes.forEach(function (a) {
       if (a.href.indexOf(base) === 0) {
         var atual = new URL(a.href);
         atual.searchParams.set("off", oferta);
+        atual.searchParams.set("checkoutMode", "10");
         a.href = atual.toString();
       } else {
         a.href = url;
