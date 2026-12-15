@@ -8,6 +8,8 @@
 
    Computador: título no alto e o vídeo grande no centro, do tamanho
    que cabe na tela sem rolar. Celular: o vídeo ocupa a largura da tela.
+   O vídeo é o player da Vturb (15/12/2026), sem contagem nem botão de som
+   nosso: o player tem os dele.
    ========================================================================= */
 @font-face { font-family: "Manrope"; src: url("https://pcm.topcorpus.com.br/assets/shared/fonts/Manrope-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: "Manrope"; src: url("https://pcm.topcorpus.com.br/assets/shared/fonts/Manrope-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
@@ -118,62 +120,6 @@ img { display: block; max-width: 100%; height: auto; }
 .palco__video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
 
-/* Faixa logo abaixo do vídeo, antes da live: "Ao vivo hoje às 20h" e
-   "Começa em 02:14:33". Fora do vídeo para não tampar o título e os
-   controles do YouTube. */
-.video__contagem {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: .35rem 1rem;
-  margin: .8rem 0 0;
-  padding: .65rem 1rem;
-  border: 1px solid rgba(241, 202, 113, .28);
-  border-radius: 14px;
-  background: linear-gradient(90deg, rgba(241, 202, 113, .12), rgba(241, 202, 113, .04));
-  color: #fff;
-  font-size: .88rem;
-  font-weight: 700;
-}
-.video__contagem[hidden] { display: none; }
-.video__contagem b { color: var(--wb-dourado); font-weight: 800; }
-.video__quando { display: inline-flex; align-items: center; gap: .5rem; text-transform: uppercase; letter-spacing: .04em; font-size: .8rem; }
-.video__falta { display: inline-flex; align-items: baseline; gap: .45rem; color: var(--wb-apoio); }
-.video__falta b { font-size: 1.25rem; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
-.video__ponto {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #FF3B5C;
-  box-shadow: 0 0 0 3px rgba(255, 59, 92, .25);
-}
-
-/* O teaser começa sem som (regra dos navegadores): o botão chama o toque. */
-.video__som {
-  position: absolute;
-  left: 50%;
-  bottom: 64px;
-  z-index: 3;
-  display: inline-flex;
-  align-items: center;
-  gap: .5rem;
-  padding: .7rem 1.2rem;
-  border: 0;
-  border-radius: 999px;
-  background-image: linear-gradient(263deg, #7CE58A 0%, #1CB332 100%);
-  color: #04140A;
-  font: 800 .9rem/1 "Manrope", system-ui, sans-serif;
-  white-space: nowrap;
-  box-shadow: 0 12px 30px -8px rgba(0, 0, 0, .6), 0 0 0 4px rgba(124, 229, 138, .2);
-  transform: translateX(-50%);
-  cursor: pointer;
-  animation: video-chama 2.4s ease-in-out infinite;
-}
-@keyframes video-chama {
-  50% { box-shadow: 0 12px 30px -8px rgba(0, 0, 0, .6), 0 0 0 9px rgba(124, 229, 138, .08); }
-}
-.palco__video [hidden] { display: none !important; }
 
 /* Quem dá a aula, embaixo do vídeo, como o canal no YouTube. */
 .anfitria {
@@ -209,16 +155,6 @@ img { display: block; max-width: 100%; height: auto; }
     border-radius: 0;
     box-shadow: none;
   }
-  .video__contagem {
-    margin: 0;
-    padding: .45rem 1rem;
-    border-width: 0 0 1px;
-    border-radius: 0;
-    font-size: .78rem;
-  }
-  .video__quando { font-size: .7rem; }
-  .video__falta b { font-size: 1.05rem; }
-  .video__som { bottom: 48px; padding: .6rem 1rem; font-size: .82rem; }
   .anfitria { margin: 1rem 1rem 0; }
 }
 

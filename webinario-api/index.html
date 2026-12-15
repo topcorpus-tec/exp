@@ -30,13 +30,17 @@
        Computador: título no alto, o vídeo grande no centro e a Ana
        embaixo. Celular: o vídeo ocupa a largura da tela.
 
-       Vídeo: o teaser roda em loop até a hora da aula; na hora, a página
-       troca sozinha para a aula. Os dois ids do YouTube e a hora ficam
-       nos data-* da caixa .palco__video (ver assets/js/video.js). Depois
-       da hora, quem chega já cai direto na aula.
+       Vídeo: o player da Vturb (pedido de 15/12/2026, "troque o vídeo por
+       esse"), colado como a Vturb entrega, igual ao da /upsell1-mml-27/.
+       O player leva junto os parâmetros do endereço (utm etc.). Antes era
+       o YouTube, com teaser e contagem até a hora da aula; isso saiu.
        ========================================================= -->
 
   <link rel="preconnect" href="https://pcm.topcorpus.com.br" crossorigin />
+  <!-- Vídeo da Vturb: script e player (scripts), vídeo (cdn) e capa (images). -->
+  <link rel="preconnect" href="https://scripts.converteai.net" />
+  <link rel="preconnect" href="https://cdn.converteai.net" crossorigin />
+  <link rel="preconnect" href="https://images.converteai.net" />
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/anton-latin.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="https://pcm.topcorpus.com.br/assets/shared/fonts/Manrope-700.woff2" crossorigin />
 
@@ -44,8 +48,7 @@
   <script src="assets/js/env-config.js"></script>
   <script src="assets/js/gtm-loader.js"></script>
 
-  <link rel="stylesheet" href="assets/css/webinario.css?v=20261215a" />
-  <script src="assets/js/video.js?v=20261208c" defer></script>
+  <link rel="stylesheet" href="assets/css/webinario.css?v=20261215b" />
 </head>
 <body>
 
@@ -65,29 +68,19 @@
 
     <!-- ==================== VÍDEO ==================== -->
     <section class="palco__principal" aria-label="Vídeo da aula">
-      <!-- Teaser até a hora da aula, depois a aula (assets/js/video.js).
-           data-teaser: "TPC LF02 LEM Vídeo de Abertura Trailer Youtube";
-           data-live: "AULA 1 - Prosperando com a MASSAGEM que REDUZ MEDIDAS…"
-           (youtube.com/live/lCAYF9oIz_8, não listada), a mesma da
-           /webinario/. Para outra aula, trocar data-live (id do YouTube)
-           e data-inicio (dia e hora, com o fuso -03:00 de Brasília). -->
-      <div class="palco__video" data-video
-           data-teaser="8mZUDizfNto"
-           data-live="lCAYF9oIz_8"
-           data-inicio="2026-12-14T20:00:00-03:00">
-        <div data-video-player></div>
-
-        <button class="video__som" type="button" data-video-som hidden>
-          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z"/></svg>
-          Toque para ativar o som
-        </button>
+      <!-- Player da Vturb (id 6b2141828f160f7c68424fa8), como a Vturb
+           entrega. Vídeo em 16:9. -->
+      <div class="palco__video">
+        <script type="text/javascript">
+          var s = document.createElement("script");
+          s.src = "https://scripts.converteai.net/lib/js/smartplayer-wc/v4/sdk.js", s.async = !0, document.head.appendChild(s);
+        </script>
+        <div id="ifr_6b2141828f160f7c68424fa8_wrapper" style="margin: 0 auto; width: 100%; ">
+          <div style="position: relative; padding: 56.25% 0 0 0;" id="ifr_6b2141828f160f7c68424fa8_aspect">
+            <iframe frameborder="0" allowfullscreen src="about:blank" id="ifr_6b2141828f160f7c68424fa8" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" referrerpolicy="origin" onload=" this.onload=null, this.src='https://scripts.converteai.net/02abf0a0-3315-4bbc-83ab-8116ca43936a/players/6b2141828f160f7c68424fa8/v4/embed.html' +(location.search||'?') +'&vl=' +encodeURIComponent(location.href)"></iframe>
+          </div>
+        </div>
       </div>
-
-      <!-- Faixa da contagem, logo abaixo do vídeo (some na hora da aula). -->
-      <p class="video__contagem" data-video-contagem hidden>
-        <span class="video__quando"><span class="video__ponto" aria-hidden="true"></span>Ao vivo <b data-video-quando>hoje às 20h</b></span>
-        <span class="video__falta">Começa em <b data-video-falta>--:--:--</b></span>
-      </p>
 
       <div class="anfitria">
         <img class="anfitria__foto" src="assets/img/ana-avatar.webp" alt="" width="128" height="128" decoding="async" />
