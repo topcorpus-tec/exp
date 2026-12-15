@@ -17,3 +17,8 @@
 # página nesse estado. Mudou a página, muda a revisão junto.
 /mml-webinario-terca     /mml-webinario-terca/    301
 /mml-webinario-terca/*   /mml-webinario/:splat    200
+
+# A cópia da /webinario/ só com a aula mora em /webinario-api/. O pedido de
+# 15/12/2026 veio escrito "webnario-api"; quem digitar assim cai na página.
+/webnario-api     /webinario-api/          301
+/webnario-api/*   /webinario-api/:splat    301

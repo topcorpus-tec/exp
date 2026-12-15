@@ -148,6 +148,11 @@
 /webinario/*
   X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
 
+# A cópia da /webinario/ só com a aula, sem o chat (15/12/2026). Fora dos
+# buscadores pelo mesmo motivo.
+/webinario-api/*
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+
 # A página de vendas do webinário (10/12/2026): a oferta de quem assistiu
 # à aula. Fora dos buscadores pelo mesmo motivo.
 /mml-webinario

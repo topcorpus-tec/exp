@@ -1,0 +1,239 @@
+/* =========================================================================
+   Webinário só com a aula (/webinario-api/): cópia da /webinario/ sem o
+   chat e sem a janela de nome e WhatsApp (15/12/2026)
+
+   As cores da /upsell-api-27/: fundo verde quase preto (#01140B) com
+   brilho verde, dourado (#F1CA71) nos destaques e o verde do botão
+   (#7CE58A → #1CB332). Sem logo e sem o nome do produto.
+
+   Computador: título no alto e o vídeo grande no centro, do tamanho
+   que cabe na tela sem rolar. Celular: o vídeo ocupa a largura da tela.
+   ========================================================================= */
+@font-face { font-family: "Manrope"; src: url("https://pcm.topcorpus.com.br/assets/shared/fonts/Manrope-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("https://pcm.topcorpus.com.br/assets/shared/fonts/Manrope-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("https://pcm.topcorpus.com.br/assets/shared/fonts/Manrope-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("https://pcm.topcorpus.com.br/assets/shared/fonts/Manrope-800.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+/* Anton (Google Fonts, licença OFL), só com as letras latinas: é a letra
+   condensada do título da arte da aula. */
+@font-face { font-family: "Anton"; src: url("../fonts/anton-latin.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+:root {
+  --wb-fundo: #01140B;
+  --wb-verde-800: #062817;
+  --wb-verde-700: #0A3621;
+  --wb-verde-500: #036245;
+  --wb-dourado: #F1CA71;
+  --wb-linha: rgba(184, 255, 158, .14);
+  --wb-texto: #EAF3EC;
+  --wb-apoio: #95B3A0;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(1100px 520px at 15% -8%, rgba(3, 98, 69, .42), transparent 62%),
+    radial-gradient(900px 480px at 100% 0%, rgba(10, 54, 33, .55), transparent 60%),
+    var(--wb-fundo);
+  color: var(--wb-texto);
+  font-family: "Manrope", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+:focus-visible { outline: 3px solid #B8FF9E; outline-offset: 3px; }
+
+/* ---------------------------------------------------------------- título */
+.titulo {
+  padding: clamp(1.4rem, 3vw, 2.2rem) 1rem 1.5rem;
+  text-align: center;
+}
+.titulo__h1 { margin: 0; font-weight: 400; }
+
+.titulo__selo {
+  display: inline-block;
+  margin-bottom: .55rem;
+  padding: .2em .75em .14em;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #E6FCEC 0%, #BFF0CD 100%);
+  box-shadow: 0 6px 18px -6px rgba(124, 229, 138, .45);
+  color: #0A3A22;
+  font: 400 clamp(1.05rem, 1.8vw, 1.45rem)/1 "Anton", "Manrope", sans-serif;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+
+.titulo__texto {
+  display: block;
+  font: 400 clamp(2.4rem, 4.6vw, 4rem)/.98 "Anton", "Manrope", sans-serif;
+  letter-spacing: .005em;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #FFF8E1 0%, #F8E3A8 45%, #ECBC5E 100%);
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 22px rgba(0, 0, 0, .45));
+}
+/* No computador o título cabe numa linha; no celular quebra como na arte:
+   "3 técnicas de" / "massagem". */
+.titulo__quebra { display: none; }
+
+.titulo__complemento {
+  display: block;
+  margin-top: .35rem;
+  font: 400 clamp(1.25rem, 2.4vw, 2rem)/1.05 "Anton", "Manrope", sans-serif;
+  letter-spacing: .015em;
+  text-transform: uppercase;
+  color: #F4EFE0;
+}
+
+/* ----------------------------------------------------------------- palco */
+.palco {
+  /* Sem o chat, o vídeo fica sozinho no centro. A largura segue a altura
+     da tela (o título ocupa uns 230 px), para o vídeo caber inteiro sem
+     rolar; nunca menos de 720 px nem mais de 1100 px de vídeo. */
+  max-width: clamp(720px, calc((100vh - 250px) * 16 / 9), 1100px);
+  max-width: clamp(720px, calc((100svh - 250px) * 16 / 9), 1100px);
+  margin: 0 auto;
+  padding: 0 0 1.5rem;
+}
+
+.palco__video {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--wb-linha);
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--wb-verde-700) 0%, #04170D 100%);
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .85);
+}
+.palco__video iframe,
+.palco__video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+
+/* Faixa logo abaixo do vídeo, antes da live: "Ao vivo hoje às 20h" e
+   "Começa em 02:14:33". Fora do vídeo para não tampar o título e os
+   controles do YouTube. */
+.video__contagem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .35rem 1rem;
+  margin: .8rem 0 0;
+  padding: .65rem 1rem;
+  border: 1px solid rgba(241, 202, 113, .28);
+  border-radius: 14px;
+  background: linear-gradient(90deg, rgba(241, 202, 113, .12), rgba(241, 202, 113, .04));
+  color: #fff;
+  font-size: .88rem;
+  font-weight: 700;
+}
+.video__contagem[hidden] { display: none; }
+.video__contagem b { color: var(--wb-dourado); font-weight: 800; }
+.video__quando { display: inline-flex; align-items: center; gap: .5rem; text-transform: uppercase; letter-spacing: .04em; font-size: .8rem; }
+.video__falta { display: inline-flex; align-items: baseline; gap: .45rem; color: var(--wb-apoio); }
+.video__falta b { font-size: 1.25rem; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+.video__ponto {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #FF3B5C;
+  box-shadow: 0 0 0 3px rgba(255, 59, 92, .25);
+}
+
+/* O teaser começa sem som (regra dos navegadores): o botão chama o toque. */
+.video__som {
+  position: absolute;
+  left: 50%;
+  bottom: 64px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .7rem 1.2rem;
+  border: 0;
+  border-radius: 999px;
+  background-image: linear-gradient(263deg, #7CE58A 0%, #1CB332 100%);
+  color: #04140A;
+  font: 800 .9rem/1 "Manrope", system-ui, sans-serif;
+  white-space: nowrap;
+  box-shadow: 0 12px 30px -8px rgba(0, 0, 0, .6), 0 0 0 4px rgba(124, 229, 138, .2);
+  transform: translateX(-50%);
+  cursor: pointer;
+  animation: video-chama 2.4s ease-in-out infinite;
+}
+@keyframes video-chama {
+  50% { box-shadow: 0 12px 30px -8px rgba(0, 0, 0, .6), 0 0 0 9px rgba(124, 229, 138, .08); }
+}
+.palco__video [hidden] { display: none !important; }
+
+/* Quem dá a aula, embaixo do vídeo, como o canal no YouTube. */
+.anfitria {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  margin-top: 1.1rem;
+}
+.anfitria__foto {
+  flex: none;
+  width: 50px;
+  height: 50px;
+  border: 2px solid var(--wb-dourado);
+  border-radius: 50%;
+}
+.anfitria__nome { margin: 0; font-weight: 800; font-size: 1.05rem; color: #fff; }
+.anfitria__papel { margin: .15rem 0 0; font-size: .88rem; color: var(--wb-apoio); }
+
+@media (min-width: 900px) and (max-width: 1150px) {
+  .palco { padding: 0 1.5rem 1.5rem; }
+}
+
+/* --------------------------------------------------------------- celular */
+@media (max-width: 899px) {
+  .titulo { padding: 1.1rem 1rem 1rem; }
+  .titulo__complemento { font-size: clamp(1.15rem, 6vw, 1.6rem); }
+  .titulo__texto { font-size: clamp(2.6rem, 13.5vw, 4rem); }
+  .titulo__quebra { display: block; }
+
+  .palco { max-width: none; padding: 0; }
+  .palco__video {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .video__contagem {
+    margin: 0;
+    padding: .45rem 1rem;
+    border-width: 0 0 1px;
+    border-radius: 0;
+    font-size: .78rem;
+  }
+  .video__quando { font-size: .7rem; }
+  .video__falta b { font-size: 1.05rem; }
+  .video__som { bottom: 48px; padding: .6rem 1rem; font-size: .82rem; }
+  .anfitria { margin: 1rem 1rem 0; }
+}
+
+/* ----------------------------------------------------------------- rodapé */
+.rodape {
+  max-width: 1440px;
+  margin: 1.5rem auto 0;
+  padding: 1.5rem 1.5rem 2.25rem;
+  border-top: 1px solid var(--wb-linha);
+  color: #6F8C7A;
+  font-size: .76rem;
+  line-height: 1.6;
+  text-align: center;
+}
+.rodape p { margin: 0 0 .3rem; }
+.rodape__marca { color: var(--wb-apoio); font-weight: 700; }
+.rodape__legal { max-width: 860px; margin: .8rem auto 0 !important; }
+.rodape b { color: var(--wb-apoio); }
