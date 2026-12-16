@@ -159,3 +159,8 @@
   X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
 /mml-webinario/*
   X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+# A cópia com a faixa "Matrículas encerradas" (16/12/2026). Mesmo motivo.
+/mml-webinario-encerrado
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+/mml-webinario-encerrado/*
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
