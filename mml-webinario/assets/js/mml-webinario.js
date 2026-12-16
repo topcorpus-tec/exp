@@ -87,10 +87,15 @@
   var contQuarta = [].slice.call(document.querySelectorAll("[data-cq]"));
   var relogioQuarta = 0;
   var volta = Date.parse(raiz.getAttribute("data-volta") || "");
+  // quinta 00h00: com a página aberta, recarrega para entrar com a faixa das
+  // matrículas encerradas (o script do <head> decide o estado)
+  var encerra = Date.parse(raiz.getAttribute("data-encerra") || "");
+  var encerrado = raiz.classList.contains("encerrado");
 
   function tiqueQuarta() {
     var agora = Date.now();
     if (volta && agora >= volta) { clearInterval(relogioQuarta); location.reload(); return; }
+    if (!encerrado && encerra && agora >= encerra) { clearInterval(relogioQuarta); location.reload(); return; }
     while (quarta - agora <= 0) quarta += 7 * 864e5;
     var s = Math.floor((quarta - agora) / 1000);
     var d = Math.floor(s / 86400), h = p2(Math.floor(s / 3600) % 24), m = p2(Math.floor(s / 60) % 60);
@@ -105,7 +110,7 @@
     raiz.classList.add("prazo-acabou");
     poeDestino();
     [].slice.call(document.querySelectorAll("[data-depois]")).forEach(function (el) {
-      el.textContent = el.getAttribute("data-depois");
+      el.textContent = encerrado && el.hasAttribute("data-depois-enc") ? el.getAttribute("data-depois-enc") : el.getAttribute("data-depois");
     });
     if (quarta && !relogioQuarta) {
       tiqueQuarta();

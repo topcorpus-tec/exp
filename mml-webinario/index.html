@@ -8,17 +8,26 @@
   sai da página sozinha (bloco, linha da tabela, faixa do preço), os textos
   marcados com data-depois trocam para a versão dos 2 bônus exclusivos e
   entra a faixa [data-depois-prazo], que conta (dias, horas e minutos) até
-  quarta-feira 23h59, quando encerram as matrículas com os 2 bônus. Passada
-  a quarta, a contagem vai para a quarta seguinte. Se a página estiver
-  aberta quando chegar segunda 00h00, ela recarrega sozinha e entra com os 3
-  presentes. O cálculo está no script logo abaixo, no <head>, e grava
-  data-prazo, data-quarta e data-volta para o mml-webinario.js.
+  quarta-feira 23h59, quando encerram as matrículas com os 2 bônus.
+
+  MATRÍCULAS ENCERRADAS (pedido de 16/12/2026): de quinta 00h00 até
+  domingo 23h59, a página ganha a classe "encerrado". No lugar da contagem
+  entra a faixa [data-encerrado], com o ícone de atenção e o texto do doc
+  ("Matrículas encerradas. Mas ainda dá tempo de garantir sua vaga"); a
+  barra de baixo repete a headline; o FAQ troca para o data-depois-enc (sem
+  o prazo de quarta). O resto segue na versão dos 2 bônus, com a oferta
+  wso17iok. Se a página estiver aberta na virada de quarta para quinta
+  (data-encerra) ou de domingo para segunda (data-volta), ela recarrega
+  sozinha e entra no estado certo. O cálculo está no script logo abaixo, no
+  <head>, e grava data-prazo, data-quarta, data-encerra e data-volta para o
+  mml-webinario.js.
 
   Para ver a página com os presentes em outro dia (conferir, gravar tela):
   ?previa-presentes=1 no fim do endereço (o prazo vira 23h59 de hoje).
   Para revisar a versão de terça (2 bônus, contagem até quarta) em qualquer
   dia: /mml-webinario-terca/ (o _redirects da raiz serve este mesmo arquivo
-  nesse endereço) ou ?previa-terca=1.
+  nesse endereço) ou ?previa-terca=1. Para ver a de quinta a domingo
+  (matrículas encerradas) em qualquer dia: ?previa-encerrado=1.
 -->
 <html lang="pt-BR">
 <head>
@@ -55,7 +64,7 @@
   <script src="assets/js/env-config.js"></script>
   <script src="assets/js/gtm-loader.js"></script>
 
-  <link rel="stylesheet" href="assets/css/mml-webinario.css?v=45" />
+  <link rel="stylesheet" href="assets/css/mml-webinario.css?v=46" />
   <link rel="stylesheet" href="assets/css/agenda-mock.css?v=1" />
   <!-- Antes de pintar: calcula o prazo da semana (ver o comentário do topo)
        e, fora dele, a página já nasce sem a TopBronzeadora (sem piscar).
@@ -73,7 +82,11 @@
       var prazo = segunda && agora >= inicio && agora <= fim ? fim : 0;
       if (/[?&]previa-presentes=1\b/.test(location.search)) prazo = fim;
       // revisão da versão de terça: sempre com os 2 bônus
-      if (/^\/mml-webinario-terca\//.test(location.pathname) || /[?&]previa-terca=1\b/.test(location.search)) prazo = 0;
+      var terca = /^\/mml-webinario-terca\//.test(location.pathname) || /[?&]previa-terca=1\b/.test(location.search);
+      if (terca) prazo = 0;
+      // quinta 00h00 a domingo 23h59: matrículas encerradas
+      var encerrado = !prazo && !terca && [0, 4, 5, 6].indexOf(b.getUTCDay()) >= 0;
+      if (/[?&]previa-encerrado=1\b/.test(location.search)) { prazo = 0; encerrado = true; }
       h.setAttribute("data-prazo", prazo ? new Date(prazo).toISOString() : "");
       // próxima quarta 23h59:59 (hoje, se hoje for quarta)
       var quarta = Date.UTC(b.getUTCFullYear(), b.getUTCMonth(), b.getUTCDate() + (10 - b.getUTCDay()) % 7, 23, 59, 59) - FUSO;
@@ -82,11 +95,16 @@
       var volta = Date.UTC(b.getUTCFullYear(), b.getUTCMonth(), b.getUTCDate() + (8 - b.getUTCDay()) % 7, 0, 0, 0) - FUSO;
       if (volta <= agora) volta += 7 * 864e5;
       h.setAttribute("data-volta", new Date(volta).toISOString());
+      // próxima quinta 00h00 (quando entram as matrículas encerradas)
+      var encerra = Date.UTC(b.getUTCFullYear(), b.getUTCMonth(), b.getUTCDate() + (11 - b.getUTCDay()) % 7, 0, 0, 0) - FUSO;
+      if (encerra <= agora) encerra += 7 * 864e5;
+      h.setAttribute("data-encerra", new Date(encerra).toISOString());
       if (!prazo || agora >= prazo) h.classList.add("prazo-acabou");
+      if (encerrado) h.classList.add("encerrado");
     })();
   </script>
   <script src="assets/js/agenda-mock.js?v=1" defer></script>
-  <script src="assets/js/mml-webinario.js?v=9" defer></script>
+  <script src="assets/js/mml-webinario.js?v=10" defer></script>
 </head>
 <body>
 
@@ -121,6 +139,29 @@
     <span class="topo__un"><b data-cq="m">00</b><small>min</small></span>
   </p>
 </div>
+<!-- de quinta 00h00 a domingo 23h59: matrículas encerradas (texto do doc,
+     16/12/2026), com o ícone de atenção (o ⚠️ do doc, desenhado em SVG para
+     sair igual em todo aparelho) -->
+<div class="topo topo--aviso" data-encerrado>
+  <p class="topo__titulo"><svg class="topo__alerta" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFD43B" d="M12 2.4c.62 0 1.2.33 1.5.87l9.3 16.1c.66 1.14-.17 2.56-1.5 2.56H2.7c-1.33 0-2.16-1.42-1.5-2.56l9.3-16.1c.3-.54.88-.87 1.5-.87z"/><rect fill="#2A2116" x="10.85" y="8.2" width="2.3" height="7.2" rx="1.15"/><circle fill="#2A2116" cx="12" cy="18" r="1.35"/></svg>Matrículas encerradas. Mas ainda dá tempo de garantir sua vaga</p>
+  <p class="topo__sub">As matrículas do Método Mãos Lucrativas encerraram quarta às 23:59. Mas muitas mulheres geraram boleto e ainda não pagaram. Enquanto esses boletos estão em aberto, algumas vagas continuam disponíveis para quem ficou de&nbsp;fora.</p>
+</div>
+<!-- No celular, a foto do topo encolhe pela altura da faixa vermelha
+     (--topo-h no CSS) para o botão aparecer na primeira tela. A faixa das
+     matrículas encerradas muda de altura com a largura da tela, então, nesse
+     estado, ela é medida aqui (e de novo quando a fonte carrega ou a tela
+     gira). -->
+<script>
+  (function () {
+    if (!document.documentElement.classList.contains("encerrado")) return;
+    var f = document.querySelector(".topo--aviso");
+    var mede = function () { document.documentElement.style.setProperty("--topo-h", f.offsetHeight + "px"); };
+    mede();
+    window.addEventListener("load", mede);
+    window.addEventListener("resize", mede);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(mede);
+  })();
+</script>
 
 <main>
 
@@ -554,7 +595,7 @@
       </header>
       <div class="faq__lista" data-rv>
           <div class="faq__col">
-            <details class="faq__item"><summary><span>Eu já tinha visto o Mãos Lucrativas. O que muda?</span><svg class="faq__ico"><use href="#i-mais"/></svg></summary><div class="faq__resp"><p data-depois="O que você viu era só o curso. Aqui você leva o curso completo e mais o Clube Agenda Cheia e a Caixa de Ferramentas da Massoterapeuta. Esses presentes são só para quem entrar até quarta-feira, às 23h59.">O que você viu era só o curso. Aqui você leva o curso completo e mais o Clube Agenda Cheia, a Caixa de Ferramentas da Massoterapeuta e a TopBronzeadora. Esses presentes são só para quem entra pela aula, até as 23h59 de hoje.</p></div></details>
+            <details class="faq__item"><summary><span>Eu já tinha visto o Mãos Lucrativas. O que muda?</span><svg class="faq__ico"><use href="#i-mais"/></svg></summary><div class="faq__resp"><p data-depois="O que você viu era só o curso. Aqui você leva o curso completo e mais o Clube Agenda Cheia e a Caixa de Ferramentas da Massoterapeuta. Esses presentes são só para quem entrar até quarta-feira, às 23h59." data-depois-enc="O que você viu era só o curso. Aqui você leva o curso completo e mais o Clube Agenda Cheia e a Caixa de Ferramentas da Massoterapeuta.">O que você viu era só o curso. Aqui você leva o curso completo e mais o Clube Agenda Cheia, a Caixa de Ferramentas da Massoterapeuta e a TopBronzeadora. Esses presentes são só para quem entra pela aula, até as 23h59 de hoje.</p></div></details>
             <details class="faq__item"><summary><span>Quais são as formas de pagamento?</span><svg class="faq__ico"><use href="#i-mais"/></svg></summary><div class="faq__resp"><p>Você pode pagar no Pix, R$&nbsp;297 à vista, ou no cartão de crédito, em 12x de R$&nbsp;28,94.</p></div></details>
             <details class="faq__item"><summary><span>Como eu recebo o acesso?</span><svg class="faq__ico"><use href="#i-mais"/></svg></summary><div class="faq__resp"><p>Assim que o pagamento é aprovado, o acesso chega no seu e-mail e você já pode começar no mesmo dia.</p></div></details>
             <details class="faq__item"><summary><span>Por quanto tempo eu tenho acesso?</span><svg class="faq__ico"><use href="#i-mais"/></svg></summary><div class="faq__resp"><p>São 12 meses de acesso para assistir e rever as aulas quantas vezes quiser. O Clube Agenda Cheia é por 6 meses.</p></div></details>
@@ -595,6 +636,7 @@
     <div class="barra__txt">
       <p class="barra__t" data-ate-prazo>TopBronzeadora sai da página em <b><span data-cont="h">00</span>:<span data-cont="m">00</span>:<span data-cont="s">00</span></b></p>
       <p class="barra__t barra__t--depois">Matrículas com 2 bônus encerram em <b data-cq="txt">0d 00h 00m</b></p>
+      <p class="barra__t barra__t--encerrado"><b>Matrículas encerradas.</b> Mas ainda dá tempo de garantir sua vaga.</p>
     </div>
     <a class="barra__btn" href="#preco" data-checkout><span>Quero entrar</span><svg class="cta__seta"><use href="#i-seta"/></svg></a>
   </div>
