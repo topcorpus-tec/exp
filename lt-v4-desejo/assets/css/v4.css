@@ -1182,3 +1182,26 @@ strong { font-weight: 800; }
 /* VSL da v3 no lugar do mockup (a mesma regra da lt-v4-verde-vsl). */
 .v4-vsl { width: 100%; }
 .v4-vsl__caixa { border-radius: var(--raio); overflow: hidden; box-shadow: var(--sombra); background: #000; }
+
+/* 28/12: o botão precisa aparecer na primeira tela. A VSL (9:16) passa a
+   ter a largura que cabe na altura da tela, descontado o que vem antes e o
+   botão (300px no celular, 360px do tablet para cima), entre 170px e
+   400px. No celular, a frase e o balão ficam um pouco menores. */
+.v4-vsl {
+  width: clamp(170px, calc((100vh - 300px) * 9 / 16), 400px);
+  width: clamp(170px, calc((100svh - 300px) * 9 / 16), 400px);
+  max-width: 100%;
+  margin-inline: auto;
+}
+@media (max-width: 767px) {
+  .v4-hero--desejo { padding-top: 24px; }
+  .v4-hero--desejo .v4-hero__grade { gap: 18px; }
+  .v4-hero__imagine { margin-bottom: 10px; font-size: 1.25rem; }
+  .v4-balao { padding: 12px 18px 14px; font-size: 1.375rem; }
+}
+@media (min-width: 768px) {
+  .v4-vsl {
+    width: clamp(190px, calc((100vh - 360px) * 9 / 16), 400px);
+    width: clamp(190px, calc((100svh - 360px) * 9 / 16), 400px);
+  }
+}

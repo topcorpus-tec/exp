@@ -1176,3 +1176,20 @@ strong { font-weight: 800; }
 .v4-duvida__r { margin-top: 6px; line-height: 1.5; color: var(--tinta-suave); text-wrap: balance; }
 :where(.v4-sec, .v4-estreito) .v4-duvida__r { margin-top: 6px; }
 .v4-duvidas__regioes { margin-bottom: 22px; text-align: center; color: var(--tinta-suave); text-wrap: balance; }
+
+/* 28/12: o subtítulo vem depois do botão (o botão precisa aparecer na
+   primeira tela do celular). */
+.v4-hero--foto .v4-hero__sub--depois { margin-top: 20px; }
+
+/* 28/12: em celular de tela baixa (iPhone SE e parecidos), a foto encolhe
+   na altura, cortando um pouco em cima e embaixo, para o botão ainda
+   aparecer na primeira tela. Nos celulares comuns a foto vai inteira. */
+@media (max-width: 767px) {
+  .v4-hero__foto img {
+    max-height: calc(100vh - 300px);
+    max-height: calc(100svh - 300px);
+    min-height: 200px;
+    object-fit: cover;
+    object-position: center 45%;
+  }
+}

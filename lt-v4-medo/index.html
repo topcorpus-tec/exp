@@ -48,7 +48,7 @@
        identidade verde (verde e mel sobre creme, Fraunces nos títulos). Não
        herda o design-system, o taping nem o manual.css das versões
        anteriores: todo o visual está no v4.css. -->
-  <link rel="stylesheet" href="assets/css/v4.css?v=20261228c-medo" />
+  <link rel="stylesheet" href="assets/css/v4.css?v=20261228d-medo" />
 
   <!-- ?v= para o navegador baixar o manual.js com o link novo (o servidor
        deixa o JS em cache por 4 h). Trocar o valor quando o manual.js mudar. -->
@@ -103,15 +103,17 @@
           <h1 class="v4-hero__titulo" id="hero-title">
             Você pode aliviar a dor com massagem sem medo de errar, <em>mesmo começando do zero</em>
           </h1>
-
-          <p class="v4-hero__sub">O Manual Ilustrado traz mais de 70 massagens em fotos numeradas, com setas que indicam cada movimento.</p>
         </div>
 
+        <!-- 28/12: o botão vem logo depois do título, para aparecer na
+             primeira tela do celular; o subtítulo desce para baixo dele. -->
         <div class="v4-hero__acao">
           <a class="v4-btn" href="https://sf.topcorpus.com.br/sf/?sfunnel=220" data-checkout>
             <span>Quero saber onde tocar</span>
             <svg width="20" height="20" aria-hidden="true"><use href="#i-seta" /></svg>
           </a>
+
+          <p class="v4-hero__sub v4-hero__sub--depois">O Manual Ilustrado traz mais de 70 massagens em fotos numeradas, com setas que indicam cada movimento.</p>
 
           <ul class="v4-oks">
             <li><span class="v4-ok" aria-hidden="true"><svg width="14" height="14"><use href="#i-check" /></svg></span>Para consultar antes ou durante a massagem</li>
