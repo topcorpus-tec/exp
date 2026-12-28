@@ -1140,16 +1140,16 @@ strong { font-weight: 800; }
 
 /* ==================== VARIAÇÃO "DOR" (lt-v4-dor, 28/12/2026) ====================
    Página 1 das 4 variações da V4: só a 1ª dobra muda. A foto vem em cima,
-   de ponta a ponta no celular, e o texto fica num bloco verde-escuro, como
-   na sugestão de arte do doc. */
+   de ponta a ponta no celular, e o texto fica num bloco verde-escuro,
+   centralizado (pedido de 28/12, como nas outras variações). */
 .v4-hero--foto { padding-top: 0; }
 .v4-hero__foto { width: calc(100% + 40px); margin-inline: -20px; }
 .v4-hero__foto img { display: block; width: 100%; height: auto; }
 .v4-hero--foto .v4-hero__copy,
-.v4-hero--foto .v4-hero__acao { width: 100%; text-align: left; }
-.v4-hero--foto .v4-hero__titulo { max-width: none; margin-inline: 0; }
-.v4-hero--foto .v4-hero__sub { max-width: none; margin: 16px 0 0; text-wrap: balance; }
-.v4-hero--foto .v4-hero__acao { align-items: flex-start; }
+.v4-hero--foto .v4-hero__acao { width: 100%; text-align: center; }
+.v4-hero--foto .v4-hero__titulo { max-width: none; margin-inline: auto; }
+.v4-hero--foto .v4-hero__sub { max-width: none; margin: 16px auto 0; text-wrap: balance; }
+.v4-hero--foto .v4-hero__acao { align-items: center; }
 
 .v4-hero--dor { background: var(--mata); color: var(--creme); }
 .v4-hero--dor .v4-hero__titulo { color: var(--creme); }
