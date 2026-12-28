@@ -289,6 +289,17 @@ strong { font-weight: 800; }
   line-height: 1.35;
 }
 
+/* 28/12: no celular a lista fica no meio da tela, com letra e ícone um pouco
+   menores. Cada frase são duas linhas fixas (os <span> de dentro): assim o
+   bloco tem só a largura do texto e centraliza de verdade. */
+@media (max-width: 767px) {
+  .v4-oks { width: fit-content; margin-inline: auto; }
+  .v4-oks li { font-size: .875rem; }
+  .v4-oks li > span:last-child > span { display: block; }
+  .v4-oks .v4-ok { width: 22px; height: 22px; }
+  .v4-oks .v4-ok svg { width: 12px; height: 12px; }
+}
+
 @media (min-width: 768px) {
   .v4-hero__mock { width: min(100%, clamp(580px, 60vw, 820px)); }
 }
@@ -1066,7 +1077,7 @@ strong { font-weight: 800; }
 
 .v4-rodape {
   padding-block: 40px 48px;
-  background: var(--mata);
+  background: #10231D; /* 28/12: mais escuro que o --mata, para separar da 1ª dobra */
   color: var(--mata-texto);
   font-size: .875rem;
   line-height: 1.55;
