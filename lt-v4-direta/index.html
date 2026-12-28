@@ -48,7 +48,7 @@
        identidade verde (verde e mel sobre creme, Fraunces nos títulos). Não
        herda o design-system, o taping nem o manual.css das versões
        anteriores: todo o visual está no v4.css. -->
-  <link rel="stylesheet" href="assets/css/v4.css?v=20261228-direta" />
+  <link rel="stylesheet" href="assets/css/v4.css?v=20261228b-direta" />
 
   <!-- ?v= para o navegador baixar o manual.js com o link novo (o servidor
        deixa o JS em cache por 4 h). Trocar o valor quando o manual.js mudar. -->
@@ -98,7 +98,9 @@
         </div>
 
         <!-- "Suas mãos + este Manual": a foto das mãos é a mesma da dobra 4
-             (maos-costas.webp, recortada em pé) e a capa é a do Manual. -->
+             (maos-costas.webp, recortada em pé). O Manual (este-manual.webp,
+             28/12) é a capa grossa de páginas na frente do Manual aberto e
+             do leque de páginas (manual-paginas da v5). -->
         <figure class="v4-soma">
           <div class="v4-soma__item">
             <img class="v4-soma__maos" src="assets/img/suas-maos.webp"
@@ -108,9 +110,11 @@
           </div>
           <span class="v4-soma__mais" aria-hidden="true"><svg width="22" height="22"><use href="#i-plus" /></svg></span>
           <div class="v4-soma__item">
-            <img class="v4-soma__capa" src="assets/img/capa-manual.webp"
-                 alt="Capa do Manual Ilustrado para Alívio da Dor, com mais de 70 aplicações para aliviar dores, reduzir tensões e promover bem-estar."
-                 width="304" height="407" decoding="async" />
+            <img class="v4-soma__manual" src="assets/img/este-manual.webp"
+                 srcset="assets/img/este-manual-480.webp 480w, assets/img/este-manual.webp 800w"
+                 sizes="(max-width: 767px) 56vw, 300px"
+                 alt="O Manual Ilustrado para Alívio da Dor fechado, grosso de páginas, com o Manual aberto atrás e várias páginas em leque: lombar, ombros e trapézio, antes de começar, como usar o Manual."
+                 width="800" height="880" decoding="async" />
             <span class="v4-soma__rot">Este Manual</span>
           </div>
         </figure>
