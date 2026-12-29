@@ -1202,3 +1202,38 @@ strong { font-weight: 800; }
   .v4-hero__foto--mockup { width: 100%; margin-inline: 0; }
   .v4-hero__foto--mockup img { object-fit: contain; object-position: center bottom; min-height: 0; }
 }
+
+/* 29/12: hero levemente mais escura e uma luz volumétrica LEVE atrás do
+   mockup (pedido do Daniel): um clarão suave (::before) e raios bem fracos
+   saindo de trás da Ana (::after). Tudo em CSS, sem imagem a mais. */
+.v4-hero--dor { background: #172F27; overflow: hidden; overflow: clip; }
+.v4-hero__foto--mockup { position: relative; isolation: isolate; }
+.v4-hero__foto--mockup::before,
+.v4-hero__foto--mockup::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 40%;
+  width: 150%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.v4-hero__foto--mockup::before {
+  background: radial-gradient(closest-side, rgba(196, 238, 218, .24) 0%, rgba(196, 238, 218, .09) 42%, rgba(196, 238, 218, 0) 78%);
+}
+.v4-hero__foto--mockup::after {
+  background: conic-gradient(from 200deg at 50% 50%,
+    rgba(196, 238, 218, 0) 0deg, rgba(196, 238, 218, .10) 9deg, rgba(196, 238, 218, 0) 20deg,
+    rgba(196, 238, 218, 0) 48deg, rgba(196, 238, 218, .10) 60deg, rgba(196, 238, 218, 0) 74deg,
+    rgba(196, 238, 218, 0) 98deg, rgba(196, 238, 218, .10) 108deg, rgba(196, 238, 218, 0) 118deg,
+    rgba(196, 238, 218, 0) 150deg, rgba(196, 238, 218, .10) 164deg, rgba(196, 238, 218, 0) 180deg,
+    rgba(196, 238, 218, 0) 206deg, rgba(196, 238, 218, .10) 216deg, rgba(196, 238, 218, 0) 228deg,
+    rgba(196, 238, 218, 0) 258deg, rgba(196, 238, 218, .10) 272deg, rgba(196, 238, 218, 0) 286deg,
+    rgba(196, 238, 218, 0) 312deg, rgba(196, 238, 218, .10) 322deg, rgba(196, 238, 218, 0) 334deg,
+    rgba(196, 238, 218, 0) 360deg);
+  -webkit-mask-image: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, .55) 45%, transparent 82%);
+          mask-image: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, .55) 45%, transparent 82%);
+  filter: blur(10px);
+}
