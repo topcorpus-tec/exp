@@ -48,7 +48,7 @@
        identidade verde (verde e mel sobre creme, Fraunces nos títulos). Não
        herda o design-system, o taping nem o manual.css das versões
        anteriores: todo o visual está no v4.css. -->
-  <link rel="stylesheet" href="assets/css/v4.css?v=20261228f-medo" />
+  <link rel="stylesheet" href="assets/css/v4.css?v=20261229a-medo" />
 
   <!-- ?v= para o navegador baixar o manual.js com o link novo (o servidor
        deixa o JS em cache por 4 h). Trocar o valor quando o manual.js mudar. -->
@@ -92,11 +92,16 @@
       <div class="v4-wrap v4-hero__grade">
 
         <figure class="v4-hero__foto v4-hero__foto--mockup">
-          <img src="assets/img/mockup-medo.webp"
-               srcset="assets/img/mockup-medo-800.webp 800w, assets/img/mockup-medo.webp 1280w"
-               sizes="(max-width: 767px) 100vw, 640px"
-               alt="O Manual Ilustrado para Alívio da Dor em espiral, com as páginas em leque numeradas de 1 a 5 (Antes de começar, Drenar, Esquentar, Investigar, Relaxar) e o Manual aberto na frente com as fotos numeradas de cada movimento."
-               width="1280" height="1216" fetchpriority="high" decoding="async" />
+          <!-- 29/12: mockup feito pelo Daniel (PNG 6000x5200), recortado e
+               convertido em WebP. O celular baixa no máximo o de 900px. -->
+          <picture>
+            <source media="(max-width: 767px)" type="image/webp" srcset="assets/img/mockup-medo-v2-600.webp 600w, assets/img/mockup-medo-v2-900.webp 900w" sizes="100vw" />
+            <img src="assets/img/mockup-medo-v2-1280.webp"
+                 srcset="assets/img/mockup-medo-v2-900.webp 900w, assets/img/mockup-medo-v2-1280.webp 1280w"
+                 sizes="640px"
+                 alt="A Ana Martha mostrando as duas mãos, cercada por fotos numeradas das manobras, com o Manual Ilustrado para Alívio da Dor em espiral na frente, as páginas em leque atrás e o Manual aberto nas sequências Anestesiar e Relaxar; também aparece no celular e no tablet."
+                 width="1280" height="1115" fetchpriority="high" decoding="async" />
+          </picture>
         </figure>
 
         <div class="v4-hero__copy">
