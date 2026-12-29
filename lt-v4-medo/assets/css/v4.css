@@ -1204,3 +1204,13 @@ strong { font-weight: 800; }
     object-position: center 45%;
   }
 }
+
+/* 28/12 (noite): mockup novo com as páginas reais do Manual, em PNG transparente.
+   Sem moldura, sem sombra de caixa e sem corte: no celular ele encolhe (contain)
+   para o botão continuar na primeira tela. */
+.v4-hero__foto--mockup { box-shadow: none; border-radius: 0; overflow: visible; background: none; }
+@media (min-width: 768px) { .v4-hero__foto--mockup { box-shadow: none; border-radius: 0; overflow: visible; } }
+@media (max-width: 767px) {
+  .v4-hero__foto--mockup { width: 100%; margin-inline: 0; }
+  .v4-hero__foto--mockup img { object-fit: contain; object-position: center bottom; min-height: 0; }
+}
