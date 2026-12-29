@@ -1186,3 +1186,50 @@ strong { font-weight: 800; }
   color: var(--branco);
 }
 .v4-soma__rot { font-weight: 800; font-size: 1.125rem; color: var(--verde); text-wrap: balance; }
+
+/* 29/12: o mesmo tratamento das variações Dor e Medo (pedido do Daniel, "são
+   todas"): hero levemente mais escura, vinheta nas bordas e uma luz
+   volumétrica atrás do elemento central, levemente animada. Só CSS. */
+.v4-hero--direta {
+  background:
+    radial-gradient(120% 85% at 50% 42%, rgba(96, 82, 50, 0) 28%, rgba(96, 82, 50, .12) 68%, rgba(96, 82, 50, .28) 100%),
+    linear-gradient(180deg, #F6E7BC 0%, #F3EAD3 45%, #F0ECE1 100%);
+}
+.v4-hero--direta .v4-hero__copy,
+.v4-hero--direta .v4-hero__acao { position: relative; z-index: 1; }
+.v4-soma { position: relative; isolation: isolate; }
+.v4-soma::before,
+.v4-soma::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: 150%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.v4-soma::before {
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, .8) 46%, rgba(255, 255, 255, 0) 84%);
+}
+.v4-soma::after {
+  background: conic-gradient(from 200deg at 50% 50%,
+    rgba(255, 255, 255, 0) 0deg, rgba(255, 255, 255, .95) 9deg, rgba(255, 255, 255, 0) 20deg,
+    rgba(255, 255, 255, 0) 48deg, rgba(255, 255, 255, .95) 60deg, rgba(255, 255, 255, 0) 74deg,
+    rgba(255, 255, 255, 0) 98deg, rgba(255, 255, 255, .95) 108deg, rgba(255, 255, 255, 0) 118deg,
+    rgba(255, 255, 255, 0) 150deg, rgba(255, 255, 255, .95) 164deg, rgba(255, 255, 255, 0) 180deg,
+    rgba(255, 255, 255, 0) 206deg, rgba(255, 255, 255, .95) 216deg, rgba(255, 255, 255, 0) 228deg,
+    rgba(255, 255, 255, 0) 258deg, rgba(255, 255, 255, .95) 272deg, rgba(255, 255, 255, 0) 286deg,
+    rgba(255, 255, 255, 0) 312deg, rgba(255, 255, 255, .95) 322deg, rgba(255, 255, 255, 0) 334deg,
+    rgba(255, 255, 255, 0) 360deg);
+  -webkit-mask-image: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, .55) 45%, transparent 82%);
+          mask-image: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, .55) 45%, transparent 82%);
+  filter: blur(8px);
+}
+@keyframes v4-luz-respira { from { opacity: .7; } to { opacity: 1; } }
+@keyframes v4-luz-gira { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+@media (prefers-reduced-motion: no-preference) {
+  .v4-soma::before { animation: v4-luz-respira 5s ease-in-out infinite alternate; }
+  .v4-soma::after { animation: v4-luz-gira 90s linear infinite, v4-luz-respira 7s ease-in-out infinite alternate; will-change: transform; }
+}
