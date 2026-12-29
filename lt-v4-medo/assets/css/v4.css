@@ -1262,3 +1262,11 @@ strong { font-weight: 800; }
   .v4-hero__foto--mockup::before { animation: v4-luz-respira 5s ease-in-out infinite alternate; }
   .v4-hero__foto--mockup::after { animation: v4-luz-gira 90s linear infinite, v4-luz-respira 7s ease-in-out infinite alternate; will-change: transform; }
 }
+
+/* 29/12: vinheta mais escura nas bordas da hero (pedido do Daniel), com o
+   centro livre atrás do mockup para a luz aparecer. */
+.v4-hero--medo {
+  background:
+    radial-gradient(120% 85% at 50% 32%, rgba(96, 82, 50, 0) 28%, rgba(96, 82, 50, .12) 68%, rgba(96, 82, 50, .28) 100%),
+    #F0ECE1;
+}
