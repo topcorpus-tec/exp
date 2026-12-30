@@ -1270,3 +1270,19 @@ strong { font-weight: 800; }
     radial-gradient(120% 85% at 50% 32%, rgba(96, 82, 50, 0) 28%, rgba(96, 82, 50, .12) 68%, rgba(96, 82, 50, .28) 100%),
     #F0ECE1;
 }
+
+/* ==== 30/12: BOTÃO NA PRIMEIRA TELA, NO COMPUTADOR ==== (pedido do Daniel)
+   O título fica mais largo, em 2 linhas, e a letra e a imagem acompanham a
+   altura da janela, para o botão aparecer sem rolar. */
+@media (min-width: 768px) {
+  .v4-hero--foto { padding-top: 20px; }
+  .v4-hero__foto--mockup { width: fit-content; max-width: 100%; }
+  .v4-hero__foto--mockup img {
+    width: auto;
+    max-width: 100%;
+    height: clamp(240px, calc(89vh - 152px), 640px);
+    height: clamp(240px, calc(89svh - 152px), 640px);
+  }
+  .v4-hero--foto .v4-hero__copy { width: 100%; }
+  .v4-hero--foto .v4-hero__titulo { max-width: 22em; font-size: clamp(2.125rem, 5.2vh, 3.25rem); }
+}

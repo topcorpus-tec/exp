@@ -1263,3 +1263,18 @@ strong { font-weight: 800; }
   .v4-vsl::before { animation: v4-luz-respira 5s ease-in-out infinite alternate; }
   .v4-vsl::after { animation: v4-luz-gira 90s linear infinite, v4-luz-respira 7s ease-in-out infinite alternate; will-change: transform; }
 }
+
+/* ==== 30/12: BOTÃO NA PRIMEIRA TELA, NO COMPUTADOR ==== (pedido do Daniel)
+   O título fica mais largo, em 2 linhas, e a letra e a imagem acompanham a
+   altura da janela, para o botão aparecer sem rolar. */
+@media (min-width: 768px) {
+  .v4-hero--desejo { padding-top: 24px; }
+  .v4-hero--desejo .v4-hero__copy { width: 100%; }
+  .v4-hero--desejo .v4-hero__titulo { max-width: none; }
+  .v4-hero__imagine { margin-bottom: 10px; font-size: 1.625rem; }
+  .v4-balao { width: fit-content; max-width: 100%; padding: 12px 26px 16px; font-size: 1.875rem; }
+  .v4-vsl {
+    width: clamp(190px, calc((100vh - 262px) * 9 / 16), 400px);
+    width: clamp(190px, calc((100svh - 262px) * 9 / 16), 400px);
+  }
+}
