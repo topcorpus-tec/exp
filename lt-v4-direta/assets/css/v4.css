@@ -1165,13 +1165,13 @@ strong { font-weight: 800; }
    embaixo. */
 .v4-soma {
   display: grid;
-  grid-template-columns: 0.8fr auto 1.2fr;
+  grid-template-columns: 0.95fr auto 1.05fr;
   align-items: end;
   gap: 8px;
   width: min(100%, 560px);
 }
 .v4-soma__item { display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.v4-soma__maos { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
+.v4-soma__maos { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; } /* 30/12: quadrada, para mostrar as mãos com menos zoom */
 .v4-soma__maos { border: 6px solid var(--branco); border-radius: 22px; box-shadow: var(--sombra); }
 .v4-soma__manual { display: block; width: 100%; height: auto; }
 .v4-soma__mais {
